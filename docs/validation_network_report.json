@@ -1,0 +1,2356 @@
+{
+  "valid": true,
+  "error_count": 0,
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "main": {
+      "categories": 9,
+      "total_cards": 61,
+      "populated": 61,
+      "待补范例": 0,
+      "exemplars": 203,
+      "by_category": {
+        "M1": {
+          "total": 6,
+          "populated": 6,
+          "待补范例": 0
+        },
+        "M2": {
+          "total": 7,
+          "populated": 7,
+          "待补范例": 0
+        },
+        "M3": {
+          "total": 6,
+          "populated": 6,
+          "待补范例": 0
+        },
+        "M4": {
+          "total": 5,
+          "populated": 5,
+          "待补范例": 0
+        },
+        "M5": {
+          "total": 6,
+          "populated": 6,
+          "待补范例": 0
+        },
+        "M6": {
+          "total": 10,
+          "populated": 10,
+          "待补范例": 0
+        },
+        "M7": {
+          "total": 7,
+          "populated": 7,
+          "待补范例": 0
+        },
+        "M8": {
+          "total": 7,
+          "populated": 7,
+          "待补范例": 0
+        },
+        "M9": {
+          "total": 7,
+          "populated": 7,
+          "待补范例": 0
+        }
+      }
+    },
+    "side": {
+      "categories": 4,
+      "total_cards": 16,
+      "populated": 16,
+      "待补范例": 0,
+      "exemplars": 48,
+      "by_category": {
+        "S1": {
+          "total": 4,
+          "populated": 4,
+          "待补范例": 0
+        },
+        "S2": {
+          "total": 4,
+          "populated": 4,
+          "待补范例": 0
+        },
+        "S3": {
+          "total": 4,
+          "populated": 4,
+          "待补范例": 0
+        },
+        "S4": {
+          "total": 4,
+          "populated": 4,
+          "待补范例": 0
+        }
+      }
+    },
+    "total_cards": 77,
+    "total_populated": 77,
+    "total_skeletons": 0,
+    "total_exemplars": 251
+  },
+  "network_checks": [
+    {
+      "card_id": "M1-01",
+      "index": 0,
+      "doi": "10.1002/sim.1047",
+      "pmid": "12210625",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-01",
+      "index": 1,
+      "doi": "10.1093/aje/kwk052",
+      "pmid": "17182981",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-01",
+      "index": 2,
+      "doi": "10.1001/jama.2025.0155",
+      "pmid": "40029645",
+      "pmcid": "PMC11877412",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-01",
+      "index": 3,
+      "doi": "10.1111/1346-8138.70419",
+      "pmid": "42487263",
+      "pmcid": "PMC13646859",
+      "verified": true,
+      "source": "local_xml:pmc13646859.xml"
+    },
+    {
+      "card_id": "M1-02",
+      "index": 0,
+      "doi": "10.1093/aje/kwh090",
+      "pmid": "15033648",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-02",
+      "index": 1,
+      "doi": "10.1001/jama.280.19.1690",
+      "pmid": "9832001",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-02",
+      "index": 2,
+      "doi": "10.1093/aje/kwag008",
+      "pmid": "41536223",
+      "pmcid": "PMC13343373",
+      "verified": true,
+      "source": "local_xml:PMC13343373.xml"
+    },
+    {
+      "card_id": "M1-02",
+      "index": 3,
+      "doi": "10.1186/s12882-026-05184-6",
+      "pmid": "42399787",
+      "pmcid": "PMC13621729",
+      "verified": true,
+      "source": "local_xml:PMC13621729.xml"
+    },
+    {
+      "card_id": "M1-03",
+      "index": 0,
+      "doi": "10.1016/s2214-109x(22)00043-2",
+      "pmid": "35427523",
+      "pmcid": "PMC9023753",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-03",
+      "index": 1,
+      "doi": "10.1001/jamainternmed.2023.6663",
+      "pmid": "38079178",
+      "pmcid": "PMC10714281",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-03",
+      "index": 2,
+      "doi": "10.1093/aje/kwaf232",
+      "pmid": "41111260",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-04",
+      "index": 0,
+      "doi": "10.1093/cid/ciz123",
+      "pmid": "30753447",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-04",
+      "index": 1,
+      "doi": "10.1186/s12916-018-1058-y",
+      "pmid": "29764482",
+      "pmcid": "PMC5954462",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-04",
+      "index": 2,
+      "doi": "10.1161/jaha.116.003614",
+      "pmid": "27604455",
+      "pmcid": "PMC5079024",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-05",
+      "index": 0,
+      "doi": "10.1093/ajrccm/aamag297",
+      "pmid": "42348458",
+      "pmcid": "PMC13519352",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-05",
+      "index": 1,
+      "doi": "10.1097/hc9.0000000000001057",
+      "pmid": "42878583",
+      "pmcid": "PMC13668299",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-05",
+      "index": 2,
+      "doi": "10.1016/j.hrtlng.2026.102888",
+      "pmid": "42442256",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-06",
+      "index": 0,
+      "doi": "10.1136/bmj-2021-069761",
+      "pmid": "35264324",
+      "pmcid": "PMC8905308",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-06",
+      "index": 1,
+      "doi": "10.1016/s0140-6736(21)01341-6",
+      "pmid": "34774198",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M1-06",
+      "index": 2,
+      "doi": "10.1002/ana.26028",
+      "pmid": "33480077",
+      "pmcid": "PMC8013440",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-01",
+      "index": 0,
+      "doi": "10.1007/s00134-025-07979-x",
+      "pmid": "40493225",
+      "pmcid": "PMC12208957",
+      "verified": true,
+      "source": "local_xml:pmc12208957.xml"
+    },
+    {
+      "card_id": "M2-01",
+      "index": 1,
+      "doi": "10.1136/bmjment-2025-302124",
+      "pmid": "41330597",
+      "pmcid": "PMC12673543",
+      "verified": true,
+      "source": "local_xml:pmc12673543.xml"
+    },
+    {
+      "card_id": "M2-01",
+      "index": 2,
+      "doi": "10.3390/medsci14050524",
+      "pmid": "42783397",
+      "pmcid": "PMC13609760",
+      "verified": true,
+      "source": "local_xml:PMC13609760.xml"
+    },
+    {
+      "card_id": "M2-02",
+      "index": 0,
+      "doi": "10.1093/aje/kwp107",
+      "pmid": "19494242",
+      "pmcid": "PMC2732996",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-02",
+      "index": 1,
+      "doi": "10.1002/sim.7501",
+      "pmid": "28913837",
+      "pmcid": "PMC5698744",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-02",
+      "index": 2,
+      "doi": "10.1016/j.lanhl.2025.100804",
+      "pmid": "41448219",
+      "pmcid": "PMC12776590",
+      "verified": true,
+      "source": "local_xml:pmc12776590.xml"
+    },
+    {
+      "card_id": "M2-02",
+      "index": 3,
+      "doi": "10.1038/s41467-025-67776-4",
+      "pmid": "41423550",
+      "pmcid": "PMC12847700",
+      "verified": true,
+      "source": "local_xml:pmc12847700.xml"
+    },
+    {
+      "card_id": "M2-03",
+      "index": 0,
+      "doi": "10.1186/1471-2288-13-152",
+      "pmid": "24314264",
+      "pmcid": "PMC3922847",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-03",
+      "index": 1,
+      "doi": "10.1001/jamaoncol.2017.2797",
+      "pmid": "28975263",
+      "pmcid": "PMC5824272",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-03",
+      "index": 2,
+      "doi": "10.1161/circulationaha.119.040680",
+      "pmid": "31634007",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-03",
+      "index": 3,
+      "doi": "10.1001/jama.2026.20375",
+      "pmid": "42998244",
+      "pmcid": "PMC13744639",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-04",
+      "index": 0,
+      "doi": "10.1001/jamaoncol.2017.2925",
+      "pmid": "28975219",
+      "pmcid": "PMC6583041",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-04",
+      "index": 1,
+      "doi": "10.1001/jamadermatol.2015.2707",
+      "pmid": "26501224",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-04",
+      "index": 2,
+      "doi": "10.5009/gnl260262",
+      "pmid": "42935301",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-05",
+      "index": 0,
+      "doi": "10.1016/j.hrtlng.2026.102868",
+      "pmid": "42247832",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-05",
+      "index": 1,
+      "doi": "10.3389/fnagi.2026.1866416",
+      "pmid": "42812463",
+      "pmcid": "PMC13619808",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-05",
+      "index": 2,
+      "doi": "10.3389/fneur.2026.1902614",
+      "pmid": "42723896",
+      "pmcid": "PMC13558011",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-06",
+      "index": 0,
+      "doi": "10.1093/ehjci/jeaf371",
+      "pmid": "41460750",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-06",
+      "index": 1,
+      "doi": "10.1016/j.nuclcard.2025.102508",
+      "pmid": "41072605",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-06",
+      "index": 2,
+      "doi": "10.1186/s12874-026-03008-7",
+      "pmid": "42732052",
+      "pmcid": "PMC13571326",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-07",
+      "index": 0,
+      "doi": "10.1016/j.jchf.2020.07.005",
+      "pmid": "33039446",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-07",
+      "index": 1,
+      "doi": "10.1093/aje/kwab235",
+      "pmid": "34550319",
+      "pmcid": "PMC9180943",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M2-07",
+      "index": 2,
+      "doi": "10.1186/s12874-020-01040-9",
+      "pmid": "32711456",
+      "pmcid": "PMC7382086",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-01",
+      "index": 0,
+      "doi": "10.1080/00273171.2011.568786",
+      "pmid": "21818162",
+      "pmcid": "PMC3144483",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-01",
+      "index": 1,
+      "doi": "10.1214/09-sts313",
+      "pmid": "20871802",
+      "pmcid": "PMC2943670",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-01",
+      "index": 2,
+      "doi": "10.1007/s00262-026-04488-8",
+      "pmid": "42400648",
+      "pmcid": "PMC13612769",
+      "verified": true,
+      "source": "local_xml:PMC13612769.xml"
+    },
+    {
+      "card_id": "M3-02",
+      "index": 0,
+      "doi": "10.1093/aje/kwn164",
+      "pmid": "18682488",
+      "pmcid": "PMC2732954",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-02",
+      "index": 1,
+      "doi": "10.1002/sim.6607",
+      "pmid": "26238958",
+      "pmcid": "PMC4626409",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-02",
+      "index": 2,
+      "doi": "10.1001/jamaneurol.2025.0353",
+      "pmid": "40193118",
+      "pmcid": "PMC11976648",
+      "verified": true,
+      "source": "local_xml:pmc11976648.xml"
+    },
+    {
+      "card_id": "M3-02",
+      "index": 3,
+      "doi": "10.1371/journal.pmed.1005277",
+      "pmid": "42862855",
+      "pmcid": "PMC13671639",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-03",
+      "index": 0,
+      "doi": "10.1001/jama.2020.7819",
+      "pmid": "32369102",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-03",
+      "index": 1,
+      "doi": "10.1093/ije/dyag249",
+      "pmid": "42981494",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-03",
+      "index": 2,
+      "doi": "10.2337/dc26-2069",
+      "pmid": "42937520",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-03",
+      "index": 3,
+      "doi": "10.1016/j.lanhl.2025.100804",
+      "pmid": "41448219",
+      "pmcid": "PMC12776590",
+      "verified": true,
+      "source": "local_xml:pmc12776590.xml"
+    },
+    {
+      "card_id": "M3-04",
+      "index": 0,
+      "doi": "10.1093/aje/kww165",
+      "pmid": "27941068",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-04",
+      "index": 1,
+      "doi": "10.1002/sim.7628",
+      "pmid": "29687470",
+      "pmcid": "PMC6032875",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-04",
+      "index": 2,
+      "doi": "10.1093/aje/kwae447",
+      "pmid": "39673761",
+      "pmcid": "PMC12527275",
+      "verified": true,
+      "source": "local_xml:pmc12527275.xml"
+    },
+    {
+      "card_id": "M3-04",
+      "index": 3,
+      "doi": "10.1007/s00134-025-07805-4",
+      "pmid": "39998658",
+      "pmcid": "PMC12018524",
+      "verified": true,
+      "source": "local_xml:pmc12018524.xml"
+    },
+    {
+      "card_id": "M3-05",
+      "index": 0,
+      "doi": "10.1093/aje/kwag236",
+      "pmid": "42768735",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-05",
+      "index": 1,
+      "doi": "10.1093/aje/kwag284",
+      "pmid": "42986185",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-05",
+      "index": 2,
+      "doi": "10.1186/s40635-026-00972-8",
+      "pmid": "42809156",
+      "pmcid": "PMC13624219",
+      "verified": true,
+      "source": "local_xml:pmc13624219.xml"
+    },
+    {
+      "card_id": "M3-06",
+      "index": 0,
+      "doi": "10.1093/ehjqcco/qcaf117",
+      "pmid": "41026891",
+      "pmcid": "PMC12770902",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-06",
+      "index": 1,
+      "doi": "10.1002/pds.70248",
+      "pmid": "41287049",
+      "pmcid": "PMC12644305",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M3-06",
+      "index": 2,
+      "doi": "10.1186/s12874-026-02926-w",
+      "pmid": "42381111",
+      "pmcid": "PMC13584297",
+      "verified": true,
+      "source": "local_xml:PMC13584297.xml"
+    },
+    {
+      "card_id": "M4-01",
+      "index": 0,
+      "doi": "10.1016/j.ebiom.2026.106466",
+      "pmid": "42697072",
+      "pmcid": "PMC13572180",
+      "verified": true,
+      "source": "local_xml:PMC13572180.xml"
+    },
+    {
+      "card_id": "M4-01",
+      "index": 1,
+      "doi": "10.1016/j.ophtha.2026.12.006",
+      "pmid": "43166801",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M4-01",
+      "index": 2,
+      "doi": "10.1371/journal.pmed.1005262",
+      "pmid": "42809593",
+      "pmcid": "PMC13645231",
+      "verified": true,
+      "source": "local_xml:pmc13645231.xml"
+    },
+    {
+      "card_id": "M4-02",
+      "index": 0,
+      "doi": "10.1001/jamanetworkopen.2026.33680",
+      "pmid": "42742942",
+      "pmcid": "PMC13579435",
+      "verified": true,
+      "source": "local_xml:pmc13579435.xml"
+    },
+    {
+      "card_id": "M4-02",
+      "index": 1,
+      "doi": "10.1001/jamanetworkopen.2026.37061",
+      "pmid": "42832200",
+      "pmcid": "PMC13639776",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M4-02",
+      "index": 2,
+      "doi": "10.2147/clep.s618946",
+      "pmid": "42801249",
+      "pmcid": "PMC13615852",
+      "verified": true,
+      "source": "local_xml:pmc13615852.xml"
+    },
+    {
+      "card_id": "M4-03",
+      "index": 0,
+      "doi": "10.1016/s2468-2667(26)00128-3",
+      "pmid": "42480566",
+      "pmcid": "PMC13752250",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M4-03",
+      "index": 1,
+      "doi": "10.1093/aje/kwag072",
+      "pmid": "41921057",
+      "pmcid": "PMC13231862",
+      "verified": true,
+      "source": "local_xml:pmc13231862.xml"
+    },
+    {
+      "card_id": "M4-03",
+      "index": 2,
+      "doi": "10.1016/j.eclinm.2026.104220",
+      "pmid": "42831062",
+      "pmcid": "PMC13634272",
+      "verified": true,
+      "source": "local_xml:pmc13634272.xml"
+    },
+    {
+      "card_id": "M4-04",
+      "index": 0,
+      "doi": "10.1186/s12916-025-04489-x",
+      "pmid": "41286771",
+      "pmcid": "PMC12642279",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M4-04",
+      "index": 1,
+      "doi": "10.1093/eurheartj/ehag176",
+      "pmid": "41989103",
+      "pmcid": "PMC13472681",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M4-04",
+      "index": 2,
+      "doi": "10.1093/aje/kwae410",
+      "pmid": "39445377",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M4-05",
+      "index": 0,
+      "doi": "10.1001/jamaoncol.2026.4659",
+      "pmid": "43056125",
+      "pmcid": "PMC13786098",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M4-05",
+      "index": 1,
+      "doi": "10.2337/dc26-2011",
+      "pmid": "43070925",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M4-05",
+      "index": 2,
+      "doi": "10.1093/aje/kwag306",
+      "pmid": "43122937",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-01",
+      "index": 0,
+      "doi": "10.1136/bmjopen-2017-020683",
+      "pmid": "29982203",
+      "pmcid": "PMC6042544",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-01",
+      "index": 1,
+      "doi": "10.1186/s12872-026-06629-4",
+      "pmid": "43114142",
+      "pmcid": "PMC13818435",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-01",
+      "index": 2,
+      "doi": "10.3389/fnagi.2026.1910500",
+      "pmid": "42609491",
+      "pmcid": "PMC13478263",
+      "verified": true,
+      "source": "local_xml:PMC13478263.xml"
+    },
+    {
+      "card_id": "M5-01",
+      "index": 3,
+      "doi": "10.1186/s12916-026-05382-x",
+      "pmid": "42972407",
+      "pmcid": "PMC13729354",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-02",
+      "index": 0,
+      "doi": "10.1001/jamanetworkopen.2021.0169",
+      "pmid": "33630089",
+      "pmcid": "PMC7907956",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-02",
+      "index": 1,
+      "doi": "10.1002/ana.25463",
+      "pmid": "30851128",
+      "pmcid": "PMC6518998",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-02",
+      "index": 2,
+      "doi": "10.1093/brain/awaa286",
+      "pmid": "33068398",
+      "pmcid": "PMC7719022",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-03",
+      "index": 0,
+      "doi": "10.1001/jamasurg.2021.6339",
+      "pmid": "34878511",
+      "pmcid": "PMC8655669",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-03",
+      "index": 1,
+      "doi": "10.1001/jamasurg.2023.3744",
+      "pmid": "37647075",
+      "pmcid": "PMC10469289",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-03",
+      "index": 2,
+      "doi": "10.1177/11206721261518012",
+      "pmid": "43216251",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-04",
+      "index": 0,
+      "doi": "10.1093/eurheartj/ehab413",
+      "pmid": "34333624",
+      "pmcid": "PMC8423468",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-04",
+      "index": 1,
+      "doi": "10.1038/s44161-024-00438-8",
+      "pmid": "39196113",
+      "pmcid": "PMC13265155",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-04",
+      "index": 2,
+      "doi": "10.1371/journal.pmed.1004109",
+      "pmid": "36256607",
+      "pmcid": "PMC9578599",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-05",
+      "index": 0,
+      "doi": "10.1001/jamanetworkopen.2026.48479",
+      "pmid": "43165173",
+      "pmcid": "PMC13856696",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-05",
+      "index": 1,
+      "doi": "10.1093/ndt/gfag089",
+      "pmid": "41990459",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-05",
+      "index": 2,
+      "doi": "10.1186/s12874-026-02875-4",
+      "pmid": "42135742",
+      "pmcid": "PMC13177884",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-06",
+      "index": 0,
+      "doi": "10.1007/s10964-023-01770-1",
+      "pmid": "36995523",
+      "pmcid": "PMC10175374",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-06",
+      "index": 1,
+      "doi": "10.1002/jad.12017",
+      "pmid": "35353417",
+      "pmcid": "PMC9087620",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M5-06",
+      "index": 2,
+      "doi": "10.1016/j.sleep.2019.10.018",
+      "pmid": "31887607",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-01",
+      "index": 0,
+      "doi": "10.1002/sim.3841",
+      "pmid": "20087875",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-01",
+      "index": 1,
+      "doi": "10.1093/eurheartj/ehag330",
+      "pmid": "42129520",
+      "pmcid": "PMC13893500",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-01",
+      "index": 2,
+      "doi": "10.1186/s12916-026-05222-y",
+      "pmid": "43140139",
+      "pmcid": "PMC13835825",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-01",
+      "index": 3,
+      "doi": "10.7326/m23-2742",
+      "pmid": "38950403",
+      "pmcid": "PMC11819980",
+      "verified": true,
+      "source": "local_xml:pmc11819980.xml"
+    },
+    {
+      "card_id": "M6-02",
+      "index": 0,
+      "doi": "10.1002/sim.1545",
+      "pmid": "12973787",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-02",
+      "index": 1,
+      "doi": "10.1186/s12872-026-05691-2",
+      "pmid": "41792634",
+      "pmcid": "PMC13077953",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-02",
+      "index": 2,
+      "doi": "10.1186/s12986-026-01149-6",
+      "pmid": "42237399",
+      "pmcid": "PMC13463820",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-03",
+      "index": 0,
+      "doi": "10.1093/aje/kwp163",
+      "pmid": "19584129",
+      "pmcid": "PMC2733862",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-03",
+      "index": 1,
+      "doi": "10.1371/journal.pone.0139984",
+      "pmid": "26461112",
+      "pmcid": "PMC4604082",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-03",
+      "index": 2,
+      "doi": "10.1177/0962280217710835",
+      "pmid": "28555522",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-03",
+      "index": 3,
+      "doi": "10.1186/s12916-026-05069-3",
+      "pmid": "42471677",
+      "pmcid": "PMC13455226",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-04",
+      "index": 0,
+      "doi": "10.1097/ede.0000000000000121",
+      "pmid": "25000145",
+      "pmcid": "PMC4220271",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-04",
+      "index": 1,
+      "doi": "10.1037/a0031034",
+      "pmid": "23379553",
+      "pmcid": "PMC3659198",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-04",
+      "index": 2,
+      "doi": "10.1093/ije/dyy236",
+      "pmid": "30452641",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-04",
+      "index": 3,
+      "doi": "10.1093/aje/kwaf282",
+      "pmid": "41414959",
+      "pmcid": "PMC13066325",
+      "verified": true,
+      "source": "local_xml:PMC13066325.xml"
+    },
+    {
+      "card_id": "M6-05",
+      "index": 0,
+      "doi": "10.1007/s13253-014-0180-3",
+      "pmid": "30505142",
+      "pmcid": "PMC6261506",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-05",
+      "index": 1,
+      "doi": "10.1021/ehp.6c00155",
+      "pmid": "42148041",
+      "pmcid": "PMC13151037",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-05",
+      "index": 2,
+      "doi": "10.1021/ehp.6c00071",
+      "pmid": "42852016",
+      "pmcid": "PMC13648093",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-05",
+      "index": 3,
+      "doi": "10.1186/s12889-026-27983-0",
+      "pmid": "42215904",
+      "pmcid": "PMC13418992",
+      "verified": true,
+      "source": "local_xml:PMC13418992.xml"
+    },
+    {
+      "card_id": "M6-06",
+      "index": 0,
+      "doi": "10.1289/ehp5838",
+      "pmid": "32255670",
+      "pmcid": "PMC7228100",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-06",
+      "index": 1,
+      "doi": "10.1186/s12916-026-04653-x",
+      "pmid": "41593633",
+      "pmcid": "PMC12924484",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-06",
+      "index": 2,
+      "doi": "10.1093/aje/kwaf196",
+      "pmid": "40908923",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-06",
+      "index": 3,
+      "doi": "10.1038/s41598-024-56468-6",
+      "pmid": "38459117",
+      "pmcid": "PMC10924083",
+      "verified": true,
+      "source": "local_xml:PMC10924083.xml"
+    },
+    {
+      "card_id": "M6-07",
+      "index": 0,
+      "doi": "10.1093/biostatistics/kxu058",
+      "pmid": "25532525",
+      "pmcid": "PMC5963470",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-07",
+      "index": 1,
+      "doi": "10.1186/s12940-018-0413-y",
+      "pmid": "30126431",
+      "pmcid": "PMC6102907",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-07",
+      "index": 2,
+      "doi": "10.1186/s12916-026-04653-x",
+      "pmid": "41593633",
+      "pmcid": "PMC12924484",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-07",
+      "index": 3,
+      "doi": "10.1093/ije/dyag235",
+      "pmid": "42966014",
+      "pmcid": "PMC13723334",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-08",
+      "index": 0,
+      "doi": "10.1016/j.lanwpc.2026.102040",
+      "pmid": "43168802",
+      "pmcid": "PMC13851967",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-08",
+      "index": 1,
+      "doi": "10.1186/s12940-026-01309-4",
+      "pmid": "42177497",
+      "pmcid": "PMC13390211",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-08",
+      "index": 2,
+      "doi": "10.3389/fpubh.2026.1958416",
+      "pmid": "43201431",
+      "pmcid": "PMC13874323",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-09",
+      "index": 0,
+      "doi": "10.1001/jamaoto.2019.3375",
+      "pmid": "31725853",
+      "pmcid": "PMC6865840",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-09",
+      "index": 1,
+      "doi": "10.1001/jamasurg.2016.4686",
+      "pmid": "27926759",
+      "pmcid": "PMC5637731",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-09",
+      "index": 2,
+      "doi": "10.2337/dc17-2232",
+      "pmid": "29440113",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-10",
+      "index": 0,
+      "doi": "10.1161/circulationaha.120.045810",
+      "pmid": "33034202",
+      "pmcid": "PMC7686082",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-10",
+      "index": 1,
+      "doi": "10.1001/jamaneurol.2020.4920",
+      "pmid": "33393981",
+      "pmcid": "PMC7783596",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M6-10",
+      "index": 2,
+      "doi": "10.1016/j.eclinm.2023.102107",
+      "pmid": "37654668",
+      "pmcid": "PMC10466236",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-01",
+      "index": 0,
+      "doi": "10.1186/s12916-014-0241-z",
+      "pmid": "25563062",
+      "pmcid": "PMC4284921",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-01",
+      "index": 1,
+      "doi": "10.1136/bmj-2023-078378",
+      "pmid": "38626948",
+      "pmcid": "PMC11019967",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-01",
+      "index": 2,
+      "doi": "10.1136/bmj.m441",
+      "pmid": "32188600",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-01",
+      "index": 3,
+      "doi": "10.1001/jamanetworkopen.2023.14748",
+      "pmid": "37219907",
+      "pmcid": "PMC10208140",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-02",
+      "index": 0,
+      "doi": "10.1177/0272989x06295361",
+      "pmid": "17099194",
+      "pmcid": "PMC2577036",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-02",
+      "index": 1,
+      "doi": "10.1186/s12916-019-1466-7",
+      "pmid": "31842878",
+      "pmcid": "PMC6912996",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-02",
+      "index": 2,
+      "doi": "10.1001/jama.2017.12126",
+      "pmid": "29049590",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-02",
+      "index": 3,
+      "doi": "10.1016/j.eclinm.2026.104346",
+      "pmid": "43141415",
+      "pmcid": "PMC13835007",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-03",
+      "index": 0,
+      "doi": "10.1016/j.jclinepi.2015.04.005",
+      "pmid": "25981519",
+      "pmcid": "PMC5578404",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-03",
+      "index": 1,
+      "doi": "10.1177/0962280214558972",
+      "pmid": "25411322",
+      "pmcid": "PMC5394463",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-03",
+      "index": 2,
+      "doi": "10.1016/j.eclinm.2026.104279",
+      "pmid": "43022301",
+      "pmcid": "PMC13755345",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-04",
+      "index": 0,
+      "doi": "10.1016/s2352-3018(19)30137-7",
+      "pmid": "31285183",
+      "pmcid": "PMC7152802",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-04",
+      "index": 1,
+      "doi": "10.1186/s12916-022-02449-3",
+      "pmid": "35965319",
+      "pmcid": "PMC9377110",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-04",
+      "index": 2,
+      "doi": "10.1001/jamaneurol.2021.5420",
+      "pmid": "35188950",
+      "pmcid": "PMC8861899",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-05",
+      "index": 0,
+      "doi": "10.1038/s41586-024-08167-5",
+      "pmid": "39506116",
+      "pmcid": "PMC11655358",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-05",
+      "index": 1,
+      "doi": "10.1038/s41591-024-03398-5",
+      "pmid": "39762425",
+      "pmcid": "PMC11922749",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-05",
+      "index": 2,
+      "doi": "10.1038/s41467-022-28421-6",
+      "pmid": "35145098",
+      "pmcid": "PMC8831564",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-06",
+      "index": 0,
+      "doi": "10.1186/s12911-026-03580-4",
+      "pmid": "42907983",
+      "pmcid": "PMC13688817",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-06",
+      "index": 1,
+      "doi": "10.3389/fneur.2026.1955966",
+      "pmid": "43100944",
+      "pmcid": "PMC13808919",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-06",
+      "index": 2,
+      "doi": "10.1371/journal.pdig.0001847",
+      "pmid": "43118171",
+      "pmcid": "PMC13822994",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-07",
+      "index": 0,
+      "doi": "10.1016/s2589-7500(19)30159-1",
+      "pmid": "32864596",
+      "pmcid": "PMC7450858",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-07",
+      "index": 1,
+      "doi": "10.1038/s41467-020-18497-3",
+      "pmid": "32968067",
+      "pmcid": "PMC7511309",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M7-07",
+      "index": 2,
+      "doi": "10.1148/radiol.2020203511",
+      "pmid": "33231531",
+      "pmcid": "PMC7993244",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-01",
+      "index": 0,
+      "doi": "10.1002/gepi.21758",
+      "pmid": "24114802",
+      "pmcid": "PMC4377079",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-01",
+      "index": 1,
+      "doi": "10.1093/ije/dyv080",
+      "pmid": "26050253",
+      "pmcid": "PMC4469799",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-01",
+      "index": 2,
+      "doi": "10.1001/jama.2021.18236",
+      "pmid": "34698778",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-01",
+      "index": 3,
+      "doi": "10.1371/journal.pmed.1004802",
+      "pmid": "42726788",
+      "pmcid": "PMC13568495",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-02",
+      "index": 0,
+      "doi": "10.1001/jamanetworkopen.2026.34827",
+      "pmid": "42758506",
+      "pmcid": "PMC13589272",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-02",
+      "index": 1,
+      "doi": "10.1001/jamahealthforum.2026.2226",
+      "pmid": "42467449",
+      "pmcid": "PMC13379738",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-02",
+      "index": 2,
+      "doi": "10.1161/circoutcomes.126.013919",
+      "pmid": "42990097",
+      "pmcid": "PMC13747662",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-03",
+      "index": 0,
+      "doi": "10.1038/s41586-025-08800-x",
+      "pmid": "40175543",
+      "pmcid": "PMC12058522",
+      "verified": true,
+      "source": "local_xml:pmc12058522.xml"
+    },
+    {
+      "card_id": "M8-03",
+      "index": 1,
+      "doi": "10.1016/s1474-4422(25)00455-7",
+      "pmid": "41579903",
+      "pmcid": "PMC13101831",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-03",
+      "index": 2,
+      "doi": "10.1161/jaha.125.047792",
+      "pmid": "41954047",
+      "pmcid": "PMC13279226",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-04",
+      "index": 0,
+      "doi": "10.1097/ede.0000000000001938",
+      "pmid": "41397233",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-04",
+      "index": 1,
+      "doi": "10.1001/jamanetworkopen.2026.0807",
+      "pmid": "41784961",
+      "pmcid": "PMC12964153",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-04",
+      "index": 2,
+      "doi": "10.1016/j.langlo.2026.104109",
+      "pmid": "43085375",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-05",
+      "index": 0,
+      "doi": "10.1038/s41591-021-01630-0",
+      "pmid": "34907393",
+      "pmcid": "PMC8863574",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-05",
+      "index": 1,
+      "doi": "10.1016/s0140-6736(21)00896-5",
+      "pmid": "34332652",
+      "pmcid": "PMC8321431",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-05",
+      "index": 2,
+      "doi": "10.1038/s41591-021-01556-7",
+      "pmid": "34697502",
+      "pmcid": "PMC8629105",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-06",
+      "index": 0,
+      "doi": "10.1186/s12874-021-01235-8",
+      "pmid": "33752604",
+      "pmcid": "PMC7986567",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-06",
+      "index": 1,
+      "doi": "10.1136/bmj.m2743",
+      "pmid": "32669358",
+      "pmcid": "PMC7360923",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-06",
+      "index": 2,
+      "doi": "10.1016/s2214-109x(21)00298-9",
+      "pmid": "34416213",
+      "pmcid": "PMC8386289",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-07",
+      "index": 0,
+      "doi": "10.1016/j.eclinm.2023.101967",
+      "pmid": "37131541",
+      "pmcid": "PMC10149185",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-07",
+      "index": 1,
+      "doi": "10.1001/jamadermatol.2020.3385",
+      "pmid": "33175100",
+      "pmcid": "PMC7658800",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M8-07",
+      "index": 2,
+      "doi": "10.1016/j.eclinm.2024.102684",
+      "pmid": "39007060",
+      "pmcid": "PMC11245995",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-01",
+      "index": 0,
+      "doi": "10.7326/m16-2607",
+      "pmid": "28693043",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-01",
+      "index": 1,
+      "doi": "10.1097/ede.0b013e3181d61eeb",
+      "pmid": "20335814",
+      "pmcid": "PMC3053408",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-01",
+      "index": 2,
+      "doi": "10.1007/s40471-020-00243-4",
+      "pmid": "33996381",
+      "pmcid": "PMC8118596",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-01",
+      "index": 3,
+      "doi": "10.1111/dom.71266",
+      "pmid": "42642357",
+      "pmcid": "PMC13646335",
+      "verified": true,
+      "source": "local_xml:pmc13646335.xml"
+    },
+    {
+      "card_id": "M9-02",
+      "index": 0,
+      "doi": "10.1093/ije/dyr218",
+      "pmid": "22253321",
+      "pmcid": "PMC3324457",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-02",
+      "index": 1,
+      "doi": "10.1007/s10654-005-7835-x",
+      "pmid": "16119429",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-02",
+      "index": 2,
+      "doi": "10.1056/nejmsr077003",
+      "pmid": "18032770",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-02",
+      "index": 3,
+      "doi": "10.1186/s12889-026-27873-5",
+      "pmid": "42192393",
+      "pmcid": "PMC13386850",
+      "verified": true,
+      "source": "local_xml:PMC13386850.xml"
+    },
+    {
+      "card_id": "M9-03",
+      "index": 0,
+      "doi": "10.1136/bmj.c221",
+      "pmid": "20139215",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-03",
+      "index": 1,
+      "doi": "10.1002/sim.7141",
+      "pmid": "27747915",
+      "pmcid": "PMC5297998",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-03",
+      "index": 2,
+      "doi": "10.1186/s12905-026-04767-7",
+      "pmid": "42972542",
+      "pmcid": "PMC13729411",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-03",
+      "index": 3,
+      "doi": "10.1016/j.jnha.2026.100983",
+      "pmid": "42727174",
+      "pmcid": "PMC13586862",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-04",
+      "index": 0,
+      "doi": "10.1016/j.chest.2021.04.035",
+      "pmid": "33905677",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-04",
+      "index": 1,
+      "doi": "10.1001/jamanetworkopen.2020.8741",
+      "pmid": "32573710",
+      "pmcid": "PMC7312389",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-04",
+      "index": 2,
+      "doi": "10.1002/pds.4801",
+      "pmid": "31168897",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-05",
+      "index": 0,
+      "doi": "10.1038/s41586-025-09797-z",
+      "pmid": "41299182",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-05",
+      "index": 1,
+      "doi": "10.1136/bmjmed-2022-000154",
+      "pmid": "36936564",
+      "pmcid": "PMC9978683",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-05",
+      "index": 2,
+      "doi": "10.1038/s41467-025-64497-6",
+      "pmid": "41152258",
+      "pmcid": "PMC12569274",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-06",
+      "index": 0,
+      "doi": "10.1136/bmj.n604",
+      "pmid": "33853828",
+      "pmcid": "PMC8044922",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-06",
+      "index": 1,
+      "doi": "10.1001/jamanetworkopen.2024.15051",
+      "pmid": "38837158",
+      "pmcid": "PMC11154161",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-06",
+      "index": 2,
+      "doi": "10.1001/jamacardio.2023.3241",
+      "pmid": "37755728",
+      "pmcid": "PMC10535010",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-07",
+      "index": 0,
+      "doi": "10.1038/s41467-023-40977-5",
+      "pmid": "37620332",
+      "pmcid": "PMC10449859",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-07",
+      "index": 1,
+      "doi": "10.1038/s41562-024-01970-0",
+      "pmid": "39284978",
+      "pmcid": "PMC11576506",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "M9-07",
+      "index": 2,
+      "doi": "10.1016/j.ophtha.2024.01.011",
+      "pmid": "38211825",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-01",
+      "index": 0,
+      "doi": "10.1186/s12874-026-02965-3",
+      "pmid": "43035657",
+      "pmcid": "PMC13772540",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-01",
+      "index": 1,
+      "doi": "10.1093/ajeadv/uuag045",
+      "pmid": "43236104",
+      "pmcid": "PMC13896077",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-01",
+      "index": 2,
+      "doi": "10.1016/j.xops.2025.100858",
+      "pmid": "40727323",
+      "pmcid": "PMC12301754",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-02",
+      "index": 0,
+      "doi": "10.1093/aje/kwag060",
+      "pmid": "41848193",
+      "pmcid": "PMC13419262",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-02",
+      "index": 1,
+      "doi": "10.1097/as9.0000000000000606",
+      "pmid": "41451181",
+      "pmcid": "PMC12727385",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-02",
+      "index": 2,
+      "doi": "10.1016/j.jsr.2024.12.007",
+      "pmid": "39986860",
+      "pmcid": "PMC12036673",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-03",
+      "index": 0,
+      "doi": "10.1093/aje/kwaf166",
+      "pmid": "40754790",
+      "pmcid": "PMC12459984",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-03",
+      "index": 1,
+      "doi": "10.1016/j.hrthm.2025.07.053",
+      "pmid": "40886748",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-03",
+      "index": 2,
+      "doi": "10.1016/j.jeph.2025.203144",
+      "pmid": "41192093",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-04",
+      "index": 0,
+      "doi": "10.1007/s10654-020-00707-3",
+      "pmid": "33428024",
+      "pmcid": "PMC8035269",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-04",
+      "index": 1,
+      "doi": "10.1212/wnl.0000000000207424",
+      "pmid": "37197993",
+      "pmcid": "PMC10435054",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S1-04",
+      "index": 2,
+      "doi": "10.1016/j.cgh.2021.01.014",
+      "pmid": "33453399",
+      "pmcid": "PMC12381940",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-01",
+      "index": 0,
+      "doi": "10.5334/gh.1554",
+      "pmid": "42180796",
+      "pmcid": "PMC13196674",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-01",
+      "index": 1,
+      "doi": "10.1001/jamanetworkopen.2026.45176",
+      "pmid": "43062829",
+      "pmcid": "PMC13788490",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-01",
+      "index": 2,
+      "doi": "10.1590/1980-549720250053",
+      "pmid": "41337538",
+      "pmcid": "PMC12667511",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-02",
+      "index": 0,
+      "doi": "10.1001/jama.2020.23068",
+      "pmid": "33320224",
+      "pmcid": "PMC7739139",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-02",
+      "index": 1,
+      "doi": "10.1159/000503004",
+      "pmid": "31563909",
+      "pmcid": "PMC6949364",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-02",
+      "index": 2,
+      "doi": "10.1016/j.lanepe.2022.100551",
+      "pmid": "36818237",
+      "pmcid": "PMC9929598",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-03",
+      "index": 0,
+      "doi": "10.1002/sim.70765",
+      "pmid": "42855169",
+      "pmcid": "PMC13652669",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-03",
+      "index": 1,
+      "doi": "10.1186/s12874-026-02986-y",
+      "pmid": "43073665",
+      "pmcid": "PMC13791528",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-03",
+      "index": 2,
+      "doi": "10.1177/1759720x261506733",
+      "pmid": "43129246",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-04",
+      "index": 0,
+      "doi": "10.1002/acr.80224",
+      "pmid": "43170562",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-04",
+      "index": 1,
+      "doi": "10.2147/nss.s633219",
+      "pmid": "42904162",
+      "pmcid": "PMC13682316",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S2-04",
+      "index": 2,
+      "doi": "10.1016/j.ijrobp.2026.06.3077",
+      "pmid": "42409271",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-01",
+      "index": 0,
+      "doi": "10.1002/pds.70354",
+      "pmid": "41902372",
+      "pmcid": "PMC13031884",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-01",
+      "index": 1,
+      "doi": "10.1016/j.jclinepi.2025.111880",
+      "pmid": "40578405",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-01",
+      "index": 2,
+      "doi": "10.1002/pds.70174",
+      "pmid": "40552744",
+      "pmcid": "PMC12186589",
+      "verified": true,
+      "source": "local_xml:PMC12186589.xml"
+    },
+    {
+      "card_id": "S3-02",
+      "index": 0,
+      "doi": "10.1097/ede.0000000000001974",
+      "pmid": "41849238",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-02",
+      "index": 1,
+      "doi": "10.1001/jamanetworkopen.2021.12539",
+      "pmid": "34132794",
+      "pmcid": "PMC8209612",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-02",
+      "index": 2,
+      "doi": "10.1136/jnnp-2026-338865",
+      "pmid": "43098721",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-03",
+      "index": 0,
+      "doi": "10.1093/ije/dyz134",
+      "pmid": "31263887",
+      "pmcid": "PMC7266553",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-03",
+      "index": 1,
+      "doi": "10.1097/ede.0000000000000972",
+      "pmid": "30896457",
+      "pmcid": "PMC6525095",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-03",
+      "index": 2,
+      "doi": "10.1093/aje/kwag211",
+      "pmid": "42670184",
+      "pmcid": "PMC13827152",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-04",
+      "index": 0,
+      "doi": "10.1016/s2215-0366(21)00084-5",
+      "pmid": "33836148",
+      "pmcid": "PMC8023694",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-04",
+      "index": 1,
+      "doi": "10.1016/s2215-0366(20)30462-4",
+      "pmid": "33181098",
+      "pmcid": "PMC7820108",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S3-04",
+      "index": 2,
+      "doi": "10.1016/s2215-0366(22)00260-7",
+      "pmid": "35987197",
+      "pmcid": "PMC9385200",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-01",
+      "index": 0,
+      "doi": "10.1002/pds.70048",
+      "pmid": "39586646",
+      "pmcid": "PMC11588434",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-01",
+      "index": 1,
+      "doi": "10.1177/03331024261464438",
+      "pmid": "42390441",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-01",
+      "index": 2,
+      "doi": "10.1007/s00223-026-01630-7",
+      "pmid": "42944858",
+      "pmcid": "",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-02",
+      "index": 0,
+      "doi": "10.1093/eurheartj/ehag102",
+      "pmid": "41684267",
+      "pmcid": "PMC13690819",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-02",
+      "index": 1,
+      "doi": "10.1016/j.lanepe.2026.101730",
+      "pmid": "42294354",
+      "pmcid": "PMC13262291",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-02",
+      "index": 2,
+      "doi": "10.1093/aje/kwag099",
+      "pmid": "42118586",
+      "pmcid": "PMC13405249",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-03",
+      "index": 0,
+      "doi": "10.1001/jamanetworkopen.2025.46822",
+      "pmid": "41343214",
+      "pmcid": "PMC12679329",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-03",
+      "index": 1,
+      "doi": "10.1093/aje/kwv445",
+      "pmid": "27455963",
+      "pmcid": "PMC4983651",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-03",
+      "index": 2,
+      "doi": "10.1186/s12874-022-01581-1",
+      "pmid": "35350993",
+      "pmcid": "PMC8962148",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-04",
+      "index": 0,
+      "doi": "10.1007/s10654-026-01430-1",
+      "pmid": "42484778",
+      "pmcid": "PMC13809295",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-04",
+      "index": 1,
+      "doi": "10.1186/s12916-026-05476-6",
+      "pmid": "43167729",
+      "pmcid": "PMC13853852",
+      "verified": true,
+      "source": "europepmc"
+    },
+    {
+      "card_id": "S4-04",
+      "index": 2,
+      "doi": "10.1007/s12561-026-09537-5",
+      "pmid": "43048665",
+      "pmcid": "PMC13776587",
+      "verified": true,
+      "source": "europepmc"
+    }
+  ]
+}

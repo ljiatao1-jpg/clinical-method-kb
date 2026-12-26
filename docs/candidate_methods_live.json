@@ -1,0 +1,2409 @@
+{
+  "generated_at": "2026-12-26T12:33:31Z",
+  "mode": "online",
+  "journals_queried": [
+    "New England Journal of Medicine",
+    "Lancet",
+    "JAMA",
+    "BMJ",
+    "Nature Medicine",
+    "Nature Communications",
+    "Circulation",
+    "Neurology",
+    "American Journal of Epidemiology",
+    "International Journal of Epidemiology",
+    "eClinicalMedicine",
+    "Lancet Regional Health"
+  ],
+  "pool_stats": {
+    "neutral_pool_docs": 899,
+    "kb_known_terms": 902
+  },
+  "candidates": [
+    {
+      "method_term": "Kaplan-Meier 曲线／估计",
+      "normalized_key": "kaplan meier 曲线／估计",
+      "paper_count": 140,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1093/ckj/sfaf401",
+          "pmid": "41822054",
+          "pmcid": "PMC12976209",
+          "title": "Hospital readmission in children on maintenance dialysis: a multicentre, prospective cohort study",
+          "journal": "Clinical Kidney Journal",
+          "year": 2025,
+          "snippet": "Neutral pool node match: Kaplan-Meier 曲线／估计 (描述:生存曲线呈现)"
+        },
+        {
+          "doi": "10.21037/jss-25-134",
+          "pmid": "41971908",
+          "pmcid": "PMC13063006",
+          "title": "Disease-modifying anti-rheumatic drugs are associated with increased readmission and reoperation rates following anterior cervical discectomy and fusion: a propensity-matched cohort study",
+          "journal": "Journal of Spine Surgery",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Kaplan-Meier 曲线／估计 (描述:生存曲线呈现)"
+        },
+        {
+          "doi": "10.2147/COPD.S589413",
+          "pmid": "42078912",
+          "pmcid": "PMC13135344",
+          "title": "Impact of an Integrated Medical-Nursing Clinical Pathway on 30-Day Readmission and Long-Term Prognosis in Patients with Acute Exacerbation of COPD: A Retrospective Cohort Study Using Real-World Data",
+          "journal": "International Journal of Chronic Obstructive Pulmonary Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Kaplan-Meier 曲线／估计 (描述:生存曲线呈现)"
+        },
+        {
+          "doi": "10.3389/fcvm.2026.1714384",
+          "pmid": "42095143",
+          "pmcid": "PMC13139105",
+          "title": "Impact of left ventricular ejection fraction on unplanned readmission after aortic regurgitation surgery: a single-center retrospective cohort study",
+          "journal": "Frontiers in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Kaplan-Meier 曲线／估计 (描述:生存曲线呈现)"
+        },
+        {
+          "doi": "10.31083/RCM45668",
+          "pmid": "42238647",
+          "pmcid": "PMC13227392",
+          "title": "Serum Hemoglobin-to-Creatinine Ratio and Post-Discharge Readmission or Mortality in Older Patients With Heart Failure: A Retrospective Cohort Study",
+          "journal": "Reviews in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Kaplan-Meier 曲线／估计 (描述:生存曲线呈现)"
+        }
+      ]
+    },
+    {
+      "method_term": "Log-rank 检验",
+      "normalized_key": "log rank 检验",
+      "paper_count": 103,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1093/ckj/sfaf401",
+          "pmid": "41822054",
+          "pmcid": "PMC12976209",
+          "title": "Hospital readmission in children on maintenance dialysis: a multicentre, prospective cohort study",
+          "journal": "Clinical Kidney Journal",
+          "year": 2025,
+          "snippet": "Neutral pool node match: Log-rank 检验 (诊断:生存曲线比较)"
+        },
+        {
+          "doi": "10.21037/jss-25-134",
+          "pmid": "41971908",
+          "pmcid": "PMC13063006",
+          "title": "Disease-modifying anti-rheumatic drugs are associated with increased readmission and reoperation rates following anterior cervical discectomy and fusion: a propensity-matched cohort study",
+          "journal": "Journal of Spine Surgery",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Log-rank 检验 (诊断:生存曲线比较)"
+        },
+        {
+          "doi": "10.2147/COPD.S589413",
+          "pmid": "42078912",
+          "pmcid": "PMC13135344",
+          "title": "Impact of an Integrated Medical-Nursing Clinical Pathway on 30-Day Readmission and Long-Term Prognosis in Patients with Acute Exacerbation of COPD: A Retrospective Cohort Study Using Real-World Data",
+          "journal": "International Journal of Chronic Obstructive Pulmonary Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Log-rank 检验 (诊断:生存曲线比较)"
+        },
+        {
+          "doi": "10.31083/RCM45668",
+          "pmid": "42238647",
+          "pmcid": "PMC13227392",
+          "title": "Serum Hemoglobin-to-Creatinine Ratio and Post-Discharge Readmission or Mortality in Older Patients With Heart Failure: A Retrospective Cohort Study",
+          "journal": "Reviews in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Log-rank 检验 (诊断:生存曲线比较)"
+        },
+        {
+          "doi": "10.2147/COPD.S614880",
+          "pmid": "42266893",
+          "pmcid": "PMC13245441",
+          "title": "Emphysema Phenotype and 1‑Year Readmission Risk After Acute Exacerbation of COPD: A Real-World Study Using Propensity Score-Based Methods",
+          "journal": "International Journal of Chronic Obstructive Pulmonary Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Log-rank 检验 (诊断:生存曲线比较)"
+        }
+      ]
+    },
+    {
+      "method_term": "变量筛选（逐步/前进/后退）",
+      "normalized_key": "变量筛选（逐步/前进/后退）",
+      "paper_count": 103,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1093/ckj/sfaf401",
+          "pmid": "41822054",
+          "pmcid": "PMC12976209",
+          "title": "Hospital readmission in children on maintenance dialysis: a multicentre, prospective cohort study",
+          "journal": "Clinical Kidney Journal",
+          "year": 2025,
+          "snippet": "Neutral pool node match: 变量筛选（逐步/前进/后退） (诊断:变量筛选流程)"
+        },
+        {
+          "doi": "10.1186/s12981-026-00862-9",
+          "pmid": "41689077",
+          "pmcid": "PMC13005466",
+          "title": "Factors associated with readmission risk in patients with HIV stratified by BMI: a hospital-based retrospective matched cohort study",
+          "journal": "AIDS Research and Therapy",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 变量筛选（逐步/前进/后退） (诊断:变量筛选流程)"
+        },
+        {
+          "doi": "10.1227/neuprac.0000000000000229",
+          "pmid": "41982321",
+          "pmcid": "PMC13075891",
+          "title": "Readmission Following Extracranial-Intracranial Bypass Surgery: Risk Factors and Patient Characteristics Using the ACS NSQIP Database",
+          "journal": "Neurosurgery Practice",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 变量筛选（逐步/前进/后退） (诊断:变量筛选流程)"
+        },
+        {
+          "doi": "10.7759/cureus.108815",
+          "pmid": "42291881",
+          "pmcid": "PMC13263182",
+          "title": "Unplanned Readmissions Due to Post-acute Myocardial Infarction Complications: Insights From the Nationwide Readmission Database (2016-2020)",
+          "journal": "Cureus",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 变量筛选（逐步/前进/后退） (诊断:变量筛选流程)"
+        },
+        {
+          "doi": "10.1186/s12877-026-07468-w",
+          "pmid": "42062928",
+          "pmcid": "PMC13276931",
+          "title": "Development and internal validation of a 30-day readmission risk model for older adults using Swiss electronic health record data: a retrospective cohort study",
+          "journal": "BMC Geriatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 变量筛选（逐步/前进/后退） (诊断:变量筛选流程)"
+        }
+      ]
+    },
+    {
+      "method_term": "时间结局分析（大类）",
+      "normalized_key": "时间结局分析（大类）",
+      "paper_count": 80,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.2147/COPD.S589413",
+          "pmid": "42078912",
+          "pmcid": "PMC13135344",
+          "title": "Impact of an Integrated Medical-Nursing Clinical Pathway on 30-Day Readmission and Long-Term Prognosis in Patients with Acute Exacerbation of COPD: A Retrospective Cohort Study Using Real-World Data",
+          "journal": "International Journal of Chronic Obstructive Pulmonary Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时间结局分析（大类） (大类:时间结局)"
+        },
+        {
+          "doi": "10.7759/cureus.108815",
+          "pmid": "42291881",
+          "pmcid": "PMC13263182",
+          "title": "Unplanned Readmissions Due to Post-acute Myocardial Infarction Complications: Insights From the Nationwide Readmission Database (2016-2020)",
+          "journal": "Cureus",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时间结局分析（大类） (大类:时间结局)"
+        },
+        {
+          "doi": "10.1186/s40249-026-01467-0",
+          "pmid": "42298652",
+          "pmcid": "PMC13267298",
+          "title": "Readmission and survival of hospitalized pulmonary tuberculosis patients: a nationwide record-based cohort analysis in Thailand (2017–2022)",
+          "journal": "Infectious Diseases of Poverty",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时间结局分析（大类） (大类:时间结局)"
+        },
+        {
+          "doi": "10.4174/astr.2026.111.1.1",
+          "pmid": "42428330",
+          "pmcid": "PMC13347101",
+          "title": "Prevalence, causes, management strategies, and outcomes of secondary interventions during long-term follow-up after endovascular aneurysm repair: a retrospective cohort study",
+          "journal": "Annals of Surgical Treatment and Research",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时间结局分析（大类） (大类:时间结局)"
+        },
+        {
+          "doi": "10.1186/s12882-026-05038-1",
+          "pmid": "42141398",
+          "pmcid": "PMC13360527",
+          "title": "Torque teno virus viral load and hospitalisation for infections in long-term kidney transplant recipients: a single-centre prospective cohort study",
+          "journal": "BMC Nephrology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时间结局分析（大类） (大类:时间结局)"
+        }
+      ]
+    },
+    {
+      "method_term": "完整个案分析",
+      "normalized_key": "完整个案分析",
+      "paper_count": 74,
+      "suggested_track": "side",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1093/ageing/afag066",
+          "pmid": "41947567",
+          "pmcid": "PMC13058271",
+          "title": "Permanent cognitive or physical impairment after transfer from long-term care to acute care: a retrospective cohort study",
+          "journal": "Age and Ageing",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 完整个案分析 (数据处理:缺失机制选择)"
+        },
+        {
+          "doi": "10.31083/RCM45668",
+          "pmid": "42238647",
+          "pmcid": "PMC13227392",
+          "title": "Serum Hemoglobin-to-Creatinine Ratio and Post-Discharge Readmission or Mortality in Older Patients With Heart Failure: A Retrospective Cohort Study",
+          "journal": "Reviews in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 完整个案分析 (数据处理:缺失机制选择)"
+        },
+        {
+          "doi": "10.1186/s12877-026-07468-w",
+          "pmid": "42062928",
+          "pmcid": "PMC13276931",
+          "title": "Development and internal validation of a 30-day readmission risk model for older adults using Swiss electronic health record data: a retrospective cohort study",
+          "journal": "BMC Geriatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 完整个案分析 (数据处理:缺失机制选择)"
+        },
+        {
+          "doi": "10.7759/cureus.109699",
+          "pmid": "42367495",
+          "pmcid": "PMC13300564",
+          "title": "Maternal Obesity and Risk of Hospital Readmission in Peripartum Cardiomyopathy: A Retrospective Cohort Study",
+          "journal": "Cureus",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 完整个案分析 (数据处理:缺失机制选择)"
+        },
+        {
+          "doi": "10.3390/tropicalmed11060156",
+          "pmid": "42347541",
+          "pmcid": "PMC13307818",
+          "title": "Factors Associated with Virological Non-Suppression Among People Living with HIV Receiving Antiretroviral Therapy in Kazakhstan: A National Registry-Based Study",
+          "journal": "Tropical Medicine and Infectious Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 完整个案分析 (数据处理:缺失机制选择)"
+        }
+      ]
+    },
+    {
+      "method_term": "共线性诊断（VIF／条件数）",
+      "normalized_key": "共线性诊断（vif／条件数）",
+      "paper_count": 73,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fpubh.2026.1776878",
+          "pmid": "41822939",
+          "pmcid": "PMC12975921",
+          "title": "Predicting 30-day readmission using DRG-based hospitalization data: a large real-world logistic regression model from a tertiary hospital",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共线性诊断（VIF／条件数） (诊断:共线性)"
+        },
+        {
+          "doi": "10.31083/RCM45668",
+          "pmid": "42238647",
+          "pmcid": "PMC13227392",
+          "title": "Serum Hemoglobin-to-Creatinine Ratio and Post-Discharge Readmission or Mortality in Older Patients With Heart Failure: A Retrospective Cohort Study",
+          "journal": "Reviews in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共线性诊断（VIF／条件数） (诊断:共线性)"
+        },
+        {
+          "doi": "10.1186/s12877-026-07468-w",
+          "pmid": "42062928",
+          "pmcid": "PMC13276931",
+          "title": "Development and internal validation of a 30-day readmission risk model for older adults using Swiss electronic health record data: a retrospective cohort study",
+          "journal": "BMC Geriatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共线性诊断（VIF／条件数） (诊断:共线性)"
+        },
+        {
+          "doi": "10.3390/tropicalmed11060156",
+          "pmid": "42347541",
+          "pmcid": "PMC13307818",
+          "title": "Factors Associated with Virological Non-Suppression Among People Living with HIV Receiving Antiretroviral Therapy in Kazakhstan: A National Registry-Based Study",
+          "journal": "Tropical Medicine and Infectious Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共线性诊断（VIF／条件数） (诊断:共线性)"
+        },
+        {
+          "doi": "10.1227/neuprac.0000000000000261",
+          "pmid": "42421893",
+          "pmcid": "PMC13344927",
+          "title": "Comparison of Bilateral and Unilateral Chronic Subdural Hematomas: A Retrospective Multi-institutional Cohort Study",
+          "journal": "Neurosurgery Practice",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共线性诊断（VIF／条件数） (诊断:共线性)"
+        }
+      ]
+    },
+    {
+      "method_term": "相关分析（Pearson/Spearman）",
+      "normalized_key": "相关分析（pearson/spearman）",
+      "paper_count": 66,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3390/ijns12020044",
+          "pmid": "42346733",
+          "pmcid": "PMC13300526",
+          "title": "Health Outcomes of Patients with Distal Urea Cycle Disorders Detected by Newborn Screening: Data from the Spanish National Registry",
+          "journal": "International Journal of Neonatal Screening",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 相关分析（Pearson/Spearman） (描述:相关与一致)"
+        },
+        {
+          "doi": "10.1002/advs.76455",
+          "pmid": "42474705",
+          "pmcid": "PMC13384034",
+          "title": "Multiscale Spatial Fusion Feature‐Driven Characterization of Gastric Cancer Invasive Margins: A Multicenter Cohort Study for Preoperative Accurate Differentiation Between T4a and T4b Subtypes",
+          "journal": "Advanced Science",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 相关分析（Pearson/Spearman） (描述:相关与一致)"
+        },
+        {
+          "doi": "10.3390/biomedicines14071615",
+          "pmid": "42512086",
+          "pmcid": "PMC13406601",
+          "title": "Chronic Air Pollution Exposure and the Immunomolecular Profile of Lung Cancer: A Regional Cohort Study",
+          "journal": "Biomedicines",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 相关分析（Pearson/Spearman） (描述:相关与一致)"
+        },
+        {
+          "doi": "10.1155/jonm/8833031",
+          "pmid": "42522113",
+          "pmcid": "PMC13415755",
+          "title": "Longitudinal Analysis and Predictive Modeling of Nursing‐Sensitive Quality Indicators in Hemodialysis",
+          "journal": "Journal of Nursing Management",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 相关分析（Pearson/Spearman） (描述:相关与一致)"
+        },
+        {
+          "doi": "10.1186/s12889-026-27983-0",
+          "pmid": "42215904",
+          "pmcid": "PMC13418992",
+          "title": "Synergistic effects of ambient particulate matter and extreme weather events on arthritis risk: a prospective cohort study",
+          "journal": "BMC Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 相关分析（Pearson/Spearman） (描述:相关与一致)"
+        }
+      ]
+    },
+    {
+      "method_term": "平衡诊断（SMD／绝对标准化均数差）",
+      "normalized_key": "平衡诊断（smd／绝对标准化均数差）",
+      "paper_count": 65,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1186/s12889-026-26510-5",
+          "pmid": "41654798",
+          "pmcid": "PMC12930546",
+          "title": "COVID-19 infections in German long-term care facilities: a descriptive three-level analysis using claims and infection statistics data from October 2020 to March 2021",
+          "journal": "BMC Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 平衡诊断（SMD／绝对标准化均数差） (诊断:平衡诊断)"
+        },
+        {
+          "doi": "10.2147/COPD.S614880",
+          "pmid": "42266893",
+          "pmcid": "PMC13245441",
+          "title": "Emphysema Phenotype and 1‑Year Readmission Risk After Acute Exacerbation of COPD: A Real-World Study Using Propensity Score-Based Methods",
+          "journal": "International Journal of Chronic Obstructive Pulmonary Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 平衡诊断（SMD／绝对标准化均数差） (诊断:平衡诊断)"
+        },
+        {
+          "doi": "10.7759/cureus.109699",
+          "pmid": "42367495",
+          "pmcid": "PMC13300564",
+          "title": "Maternal Obesity and Risk of Hospital Readmission in Peripartum Cardiomyopathy: A Retrospective Cohort Study",
+          "journal": "Cureus",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 平衡诊断（SMD／绝对标准化均数差） (诊断:平衡诊断)"
+        },
+        {
+          "doi": "10.1111/jdi.70335",
+          "pmid": "42099203",
+          "pmcid": "PMC13327341",
+          "title": "Effect of sodium–glucose cotransporter 2 inhibitors on heart failure readmission in older patients with diabetes: A Japanese claims‐based cohort study",
+          "journal": "Journal of Diabetes Investigation",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 平衡诊断（SMD／绝对标准化均数差） (诊断:平衡诊断)"
+        },
+        {
+          "doi": "10.34067/KID.0000001141",
+          "pmid": "41774506",
+          "pmcid": "PMC13337160",
+          "title": "Longitudinal Changes in the Impact of Socioeconomic Status on Graft Failure in Kidney Transplantation",
+          "journal": "Kidney360",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 平衡诊断（SMD／绝对标准化均数差） (诊断:平衡诊断)"
+        }
+      ]
+    },
+    {
+      "method_term": "ROC 曲线",
+      "normalized_key": "roc 曲线",
+      "paper_count": 62,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fpubh.2026.1776878",
+          "pmid": "41822939",
+          "pmcid": "PMC12975921",
+          "title": "Predicting 30-day readmission using DRG-based hospitalization data: a large real-world logistic regression model from a tertiary hospital",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: ROC 曲线 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1186/s12981-026-00862-9",
+          "pmid": "41689077",
+          "pmcid": "PMC13005466",
+          "title": "Factors associated with readmission risk in patients with HIV stratified by BMI: a hospital-based retrospective matched cohort study",
+          "journal": "AIDS Research and Therapy",
+          "year": 2026,
+          "snippet": "Neutral pool node match: ROC 曲线 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1136/bmjopen-2025-108273",
+          "pmid": "41932702",
+          "pmcid": "PMC13052753",
+          "title": "Synthetic data-augmented machine learning for 30-day readmission prediction in patients with chronic conditions: a retrospective real-world study",
+          "journal": "BMJ Open",
+          "year": 2026,
+          "snippet": "Neutral pool node match: ROC 曲线 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.31083/RCM45668",
+          "pmid": "42238647",
+          "pmcid": "PMC13227392",
+          "title": "Serum Hemoglobin-to-Creatinine Ratio and Post-Discharge Readmission or Mortality in Older Patients With Heart Failure: A Retrospective Cohort Study",
+          "journal": "Reviews in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: ROC 曲线 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1186/s12882-026-05038-1",
+          "pmid": "42141398",
+          "pmcid": "PMC13360527",
+          "title": "Torque teno virus viral load and hospitalisation for infections in long-term kidney transplant recipients: a single-centre prospective cohort study",
+          "journal": "BMC Nephrology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: ROC 曲线 (诊断:区分度与校准)"
+        }
+      ]
+    },
+    {
+      "method_term": "似然比检验",
+      "normalized_key": "似然比检验",
+      "paper_count": 58,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.34172/aim.34367",
+          "pmid": "42604417",
+          "pmcid": "PMC13338494",
+          "title": "Assessement of Survival and its Affecting Factors in Adult Liver Transplant Patients: A Retrospective Cohort Study",
+          "journal": "Archives of Iranian Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 似然比检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.1016/j.envint.2026.110297",
+          "pmid": "42134200",
+          "pmcid": "PMC13348564",
+          "title": "Prenatal and postnatal household air pollution and longitudinal growth trajectories: results from long-term follow up of the GRAPHS cohort",
+          "journal": "Environment international",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 似然比检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.1186/s12913-026-14716-7",
+          "pmid": "42157250",
+          "pmcid": "PMC13366998",
+          "title": "Association between readmission and mortality in patients with ischemic stroke: evidence from national health insurance service database of South Korea",
+          "journal": "BMC Health Services Research",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 似然比检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.3390/jcdd13070310",
+          "pmid": "42505887",
+          "pmcid": "PMC13409770",
+          "title": "Prognostic Factors of Acute Heart Failure: A Regional Population Registry",
+          "journal": "Journal of Cardiovascular Development and Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 似然比检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.1080/0886022X.2026.2697546",
+          "pmid": "42535878",
+          "pmcid": "PMC13431026",
+          "title": "Prognostic value of left ventricular peak strain dispersion for cardiovascular events in patients undergoing maintenance haemodialysis: a single-center retrospective cohort study with propensity score matching",
+          "journal": "Renal Failure",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 似然比检验 (诊断:模型比较与拟合优度)"
+        }
+      ]
+    },
+    {
+      "method_term": "发病率／人时率",
+      "normalized_key": "发病率／人时率",
+      "paper_count": 57,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1186/s12889-026-26510-5",
+          "pmid": "41654798",
+          "pmcid": "PMC12930546",
+          "title": "COVID-19 infections in German long-term care facilities: a descriptive three-level analysis using claims and infection statistics data from October 2020 to March 2021",
+          "journal": "BMC Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 发病率／人时率 (描述:发生率与人时)"
+        },
+        {
+          "doi": "10.1093/ageing/afag066",
+          "pmid": "41947567",
+          "pmcid": "PMC13058271",
+          "title": "Permanent cognitive or physical impairment after transfer from long-term care to acute care: a retrospective cohort study",
+          "journal": "Age and Ageing",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 发病率／人时率 (描述:发生率与人时)"
+        },
+        {
+          "doi": "10.7759/cureus.109699",
+          "pmid": "42367495",
+          "pmcid": "PMC13300564",
+          "title": "Maternal Obesity and Risk of Hospital Readmission in Peripartum Cardiomyopathy: A Retrospective Cohort Study",
+          "journal": "Cureus",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 发病率／人时率 (描述:发生率与人时)"
+        },
+        {
+          "doi": "10.1007/s11255-026-05026-2",
+          "pmid": "41566119",
+          "pmcid": "PMC13309425",
+          "title": "De novo urothelial carcinoma in kidney transplant recipients: a single-center retrospective cohort study",
+          "journal": "International Urology and Nephrology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 发病率／人时率 (描述:发生率与人时)"
+        },
+        {
+          "doi": "10.1002/advs.76455",
+          "pmid": "42474705",
+          "pmcid": "PMC13384034",
+          "title": "Multiscale Spatial Fusion Feature‐Driven Characterization of Gastric Cancer Invasive Margins: A Multicenter Cohort Study for Preoperative Accurate Differentiation Between T4a and T4b Subtypes",
+          "journal": "Advanced Science",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 发病率／人时率 (描述:发生率与人时)"
+        }
+      ]
+    },
+    {
+      "method_term": "Bootstrap／重抽样／置换检验",
+      "normalized_key": "bootstrap／重抽样／置换检验",
+      "paper_count": 53,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fpubh.2026.1776878",
+          "pmid": "41822939",
+          "pmcid": "PMC12975921",
+          "title": "Predicting 30-day readmission using DRG-based hospitalization data: a large real-world logistic regression model from a tertiary hospital",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bootstrap／重抽样／置换检验 (诊断:不确定性量化)"
+        },
+        {
+          "doi": "10.1186/s12877-026-07468-w",
+          "pmid": "42062928",
+          "pmcid": "PMC13276931",
+          "title": "Development and internal validation of a 30-day readmission risk model for older adults using Swiss electronic health record data: a retrospective cohort study",
+          "journal": "BMC Geriatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bootstrap／重抽样／置换检验 (诊断:不确定性量化)"
+        },
+        {
+          "doi": "10.3390/jcdd13070310",
+          "pmid": "42505887",
+          "pmcid": "PMC13409770",
+          "title": "Prognostic Factors of Acute Heart Failure: A Regional Population Registry",
+          "journal": "Journal of Cardiovascular Development and Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bootstrap／重抽样／置换检验 (诊断:不确定性量化)"
+        },
+        {
+          "doi": "10.3390/nu18152408",
+          "pmid": "42588031",
+          "pmcid": "PMC13468458",
+          "title": "Nutritional Risk Profiles and Poor Self-Perceived Oral Health in Hungarian Adults: A Population-Based Study with Monte Carlo Population-Attributable Fraction Estimation",
+          "journal": "Nutrients",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bootstrap／重抽样／置换检验 (诊断:不确定性量化)"
+        },
+        {
+          "doi": "10.3389/fmed.2026.1850489",
+          "pmid": "42598091",
+          "pmcid": "PMC13470256",
+          "title": "Resting heart rate as an independent predictor of major adverse cardiovascular events in patients receiving maintenance hemodialysis: a prospective cohort study",
+          "journal": "Frontiers in Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bootstrap／重抽样／置换检验 (诊断:不确定性量化)"
+        }
+      ]
+    },
+    {
+      "method_term": "AUC / AUROC",
+      "normalized_key": "auc / auroc",
+      "paper_count": 45,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fpubh.2026.1776878",
+          "pmid": "41822939",
+          "pmcid": "PMC12975921",
+          "title": "Predicting 30-day readmission using DRG-based hospitalization data: a large real-world logistic regression model from a tertiary hospital",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: AUC / AUROC (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.31083/RCM45668",
+          "pmid": "42238647",
+          "pmcid": "PMC13227392",
+          "title": "Serum Hemoglobin-to-Creatinine Ratio and Post-Discharge Readmission or Mortality in Older Patients With Heart Failure: A Retrospective Cohort Study",
+          "journal": "Reviews in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: AUC / AUROC (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1002/jcv2.70069",
+          "pmid": "42416639",
+          "pmcid": "PMC13339276",
+          "title": "Association of cumulative early medical events and neurodevelopmental conditions through a common latent factor—A population‐based twin study",
+          "journal": "JCPP Advances",
+          "year": 2025,
+          "snippet": "Neutral pool node match: AUC / AUROC (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3390/jcm15156084",
+          "pmid": "42590184",
+          "pmcid": "PMC13466548",
+          "title": "Agreement Between Transthoracic Echocardiography and Digital Subtraction Angiography for the Detection of Right Atrial Thrombus in Patients Undergoing Maintenance Hemodialysis: A Retrospective Cohort Study",
+          "journal": "Journal of Clinical Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: AUC / AUROC (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fmed.2026.1850489",
+          "pmid": "42598091",
+          "pmcid": "PMC13470256",
+          "title": "Resting heart rate as an independent predictor of major adverse cardiovascular events in patients receiving maintenance hemodialysis: a prospective cohort study",
+          "journal": "Frontiers in Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: AUC / AUROC (诊断:区分度与校准)"
+        }
+      ]
+    },
+    {
+      "method_term": "Benjamini-Hochberg（FDR）",
+      "normalized_key": "benjamini hochberg（fdr）",
+      "paper_count": 34,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1007/s00253-024-13316-x",
+          "pmid": "39466432",
+          "pmcid": "PMC11519154",
+          "title": "Gut microbiota predict retinopathy in patients with diabetes: A longitudinal cohort study",
+          "journal": "Applied Microbiology and Biotechnology",
+          "year": 2024,
+          "snippet": "Neutral pool node match: Benjamini-Hochberg（FDR） (诊断:多重比较校正)"
+        },
+        {
+          "doi": "10.7759/cureus.108815",
+          "pmid": "42291881",
+          "pmcid": "PMC13263182",
+          "title": "Unplanned Readmissions Due to Post-acute Myocardial Infarction Complications: Insights From the Nationwide Readmission Database (2016-2020)",
+          "journal": "Cureus",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Benjamini-Hochberg（FDR） (诊断:多重比较校正)"
+        },
+        {
+          "doi": "10.3390/jcm15145755",
+          "pmid": "42513669",
+          "pmcid": "PMC13412612",
+          "title": "Intercostal Nerve Block for Bilateral Thoracoscopic Sympathectomy: A Prospective Observational Cohort Comparison of Three Analgesic Protocols",
+          "journal": "Journal of Clinical Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Benjamini-Hochberg（FDR） (诊断:多重比较校正)"
+        },
+        {
+          "doi": "10.1038/s41531-026-01510-9",
+          "pmid": "42557251",
+          "pmcid": "PMC13443583",
+          "title": "Pesticide exposure and multidomain symptom burden in Parkinson’s disease: a longitudinal triangulation study",
+          "journal": "NPJ Parkinson's Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Benjamini-Hochberg（FDR） (诊断:多重比较校正)"
+        },
+        {
+          "doi": "10.1186/s12889-026-28080-y",
+          "pmid": "42265554",
+          "pmcid": "PMC13474785",
+          "title": "Indoor and outdoor air pollution exposure in relation to incident symptomatic knee osteoarthritis: a 10-year longitudinal cohort study in China",
+          "journal": "BMC Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Benjamini-Hochberg（FDR） (诊断:多重比较校正)"
+        }
+      ]
+    },
+    {
+      "method_term": "机器学习方法族",
+      "normalized_key": "机器学习方法族",
+      "paper_count": 30,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1136/bmjopen-2025-108273",
+          "pmid": "41932702",
+          "pmcid": "PMC13052753",
+          "title": "Synthetic data-augmented machine learning for 30-day readmission prediction in patients with chronic conditions: a retrospective real-world study",
+          "journal": "BMJ Open",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 机器学习方法族 (建模:机器学习)"
+        },
+        {
+          "doi": "10.1186/s12877-026-07468-w",
+          "pmid": "42062928",
+          "pmcid": "PMC13276931",
+          "title": "Development and internal validation of a 30-day readmission risk model for older adults using Swiss electronic health record data: a retrospective cohort study",
+          "journal": "BMC Geriatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 机器学习方法族 (建模:机器学习)"
+        },
+        {
+          "doi": "10.1017/neu.2026.10087",
+          "pmid": "42267473",
+          "pmcid": "PMC13369257",
+          "title": "The Danish Region Midt Schizophrenia Cohort – representative, long-term follow-up of first-episode schizophrenia spectrum disorder",
+          "journal": "Acta Neuropsychiatrica",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 机器学习方法族 (建模:机器学习)"
+        },
+        {
+          "doi": "10.1002/advs.76455",
+          "pmid": "42474705",
+          "pmcid": "PMC13384034",
+          "title": "Multiscale Spatial Fusion Feature‐Driven Characterization of Gastric Cancer Invasive Margins: A Multicenter Cohort Study for Preoperative Accurate Differentiation Between T4a and T4b Subtypes",
+          "journal": "Advanced Science",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 机器学习方法族 (建模:机器学习)"
+        },
+        {
+          "doi": "10.1186/s12889-026-27983-0",
+          "pmid": "42215904",
+          "pmcid": "PMC13418992",
+          "title": "Synergistic effects of ambient particulate matter and extreme weather events on arthritis risk: a prospective cohort study",
+          "journal": "BMC Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 机器学习方法族 (建模:机器学习)"
+        }
+      ]
+    },
+    {
+      "method_term": "模型比较与拟合优度",
+      "normalized_key": "模型比较与拟合优度",
+      "paper_count": 27,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1017/S0033291725100640",
+          "pmid": "40583526",
+          "pmcid": "PMC12234016",
+          "title": "Heritability of generalized anxiety stability: a longitudinal twin study among young adults",
+          "journal": "Psychological Medicine",
+          "year": 2025,
+          "snippet": "Neutral pool node match: 模型比较与拟合优度 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.2196/88045",
+          "pmid": "42441971",
+          "pmcid": "PMC13362886",
+          "title": "Long-Term Exposure to Particulate Matter 2.5 and Ozone and the Risk of Acute Respiratory Infections: Community-Based Prospective Cohort Study",
+          "journal": "JMIR Public Health and Surveillance",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 模型比较与拟合优度 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.1186/s12913-026-14716-7",
+          "pmid": "42157250",
+          "pmcid": "PMC13366998",
+          "title": "Association between readmission and mortality in patients with ischemic stroke: evidence from national health insurance service database of South Korea",
+          "journal": "BMC Health Services Research",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 模型比较与拟合优度 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.3390/jcdd13070310",
+          "pmid": "42505887",
+          "pmcid": "PMC13409770",
+          "title": "Prognostic Factors of Acute Heart Failure: A Regional Population Registry",
+          "journal": "Journal of Cardiovascular Development and Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 模型比较与拟合优度 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.3390/jcm15145755",
+          "pmid": "42513669",
+          "pmcid": "PMC13412612",
+          "title": "Intercostal Nerve Block for Bilateral Thoracoscopic Sympathectomy: A Prospective Observational Cohort Comparison of Three Analgesic Protocols",
+          "journal": "Journal of Clinical Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 模型比较与拟合优度 (诊断:模型比较与拟合优度)"
+        }
+      ]
+    },
+    {
+      "method_term": "聚类稳健／三明治／稳健方差",
+      "normalized_key": "聚类稳健／三明治／稳健方差",
+      "paper_count": 23,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1093/ageing/afag066",
+          "pmid": "41947567",
+          "pmcid": "PMC13058271",
+          "title": "Permanent cognitive or physical impairment after transfer from long-term care to acute care: a retrospective cohort study",
+          "journal": "Age and Ageing",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 聚类稳健／三明治／稳健方差 (诊断:方差与相关)"
+        },
+        {
+          "doi": "10.1186/s40249-026-01467-0",
+          "pmid": "42298652",
+          "pmcid": "PMC13267298",
+          "title": "Readmission and survival of hospitalized pulmonary tuberculosis patients: a nationwide record-based cohort analysis in Thailand (2017–2022)",
+          "journal": "Infectious Diseases of Poverty",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 聚类稳健／三明治／稳健方差 (诊断:方差与相关)"
+        },
+        {
+          "doi": "10.1002/jcv2.70141",
+          "pmid": "42416612",
+          "pmcid": "PMC13339111",
+          "title": "Association between ADHD symptoms and device‐measured physical activity and sedentary behavior in childhood: A population‐based twin study",
+          "journal": "JCPP Advances",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 聚类稳健／三明治／稳健方差 (诊断:方差与相关)"
+        },
+        {
+          "doi": "10.1186/s12889-026-27983-0",
+          "pmid": "42215904",
+          "pmcid": "PMC13418992",
+          "title": "Synergistic effects of ambient particulate matter and extreme weather events on arthritis risk: a prospective cohort study",
+          "journal": "BMC Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 聚类稳健／三明治／稳健方差 (诊断:方差与相关)"
+        },
+        {
+          "doi": "10.1080/0886022X.2026.2697546",
+          "pmid": "42535878",
+          "pmcid": "PMC13431026",
+          "title": "Prognostic value of left ventricular peak strain dispersion for cardiovascular events in patients undergoing maintenance haemodialysis: a single-center retrospective cohort study with propensity score matching",
+          "journal": "Renal Failure",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 聚类稳健／三明治／稳健方差 (诊断:方差与相关)"
+        }
+      ]
+    },
+    {
+      "method_term": "主成分／因子分析",
+      "normalized_key": "主成分／因子分析",
+      "paper_count": 21,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1017/S0033291725100640",
+          "pmid": "40583526",
+          "pmcid": "PMC12234016",
+          "title": "Heritability of generalized anxiety stability: a longitudinal twin study among young adults",
+          "journal": "Psychological Medicine",
+          "year": 2025,
+          "snippet": "Neutral pool node match: 主成分／因子分析 (结构:降维与潜结构)"
+        },
+        {
+          "doi": "10.1016/j.envint.2026.110297",
+          "pmid": "42134200",
+          "pmcid": "PMC13348564",
+          "title": "Prenatal and postnatal household air pollution and longitudinal growth trajectories: results from long-term follow up of the GRAPHS cohort",
+          "journal": "Environment international",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 主成分／因子分析 (结构:降维与潜结构)"
+        },
+        {
+          "doi": "10.1155/jonm/8833031",
+          "pmid": "42522113",
+          "pmcid": "PMC13415755",
+          "title": "Longitudinal Analysis and Predictive Modeling of Nursing‐Sensitive Quality Indicators in Hemodialysis",
+          "journal": "Journal of Nursing Management",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 主成分／因子分析 (结构:降维与潜结构)"
+        },
+        {
+          "doi": "10.3390/healthcare14152316",
+          "pmid": "42588284",
+          "pmcid": "PMC13465083",
+          "title": "Dynamics of Occupational Well-Being and Turnover Intention in Long-Term Care: A 12-Month Longitudinal Study of Nursing Assistants",
+          "journal": "Healthcare",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 主成分／因子分析 (结构:降维与潜结构)"
+        },
+        {
+          "doi": "10.3389/fendo.2026.1883581",
+          "pmid": "42625660",
+          "pmcid": "PMC13489890",
+          "title": "Association between nutritional‑inflammatory status and diabetic retinopathy in adults with diabetes: insights from a US population‑based survey and a Chinese hospital‑based clinical cohort",
+          "journal": "Frontiers in Endocrinology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 主成分／因子分析 (结构:降维与潜结构)"
+        }
+      ]
+    },
+    {
+      "method_term": "Brier 分数",
+      "normalized_key": "brier 分数",
+      "paper_count": 20,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fpubh.2026.1776878",
+          "pmid": "41822939",
+          "pmcid": "PMC12975921",
+          "title": "Predicting 30-day readmission using DRG-based hospitalization data: a large real-world logistic regression model from a tertiary hospital",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Brier 分数 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1002/advs.76455",
+          "pmid": "42474705",
+          "pmcid": "PMC13384034",
+          "title": "Multiscale Spatial Fusion Feature‐Driven Characterization of Gastric Cancer Invasive Margins: A Multicenter Cohort Study for Preoperative Accurate Differentiation Between T4a and T4b Subtypes",
+          "journal": "Advanced Science",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Brier 分数 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fmed.2026.1850489",
+          "pmid": "42598091",
+          "pmcid": "PMC13470256",
+          "title": "Resting heart rate as an independent predictor of major adverse cardiovascular events in patients receiving maintenance hemodialysis: a prospective cohort study",
+          "journal": "Frontiers in Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Brier 分数 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fcvm.2026.1900715",
+          "pmid": "42602006",
+          "pmcid": "PMC13473160",
+          "title": "In-hospital inflammatory-nutritional-renal trajectory phenotypes and 90-day readmission or mortality in patients with acute decompensated heart failure: a retrospective cohort study",
+          "journal": "Frontiers in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Brier 分数 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.5409/wjcp.118603",
+          "pmid": "42626140",
+          "pmcid": "PMC13491083",
+          "title": "Patterns of preterm admission, morbidity, and mortality in a tribal-district neonatal intensive care unit: A retrospective cohort study",
+          "journal": "World Journal of Clinical Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Brier 分数 (诊断:区分度与校准)"
+        }
+      ]
+    },
+    {
+      "method_term": "Wald 检验",
+      "normalized_key": "wald 检验",
+      "paper_count": 20,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1186/s12913-026-14716-7",
+          "pmid": "42157250",
+          "pmcid": "PMC13366998",
+          "title": "Association between readmission and mortality in patients with ischemic stroke: evidence from national health insurance service database of South Korea",
+          "journal": "BMC Health Services Research",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wald 检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.1016/j.xkme.2026.101441",
+          "pmid": "42534448",
+          "pmcid": "PMC13420716",
+          "title": "Association of Serum Chloride Concentration With All-Cause and Cardiovascular Mortality in Patients Undergoing Peritoneal Dialysis: The Fukuoka Peritoneal Dialysis Registry",
+          "journal": "Kidney Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wald 检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.1186/s12913-026-14852-0",
+          "pmid": "42231417",
+          "pmcid": "PMC13455493",
+          "title": "Characteristics, all-cause healthcare resource utilisation, and costs among high-risk adults with long COVID during Omicron predominance, 2022–2023: a retrospective cohort study using UK primary care data",
+          "journal": "BMC Health Services Research",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wald 检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.1186/s12944-026-02996-1",
+          "pmid": "42277873",
+          "pmcid": "PMC13479568",
+          "title": "Association of remnant cholesterol with long-term outcomes in kidney transplant recipients: a retrospective cohort study",
+          "journal": "Lipids in Health and Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wald 检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.3389/fpubh.2026.1894835",
+          "pmid": "42698419",
+          "pmcid": "PMC13541438",
+          "title": "Exercise is associated with lower all-cause mortality among older adults: a national cohort survival analysis with county-level industrial air pollution indicators",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wald 检验 (诊断:模型比较与拟合优度)"
+        }
+      ]
+    },
+    {
+      "method_term": "cause-specific 风险模型",
+      "normalized_key": "cause specific 风险模型",
+      "paper_count": 20,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1093/ageing/afag066",
+          "pmid": "41947567",
+          "pmcid": "PMC13058271",
+          "title": "Permanent cognitive or physical impairment after transfer from long-term care to acute care: a retrospective cohort study",
+          "journal": "Age and Ageing",
+          "year": 2026,
+          "snippet": "Neutral pool node match: cause-specific 风险模型 (建模:竞争风险)"
+        },
+        {
+          "doi": "10.3390/healthcare14152431",
+          "pmid": "42588399",
+          "pmcid": "PMC13465210",
+          "title": "Peripheral Blood Neutrophil–Monocyte-to-Lymphocyte Ratio and Long-Term All-Cause Mortality in Patients with Chronic Obstructive Pulmonary Disease: A Population-Based Primary Care Cohort Study",
+          "journal": "Healthcare",
+          "year": 2026,
+          "snippet": "Neutral pool node match: cause-specific 风险模型 (建模:竞争风险)"
+        },
+        {
+          "doi": "10.1016/j.jbo.2026.100791",
+          "pmid": "42598301",
+          "pmcid": "PMC13470572",
+          "title": "Risk of fracture among lung cancer survivors by cancer treatment modality: A population-based retrospective cohort study",
+          "journal": "Journal of Bone Oncology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: cause-specific 风险模型 (建模:竞争风险)"
+        },
+        {
+          "doi": "10.3389/fcvm.2026.1918446",
+          "pmid": "42620793",
+          "pmcid": "PMC13485804",
+          "title": "Frailty for cardiovascular risk stratification in CKM syndrome stages 0–3: a UK Biobank prospective cohort study",
+          "journal": "Frontiers in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: cause-specific 风险模型 (建模:竞争风险)"
+        },
+        {
+          "doi": "10.1080/0886022X.2026.2697399",
+          "pmid": "42635106",
+          "pmcid": "PMC13508538",
+          "title": "Post-procedural access blood flow and repeat endovascular intervention in hemodialysis vascular access: a recurrent-event cohort study",
+          "journal": "Renal Failure",
+          "year": 2026,
+          "snippet": "Neutral pool node match: cause-specific 风险模型 (建模:竞争风险)"
+        }
+      ]
+    },
+    {
+      "method_term": "DeLong 法（AUC 比较与 CI）",
+      "normalized_key": "delong 法（auc 比较与 ci）",
+      "paper_count": 19,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fcvm.2026.1900715",
+          "pmid": "42602006",
+          "pmcid": "PMC13473160",
+          "title": "In-hospital inflammatory-nutritional-renal trajectory phenotypes and 90-day readmission or mortality in patients with acute decompensated heart failure: a retrospective cohort study",
+          "journal": "Frontiers in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: DeLong 法（AUC 比较与 CI） (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.2147/COPD.S632787",
+          "pmid": "42683431",
+          "pmcid": "PMC13532656",
+          "title": "Admission Systemic Immune-Inflammation Index and 90-Day AECOPD-Related Unplanned Readmission: A Single-Center Retrospective Cohort Study",
+          "journal": "International Journal of Chronic Obstructive Pulmonary Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: DeLong 法（AUC 比较与 CI） (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fped.2026.1855210",
+          "pmid": "42688469",
+          "pmcid": "PMC13534139",
+          "title": "Admission red cell distribution width–to–albumin ratio and risk of neonatal pneumonia or culture-proven sepsis in preterm infants: a retrospective cohort study",
+          "journal": "Frontiers in Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: DeLong 法（AUC 比较与 CI） (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1167/tvst.15.9.3",
+          "pmid": "42684106",
+          "pmcid": "PMC13549403",
+          "title": "Improving Generalization of Deep Learning for Glaucoma Classification Under Real-World Domain Shift via Unsupervised Domain Adaptation",
+          "journal": "Translational Vision Science & Technology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: DeLong 法（AUC 比较与 CI） (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fped.2026.1910761",
+          "pmid": "42724090",
+          "pmcid": "PMC13558416",
+          "title": "Association between placental histological chorioamnionitis and respiratory distress syndrome in preterm infants: a retrospective cohort study",
+          "journal": "Frontiers in Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: DeLong 法（AUC 比较与 CI） (诊断:区分度与校准)"
+        }
+      ]
+    },
+    {
+      "method_term": "校准曲线／校准图",
+      "normalized_key": "校准曲线／校准图",
+      "paper_count": 19,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fpubh.2026.1776878",
+          "pmid": "41822939",
+          "pmcid": "PMC12975921",
+          "title": "Predicting 30-day readmission using DRG-based hospitalization data: a large real-world logistic regression model from a tertiary hospital",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 校准曲线／校准图 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1002/advs.76455",
+          "pmid": "42474705",
+          "pmcid": "PMC13384034",
+          "title": "Multiscale Spatial Fusion Feature‐Driven Characterization of Gastric Cancer Invasive Margins: A Multicenter Cohort Study for Preoperative Accurate Differentiation Between T4a and T4b Subtypes",
+          "journal": "Advanced Science",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 校准曲线／校准图 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fmed.2026.1850489",
+          "pmid": "42598091",
+          "pmcid": "PMC13470256",
+          "title": "Resting heart rate as an independent predictor of major adverse cardiovascular events in patients receiving maintenance hemodialysis: a prospective cohort study",
+          "journal": "Frontiers in Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 校准曲线／校准图 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fcvm.2026.1900715",
+          "pmid": "42602006",
+          "pmcid": "PMC13473160",
+          "title": "In-hospital inflammatory-nutritional-renal trajectory phenotypes and 90-day readmission or mortality in patients with acute decompensated heart failure: a retrospective cohort study",
+          "journal": "Frontiers in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 校准曲线／校准图 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.2147/COPD.S632787",
+          "pmid": "42683431",
+          "pmcid": "PMC13532656",
+          "title": "Admission Systemic Immune-Inflammation Index and 90-Day AECOPD-Related Unplanned Readmission: A Single-Center Retrospective Cohort Study",
+          "journal": "International Journal of Chronic Obstructive Pulmonary Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 校准曲线／校准图 (诊断:区分度与校准)"
+        }
+      ]
+    },
+    {
+      "method_term": "Hosmer-Lemeshow 拟合优度",
+      "normalized_key": "hosmer lemeshow 拟合优度",
+      "paper_count": 18,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fpubh.2026.1776878",
+          "pmid": "41822939",
+          "pmcid": "PMC12975921",
+          "title": "Predicting 30-day readmission using DRG-based hospitalization data: a large real-world logistic regression model from a tertiary hospital",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Hosmer-Lemeshow 拟合优度 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3390/jcm15145755",
+          "pmid": "42513669",
+          "pmcid": "PMC13412612",
+          "title": "Intercostal Nerve Block for Bilateral Thoracoscopic Sympathectomy: A Prospective Observational Cohort Comparison of Three Analgesic Protocols",
+          "journal": "Journal of Clinical Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Hosmer-Lemeshow 拟合优度 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.5409/wjcp.118603",
+          "pmid": "42626140",
+          "pmcid": "PMC13491083",
+          "title": "Patterns of preterm admission, morbidity, and mortality in a tribal-district neonatal intensive care unit: A retrospective cohort study",
+          "journal": "World Journal of Clinical Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Hosmer-Lemeshow 拟合优度 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3390/healthcare14162665",
+          "pmid": "42651434",
+          "pmcid": "PMC13511790",
+          "title": "Fear of Cancer Recurrence and Psychological Symptom Burden in Breast Cancer Survivors Without Evidence of Active Disease: A Cross-Sectional Real-World Study",
+          "journal": "Healthcare",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Hosmer-Lemeshow 拟合优度 (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fneph.2026.1886887",
+          "pmid": "42666154",
+          "pmcid": "PMC13521798",
+          "title": "Age-specific impact of different immunosuppressive regimens on kidney transplant outcomes: clinical evidence from the scientific registry of transplant recipients",
+          "journal": "Frontiers in Nephrology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Hosmer-Lemeshow 拟合优度 (诊断:区分度与校准)"
+        }
+      ]
+    },
+    {
+      "method_term": "失访／保留与应答（队列维持）",
+      "normalized_key": "失访／保留与应答（队列维持）",
+      "paper_count": 13,
+      "suggested_track": "side",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3390/healthcare14152316",
+          "pmid": "42588284",
+          "pmcid": "PMC13465083",
+          "title": "Dynamics of Occupational Well-Being and Turnover Intention in Long-Term Care: A 12-Month Longitudinal Study of Nursing Assistants",
+          "journal": "Healthcare",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 失访／保留与应答（队列维持） (诊断:随访完整性)"
+        },
+        {
+          "doi": "10.1186/s12903-026-08999-9",
+          "pmid": "42365300",
+          "pmcid": "PMC13584477",
+          "title": "Early twice-daily toothbrushing and adolescent dental caries: a causal inference analysis using the Longitudinal Study of Australian Children",
+          "journal": "BMC Oral Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 失访／保留与应答（队列维持） (诊断:随访完整性)"
+        },
+        {
+          "doi": "10.2196/95200",
+          "pmid": "42777182",
+          "pmcid": "PMC13600591",
+          "title": "Trajectories of Persistent Exposure to Self-Harm–Encouraging Websites and Subsequent Mental Health Outcomes in US Youth: Longitudinal Cohort Study",
+          "journal": "JMIR Mental Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 失访／保留与应答（队列维持） (诊断:随访完整性)"
+        },
+        {
+          "doi": "10.2196/94389",
+          "pmid": "42714935",
+          "pmcid": "PMC13601879",
+          "title": "Virtual Care Expansion and Physician Follow-Up Among Youth With First Mental Health Contact Through a Hospital: Population-Based Repeated Cross-Sectional Study",
+          "journal": "JMIR Mental Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 失访／保留与应答（队列维持） (诊断:随访完整性)"
+        },
+        {
+          "doi": "10.1186/s40359-026-04885-9",
+          "pmid": "42400099",
+          "pmcid": "PMC13602577",
+          "title": "Longitudinal pattern of bullying and cyberbullying victimization and perpetration in adolescence: a multi-method approach from the Bullying and Youth Mental Health Naples Study (BYMHNS)",
+          "journal": "BMC Psychology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 失访／保留与应答（队列维持） (诊断:随访完整性)"
+        }
+      ]
+    },
+    {
+      "method_term": "药物警戒不成比例分析",
+      "normalized_key": "药物警戒不成比例分析",
+      "paper_count": 13,
+      "suggested_track": "side",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fphar.2026.1907007",
+          "pmid": "42712776",
+          "pmcid": "PMC13550190",
+          "title": "Sex-specific pharmacovigilance signals and time-to-onset patterns of drug-related myoclonus and epileptic seizures: a real-world pharmacovigilance analysis",
+          "journal": "Frontiers in Pharmacology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 药物警戒不成比例分析 (设计:药物警戒/报告库)"
+        },
+        {
+          "doi": "10.1080/21645515.2026.2727805",
+          "pmid": "42695738",
+          "pmcid": "PMC13556953",
+          "title": "Pharmacovigilance signals of dupilumab among pediatric patients: A real‑world analysis based on the FAERS database",
+          "journal": "Human Vaccines & Immunotherapeutics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 药物警戒不成比例分析 (设计:药物警戒/报告库)"
+        },
+        {
+          "doi": "10.3389/fmed.2026.1894585",
+          "pmid": "42723825",
+          "pmcid": "PMC13557985",
+          "title": "Real-world safety profile of alectinib: a 10-year pharmacovigilance study based on the FDA adverse event reporting system",
+          "journal": "Frontiers in Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 药物警戒不成比例分析 (设计:药物警戒/报告库)"
+        },
+        {
+          "doi": "10.3389/fphar.2026.1882225",
+          "pmid": "42723821",
+          "pmcid": "PMC13558095",
+          "title": "Reporting patterns of suicide- and self-injury-related events involving liraglutide, semaglutide, and tirzepatide: data from the European pharmacovigilance database",
+          "journal": "Frontiers in Pharmacology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 药物警戒不成比例分析 (设计:药物警戒/报告库)"
+        },
+        {
+          "doi": "10.21037/jtd-2026-0893",
+          "pmid": "42724506",
+          "pmcid": "PMC13559307",
+          "title": "Adverse events associated with immune checkpoint inhibitors in combination with chemotherapy in lung cancer: a real-world analysis",
+          "journal": "Journal of Thoracic Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 药物警戒不成比例分析 (设计:药物警戒/报告库)"
+        }
+      ]
+    },
+    {
+      "method_term": "Meta 分析的固定／随机效应合并",
+      "normalized_key": "meta 分析的固定／随机效应合并",
+      "paper_count": 12,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1093/ageing/afag066",
+          "pmid": "41947567",
+          "pmcid": "PMC13058271",
+          "title": "Permanent cognitive or physical impairment after transfer from long-term care to acute care: a retrospective cohort study",
+          "journal": "Age and Ageing",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Meta 分析的固定／随机效应合并 (综合:文献合并)"
+        },
+        {
+          "doi": "10.1155/da/7344513",
+          "pmid": "42602681",
+          "pmcid": "PMC13474487",
+          "title": "Depression and Depressive Symptoms in Glaucoma: A Systematic Review and Meta‐Analysis of Comparative, Prevalence, and Longitudinal Evidence",
+          "journal": "Depression and Anxiety",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Meta 分析的固定／随机效应合并 (综合:文献合并)"
+        },
+        {
+          "doi": "10.1136/bmjresp-2025-003279",
+          "pmid": "42608143",
+          "pmcid": "PMC13504881",
+          "title": "Association between short-term exposure to air pollution and COVID-19: a case-crossover cohort study",
+          "journal": "BMJ Open Respiratory Research",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Meta 分析的固定／随机效应合并 (综合:文献合并)"
+        },
+        {
+          "doi": "10.3389/fimmu.2026.1738516",
+          "pmid": "42676682",
+          "pmcid": "PMC13526915",
+          "title": "Post-transplant malignancies in Taiwanese kidney transplant recipients: incidence, temporal trends, and immunosuppressive risk factors in a two-decade single-center cohort",
+          "journal": "Frontiers in Immunology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Meta 分析的固定／随机效应合并 (综合:文献合并)"
+        },
+        {
+          "doi": "10.1093/sexmed/qfag075",
+          "pmid": "42689252",
+          "pmcid": "PMC13537451",
+          "title": "Age at first sexual intercourse and frailty: Mendelian randomization and population-based evidence from NHANES and UK Biobank",
+          "journal": "Sexual Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Meta 分析的固定／随机效应合并 (综合:文献合并)"
+        }
+      ]
+    },
+    {
+      "method_term": "累积发生率 CIF",
+      "normalized_key": "累积发生率 cif",
+      "paper_count": 11,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fnagi.2026.1910500",
+          "pmid": "42609491",
+          "pmcid": "PMC13478263",
+          "title": "Joint trajectories of obesity and depressive symptoms and risk of incident glaucoma: a 16-year prospective cohort study from the Health and Retirement Study",
+          "journal": "Frontiers in Aging Neuroscience",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 累积发生率 CIF (描述:竞争事件呈现)"
+        },
+        {
+          "doi": "10.3389/fcvm.2026.1918446",
+          "pmid": "42620793",
+          "pmcid": "PMC13485804",
+          "title": "Frailty for cardiovascular risk stratification in CKM syndrome stages 0–3: a UK Biobank prospective cohort study",
+          "journal": "Frontiers in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 累积发生率 CIF (描述:竞争事件呈现)"
+        },
+        {
+          "doi": "10.1186/s40560-026-00925-z",
+          "pmid": "42665837",
+          "pmcid": "PMC13523487",
+          "title": "Association of serum uric acid, gout with incident sepsis: a large population-based prospective cohort study from UK Biobank",
+          "journal": "Journal of Intensive Care",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 累积发生率 CIF (描述:竞争事件呈现)"
+        },
+        {
+          "doi": "10.1016/j.eclinm.2026.104173",
+          "pmid": "42701415",
+          "pmcid": "PMC13545403",
+          "title": "Risks of adverse respiratory outcomes in adults with cancer over the course of survivorship compared with cancer-free individuals: a matched cohort study using linked English electronic health records",
+          "journal": "eClinicalMedicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 累积发生率 CIF (描述:竞争事件呈现)"
+        },
+        {
+          "doi": "10.2340/actadv.v106.adv-2026-0705",
+          "pmid": "42770912",
+          "pmcid": "PMC13595829",
+          "title": "Physical Activity and Risk of Autoimmune Bullous Skin Diseases: A Prospective Cohort Study",
+          "journal": "Acta Dermato-Venereologica",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 累积发生率 CIF (描述:竞争事件呈现)"
+        }
+      ]
+    },
+    {
+      "method_term": "组内相关系数 ICC",
+      "normalized_key": "组内相关系数 icc",
+      "paper_count": 11,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1186/s12916-026-05042-0",
+          "pmid": "42581362",
+          "pmcid": "PMC13464333",
+          "title": "Examining variations in adherence to guideline-recommended post-acute kidney injury care in primary care in England: a population-based cohort study",
+          "journal": "BMC Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 组内相关系数 ICC (描述:一致性与信度)"
+        },
+        {
+          "doi": "10.3390/healthcare14152316",
+          "pmid": "42588284",
+          "pmcid": "PMC13465083",
+          "title": "Dynamics of Occupational Well-Being and Turnover Intention in Long-Term Care: A 12-Month Longitudinal Study of Nursing Assistants",
+          "journal": "Healthcare",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 组内相关系数 ICC (描述:一致性与信度)"
+        },
+        {
+          "doi": "10.2196/97202",
+          "pmid": "42612202",
+          "pmcid": "PMC13485153",
+          "title": "Risk Factors of Arteriovenous Fistula Stenosis in Hemodialysis Patients Using Electronic Stethoscope Monitoring: Prospective Pilot Cohort Study",
+          "journal": "JMIR Formative Research",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 组内相关系数 ICC (描述:一致性与信度)"
+        },
+        {
+          "doi": "10.1186/s12903-026-08764-y",
+          "pmid": "42237316",
+          "pmcid": "PMC13505113",
+          "title": "Clinical outcomes of a Locator-bilateral segmental bar concept versus a conventional rigid bar concept for maxillary implant-supported overdentures: a retrospective cohort study",
+          "journal": "BMC Oral Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 组内相关系数 ICC (描述:一致性与信度)"
+        },
+        {
+          "doi": "10.1016/j.xkme.2026.101461",
+          "pmid": "42668456",
+          "pmcid": "PMC13524553",
+          "title": "Dynamic Medication Challenges in Hemodialysis: Rethinking Medication Therapy Management Strategies Through Longitudinal Trends",
+          "journal": "Kidney Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 组内相关系数 ICC (描述:一致性与信度)"
+        }
+      ]
+    },
+    {
+      "method_term": "Bonferroni / Holm / Sidak（控 FWER）",
+      "normalized_key": "bonferroni / holm / sidak（控 fwer）",
+      "paper_count": 10,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1016/j.lanepe.2026.101800",
+          "pmid": "42620719",
+          "pmcid": "PMC13486873",
+          "title": "Associations between osteoarthritis and comorbidities before and after diagnosis across four European primary care databases: a multinational case–control and cohort study",
+          "journal": "The Lancet Regional Health - Europe",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bonferroni / Holm / Sidak（控 FWER） (诊断:多重比较校正)"
+        },
+        {
+          "doi": "10.3390/healthcare14162563",
+          "pmid": "42651332",
+          "pmcid": "PMC13511762",
+          "title": "Procedural Optimization of Capsaicin 8% Patch Therapy Using Ultrasound-Guided Bilateral Ankle Nerve Block in Painful Diabetic Peripheral Neuropathy: A Retrospective Comparative Cohort Study",
+          "journal": "Healthcare",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bonferroni / Holm / Sidak（控 FWER） (诊断:多重比较校正)"
+        },
+        {
+          "doi": "10.1186/s40560-026-00925-z",
+          "pmid": "42665837",
+          "pmcid": "PMC13523487",
+          "title": "Association of serum uric acid, gout with incident sepsis: a large population-based prospective cohort study from UK Biobank",
+          "journal": "Journal of Intensive Care",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bonferroni / Holm / Sidak（控 FWER） (诊断:多重比较校正)"
+        },
+        {
+          "doi": "10.21037/tlcr-2026-0589",
+          "pmid": "42723688",
+          "pmcid": "PMC13557883",
+          "title": "Pulmonary metastasectomy and response-adapted preoperative surveillance in resectable metastatic osteosarcoma: a single-center retrospective cohort study with long-term follow-up",
+          "journal": "Translational Lung Cancer Research",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bonferroni / Holm / Sidak（控 FWER） (诊断:多重比较校正)"
+        },
+        {
+          "doi": "10.3389/fped.2026.1925513",
+          "pmid": "42724043",
+          "pmcid": "PMC13558431",
+          "title": "Longitudinal developmental trajectories of weight-standardized lung function in preterm (28–36 + 6 weeks) vs. term infants and independent perinatal risk factors: a single-center prospective cohort study",
+          "journal": "Frontiers in Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Bonferroni / Holm / Sidak（控 FWER） (诊断:多重比较校正)"
+        }
+      ]
+    },
+    {
+      "method_term": "分类指标（F1／敏感度／特异度）",
+      "normalized_key": "分类指标（f1／敏感度／特异度）",
+      "paper_count": 10,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1136/bmjopen-2025-108273",
+          "pmid": "41932702",
+          "pmcid": "PMC13052753",
+          "title": "Synthetic data-augmented machine learning for 30-day readmission prediction in patients with chronic conditions: a retrospective real-world study",
+          "journal": "BMJ Open",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 分类指标（F1／敏感度／特异度） (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1371/journal.pdig.0001603",
+          "pmid": "42658785",
+          "pmcid": "PMC13521382",
+          "title": "A novel inflammatory bowel disease registry powered by artificial intelligence and natural language processing",
+          "journal": "PLOS Digital Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 分类指标（F1／敏感度／特异度） (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.2196/91618",
+          "pmid": "42748492",
+          "pmcid": "PMC13581283",
+          "title": "Prediction Models for In-Hospital Delirium Using Routinely Collected Electronic Health Record Data: Systematic Review",
+          "journal": "JMIR Medical Informatics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 分类指标（F1／敏感度／特异度） (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fcimb.2026.1894489",
+          "pmid": "42769014",
+          "pmcid": "PMC13590296",
+          "title": "Development of interpretable machine learning models for predicting the probability of sepsis in patients with pulmonary fibrosis in the intensive care unit: based on MIMIC-IV and multi-database validation",
+          "journal": "Frontiers in Cellular and Infection Microbiology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 分类指标（F1／敏感度／特异度） (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.2196/90285",
+          "pmid": "42766803",
+          "pmcid": "PMC13592666",
+          "title": "Development and Validation of an Interpretable Machine Learning Model to Predict Mortality in Patients With Sepsis-Induced Coagulopathy: Multicenter Cohort Study",
+          "journal": "JMIR Medical Informatics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 分类指标（F1／敏感度／特异度） (诊断:区分度与校准)"
+        }
+      ]
+    },
+    {
+      "method_term": "Gray 检验（CIF 比较）",
+      "normalized_key": "gray 检验（cif 比较）",
+      "paper_count": 8,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fcimb.2026.1807316",
+          "pmid": "42534804",
+          "pmcid": "PMC13422407",
+          "title": "Hypertension is associated with an increased risk of peritoneal dialysis–associated peritonitis: a retrospective cohort study",
+          "journal": "Frontiers in Cellular and Infection Microbiology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Gray 检验（CIF 比较） (诊断:生存曲线比较)"
+        },
+        {
+          "doi": "10.3389/fcvm.2026.1918446",
+          "pmid": "42620793",
+          "pmcid": "PMC13485804",
+          "title": "Frailty for cardiovascular risk stratification in CKM syndrome stages 0–3: a UK Biobank prospective cohort study",
+          "journal": "Frontiers in Cardiovascular Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Gray 检验（CIF 比较） (诊断:生存曲线比较)"
+        },
+        {
+          "doi": "10.1016/j.clinsp.2026.101126",
+          "pmid": "42715905",
+          "pmcid": "PMC13573694",
+          "title": "Predictors of survival and renal replacement therapy in anca-associated vasculitis with renal involvement: An 11-year real-world cohort from North Macedonia",
+          "journal": "Clinics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Gray 检验（CIF 比较） (诊断:生存曲线比较)"
+        },
+        {
+          "doi": "10.1186/s40780-026-00604-z",
+          "pmid": "42365360",
+          "pmcid": "PMC13576305",
+          "title": "Risk modifiers of immune-related adverse events in patients with NSCLC undergoing immunotherapy: a retrospective cohort study",
+          "journal": "Journal of Pharmaceutical Health Care and Sciences",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Gray 检验（CIF 比较） (诊断:生存曲线比较)"
+        },
+        {
+          "doi": "10.1186/s12882-026-05351-9",
+          "pmid": "42754859",
+          "pmcid": "PMC13587378",
+          "title": "Nafamostat mesylate versus low-molecular-weight heparin during continuous renal replacement therapy in critically Ill adults: a single-center retrospective cohort study",
+          "journal": "BMC Nephrology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Gray 检验（CIF 比较） (诊断:生存曲线比较)"
+        }
+      ]
+    },
+    {
+      "method_term": "Wilson 得分区间",
+      "normalized_key": "wilson 得分区间",
+      "paper_count": 8,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1186/s12879-026-13656-1",
+          "pmid": "42226143",
+          "pmcid": "PMC13412369",
+          "title": "Trends in microbiology testing in Australian long-term care facilities: national cohort study",
+          "journal": "BMC Infectious Diseases",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wilson 得分区间 (诊断:不确定性量化)"
+        },
+        {
+          "doi": "10.1371/journal.pdig.0001603",
+          "pmid": "42658785",
+          "pmcid": "PMC13521382",
+          "title": "A novel inflammatory bowel disease registry powered by artificial intelligence and natural language processing",
+          "journal": "PLOS Digital Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wilson 得分区间 (诊断:不确定性量化)"
+        },
+        {
+          "doi": "10.3389/fped.2026.1923440",
+          "pmid": "42718862",
+          "pmcid": "PMC13553532",
+          "title": "Association of caffeine citrate plus vitamin A/D drops with bronchopulmonary dysplasia and respiratory outcomes in preterm infants born at <32 weeks’ gestation: a 72-h landmark retrospective cohort study",
+          "journal": "Frontiers in Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wilson 得分区间 (诊断:不确定性量化)"
+        },
+        {
+          "doi": "10.3390/diagnostics16172782",
+          "pmid": "42739212",
+          "pmcid": "PMC13564992",
+          "title": "Chronic Hypercapnic Respiratory Failure in COPD in Lithuania: National Registry Trends and Prehospital Emergency-Care Professionals’ Knowledge of Hypercapnia and Oxygen Therapy",
+          "journal": "Diagnostics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wilson 得分区间 (诊断:不确定性量化)"
+        },
+        {
+          "doi": "10.2196/88732",
+          "pmid": "42735002",
+          "pmcid": "PMC13573726",
+          "title": "Machine Learning–Based Prediction of Culture-Confirmed Neonatal Sepsis in a Tertiary Neonatal Intensive Care Unit: Retrospective Cohort Study",
+          "journal": "JMIR Medical Informatics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Wilson 得分区间 (诊断:不确定性量化)"
+        }
+      ]
+    },
+    {
+      "method_term": "时点依赖 ROC",
+      "normalized_key": "时点依赖 roc",
+      "paper_count": 8,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3390/diagnostics16172757",
+          "pmid": "42739187",
+          "pmcid": "PMC13565167",
+          "title": "Prognostic Value of Pretreatment [18F]FDG PET/CT Metabolic Parameters for Overall Survival in Esophageal Cancer: A Single-Center Retrospective Cohort with Long-Term Follow-Up",
+          "journal": "Diagnostics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时点依赖 ROC (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1186/s13019-026-04479-x",
+          "pmid": "42381074",
+          "pmcid": "PMC13591912",
+          "title": "C-reactive protein-albumin-lymphocyte (CALLY) index and all-cause and cardiovascular mortality in the general population: a national health and nutrition examination survey analysis",
+          "journal": "Journal of Cardiothoracic Surgery",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时点依赖 ROC (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3389/fsurg.2026.1922562",
+          "pmid": "42780903",
+          "pmcid": "PMC13597833",
+          "title": "Preoperative high-sensitivity C-reactive protein-to-albumin ratio predicts arteriovenous fistula failure in hemodialysis patients: a retrospective cohort study with landmark analysis",
+          "journal": "Frontiers in Surgery",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时点依赖 ROC (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.3390/curroncol33090534",
+          "pmid": "42782881",
+          "pmcid": "PMC13605751",
+          "title": "Pretreatment Ki67-to-ADC Ratio Predicts Prognosis in Breast Cancer Patients Receiving Neoadjuvant Chemotherapy: A Retrospective Cohort Study",
+          "journal": "Current Oncology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时点依赖 ROC (诊断:区分度与校准)"
+        },
+        {
+          "doi": "10.1186/s13099-026-00876-8",
+          "pmid": "42786516",
+          "pmcid": "PMC13613814",
+          "title": "Serial serum interleukin-8 trajectories are associated with progression from Helicobacter pylori–associated precancerous lesions to gastric cancer: a prospective longitudinal cohort study",
+          "journal": "Gut Pathogens",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 时点依赖 ROC (诊断:区分度与校准)"
+        }
+      ]
+    },
+    {
+      "method_term": "Aalen-Johansen 估计器",
+      "normalized_key": "aalen johansen 估计器",
+      "paper_count": 7,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3389/fneph.2026.1886887",
+          "pmid": "42666154",
+          "pmcid": "PMC13521798",
+          "title": "Age-specific impact of different immunosuppressive regimens on kidney transplant outcomes: clinical evidence from the scientific registry of transplant recipients",
+          "journal": "Frontiers in Nephrology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Aalen-Johansen 估计器 (描述:竞争事件呈现)"
+        },
+        {
+          "doi": "10.1111/1471-0528.70265",
+          "pmid": "42152801",
+          "pmcid": "PMC13571890",
+          "title": "Proteinuria in Preeclampsia and Long‐Term Risk of Maternal Kidney and Cardiovascular Disease: A Population‐Based Cohort Study",
+          "journal": "Bjog",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Aalen-Johansen 估计器 (描述:竞争事件呈现)"
+        },
+        {
+          "doi": "10.3389/fneur.2026.1849021",
+          "pmid": "42755529",
+          "pmcid": "PMC13581532",
+          "title": "Early pharmacologic venous thromboembolism prophylaxis and in-hospital mortality in ICU patients with intracerebral hemorrhage: a landmark, propensity-weighted cohort study",
+          "journal": "Frontiers in Neurology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Aalen-Johansen 估计器 (描述:竞争事件呈现)"
+        },
+        {
+          "doi": "10.1186/s13019-026-04479-x",
+          "pmid": "42381074",
+          "pmcid": "PMC13591912",
+          "title": "C-reactive protein-albumin-lymphocyte (CALLY) index and all-cause and cardiovascular mortality in the general population: a national health and nutrition examination survey analysis",
+          "journal": "Journal of Cardiothoracic Surgery",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Aalen-Johansen 估计器 (描述:竞争事件呈现)"
+        },
+        {
+          "doi": "10.1016/j.lanepe.2026.101863",
+          "pmid": "42780440",
+          "pmcid": "PMC13598166",
+          "title": "Multilayered childhood adversity and mortality: a population-based cohort study of 1.2 million individuals",
+          "journal": "The Lancet Regional Health - Europe",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Aalen-Johansen 估计器 (描述:竞争事件呈现)"
+        }
+      ]
+    },
+    {
+      "method_term": "广义可加模型 GAM／平滑项",
+      "normalized_key": "广义可加模型 gam／平滑项",
+      "paper_count": 7,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1080/07853890.2026.2707731",
+          "pmid": "42554626",
+          "pmcid": "PMC13446061",
+          "title": "Association of basal metabolic rate with mortality among cancer survivors: a cohort study emphasizing heterogeneity by gender and age",
+          "journal": "Annals of Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 广义可加模型 GAM／平滑项 (形式:样条与非线性)"
+        },
+        {
+          "doi": "10.1016/j.ebiom.2026.106420",
+          "pmid": "42556135",
+          "pmcid": "PMC13471318",
+          "title": "The combined impact of HLA and non-HLA mismatch between donors and recipients on kidney transplant survival: a genomic analysis in a prospective cohort",
+          "journal": "eBioMedicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 广义可加模型 GAM／平滑项 (形式:样条与非线性)"
+        },
+        {
+          "doi": "10.14309/ctg.0000000000001051",
+          "pmid": "42241831",
+          "pmcid": "PMC13502777",
+          "title": "Plasma Phospholipids and Incident Ulcerative Colitis: A Prospective Cohort Study in the UK Biobank",
+          "journal": "Clinical and Translational Gastroenterology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 广义可加模型 GAM／平滑项 (形式:样条与非线性)"
+        },
+        {
+          "doi": "10.1186/s12876-026-05041-8",
+          "pmid": "42374251",
+          "pmcid": "PMC13579735",
+          "title": "Association of postoperative day 1 procalcitonin levels with short-term mortality after liver transplantation: a single-center retrospective cohort study",
+          "journal": "BMC Gastroenterology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 广义可加模型 GAM／平滑项 (形式:样条与非线性)"
+        },
+        {
+          "doi": "10.1097/MD.0000000000050614",
+          "pmid": "42760653",
+          "pmcid": "PMC13593294",
+          "title": "Secondhand smoke exposure in never-smokers",
+          "journal": "Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 广义可加模型 GAM／平滑项 (形式:样条与非线性)"
+        }
+      ]
+    },
+    {
+      "method_term": "Delta 法（衍生量的 CI）",
+      "normalized_key": "delta 法（衍生量的 ci）",
+      "paper_count": 6,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.21037/jgo-2026-1-0141",
+          "pmid": "42434249",
+          "pmcid": "PMC13350656",
+          "title": "Excess late mortality among long-term gastric cancer survivors following gastrectomy: a population-based cohort study",
+          "journal": "Journal of Gastrointestinal Oncology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Delta 法（衍生量的 CI） (效应量:相加交互)"
+        },
+        {
+          "doi": "10.1186/s12889-026-27983-0",
+          "pmid": "42215904",
+          "pmcid": "PMC13418992",
+          "title": "Synergistic effects of ambient particulate matter and extreme weather events on arthritis risk: a prospective cohort study",
+          "journal": "BMC Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Delta 法（衍生量的 CI） (效应量:相加交互)"
+        },
+        {
+          "doi": "10.3389/fped.2026.1877628",
+          "pmid": "42723840",
+          "pmcid": "PMC13558139",
+          "title": "Gestational age–dependent risk patterns in small for gestational age preterm infants: a large multivariable cohort study",
+          "journal": "Frontiers in Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Delta 法（衍生量的 CI） (效应量:相加交互)"
+        },
+        {
+          "doi": "10.3389/fnut.2026.1902990",
+          "pmid": "42780141",
+          "pmcid": "PMC13597396",
+          "title": "Leisure-related sedentary time and physical activity with myocardial infarction incidence: a prospective cohort study",
+          "journal": "Frontiers in Nutrition",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Delta 法（衍生量的 CI） (效应量:相加交互)"
+        },
+        {
+          "doi": "10.3389/fmed.2026.1948093",
+          "pmid": "",
+          "pmcid": "PMC13619495",
+          "title": "Joint association of postoperative visual acuity status and baseline loneliness with cognitive impairment after cataract surgery in older adults: a retrospective cohort study",
+          "journal": "Frontiers in Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Delta 法（衍生量的 CI） (效应量:相加交互)"
+        }
+      ]
+    },
+    {
+      "method_term": "全部纳入法（enter）",
+      "normalized_key": "全部纳入法（enter）",
+      "paper_count": 6,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1590/1980-549720260024.supl.1",
+          "pmid": "42585513",
+          "pmcid": "PMC13427312",
+          "title": "Prevalence and associated factors of dental implant use in adults and older adults according to self-report and clinical examination: population-based study, SB Brasil 2023",
+          "journal": "Revista Brasileira de Epidemiologia (Brazilian Journal of Epidemiology)",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 全部纳入法（enter） (诊断:变量筛选流程)"
+        },
+        {
+          "doi": "10.3390/jcm15156084",
+          "pmid": "42590184",
+          "pmcid": "PMC13466548",
+          "title": "Agreement Between Transthoracic Echocardiography and Digital Subtraction Angiography for the Detection of Right Atrial Thrombus in Patients Undergoing Maintenance Hemodialysis: A Retrospective Cohort Study",
+          "journal": "Journal of Clinical Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 全部纳入法（enter） (诊断:变量筛选流程)"
+        },
+        {
+          "doi": "10.3389/fped.2026.1877628",
+          "pmid": "42723840",
+          "pmcid": "PMC13558139",
+          "title": "Gestational age–dependent risk patterns in small for gestational age preterm infants: a large multivariable cohort study",
+          "journal": "Frontiers in Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 全部纳入法（enter） (诊断:变量筛选流程)"
+        },
+        {
+          "doi": "10.52225/narra.v6i2.3131",
+          "pmid": "42724096",
+          "pmcid": "PMC13558872",
+          "title": "Association and predictive performance of platelet-to-lymphocyte ratio and maternal serum ferritin level for preterm birth: A prospective cohort study",
+          "journal": "Narra J",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 全部纳入法（enter） (诊断:变量筛选流程)"
+        },
+        {
+          "doi": "10.1186/s12889-025-25957-2",
+          "pmid": "42786442",
+          "pmcid": "PMC13602512",
+          "title": "Associations between physical activity levels and socioeconomic and occupational factors among a large workforce population: insights from an employee health cohort study",
+          "journal": "BMC Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 全部纳入法（enter） (诊断:变量筛选流程)"
+        }
+      ]
+    },
+    {
+      "method_term": "简单填补（众数／单值，非 MI）",
+      "normalized_key": "简单填补（众数／单值，非 mi）",
+      "paper_count": 6,
+      "suggested_track": "side",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1136/bmjopen-2026-117468",
+          "pmid": "42716688",
+          "pmcid": "PMC13561015",
+          "title": "Baseline and longitudinal measures of continuity of primary care and COPD-related service utilisation: a cohort study using Korean National Health Insurance Service claims data",
+          "journal": "BMJ Open",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 简单填补（众数／单值，非 MI） (数据处理:简单填补)"
+        },
+        {
+          "doi": "10.2196/88732",
+          "pmid": "42735002",
+          "pmcid": "PMC13573726",
+          "title": "Machine Learning–Based Prediction of Culture-Confirmed Neonatal Sepsis in a Tertiary Neonatal Intensive Care Unit: Retrospective Cohort Study",
+          "journal": "JMIR Medical Informatics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 简单填补（众数／单值，非 MI） (数据处理:简单填补)"
+        },
+        {
+          "doi": "10.2196/91618",
+          "pmid": "42748492",
+          "pmcid": "PMC13581283",
+          "title": "Prediction Models for In-Hospital Delirium Using Routinely Collected Electronic Health Record Data: Systematic Review",
+          "journal": "JMIR Medical Informatics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 简单填补（众数／单值，非 MI） (数据处理:简单填补)"
+        },
+        {
+          "doi": "10.1016/j.jnha.2026.100982",
+          "pmid": "42743792",
+          "pmcid": "PMC13594620",
+          "title": "Biological aging, circulating lipid biomarkers and pancreatic diseases: a prospective cohort study based on the UK Biobank",
+          "journal": "The Journal of Nutrition, Health & Aging",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 简单填补（众数／单值，非 MI） (数据处理:简单填补)"
+        },
+        {
+          "doi": "10.3389/ti.2026.16427",
+          "pmid": "42781435",
+          "pmcid": "PMC13598906",
+          "title": "Locus-specific HLA matching and induction therapy in simultaneous pancreas–kidney transplantation: a national UK cohort study",
+          "journal": "Transplant International",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 简单填补（众数／单值，非 MI） (数据处理:简单填补)"
+        }
+      ]
+    },
+    {
+      "method_term": "Reverse Kaplan-Meier（中位随访时间）",
+      "normalized_key": "reverse kaplan meier（中位随访时间）",
+      "paper_count": 4,
+      "suggested_track": "side",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3390/diagnostics16172757",
+          "pmid": "42739187",
+          "pmcid": "PMC13565167",
+          "title": "Prognostic Value of Pretreatment [18F]FDG PET/CT Metabolic Parameters for Overall Survival in Esophageal Cancer: A Single-Center Retrospective Cohort with Long-Term Follow-Up",
+          "journal": "Diagnostics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Reverse Kaplan-Meier（中位随访时间） (前提:随访时长报告)"
+        },
+        {
+          "doi": "10.3389/fnut.2026.1922232",
+          "pmid": "42774016",
+          "pmcid": "PMC13593403",
+          "title": "Association of healthy plant-based diet-lifestyle score with obesity-related cancer incidence and mortality: a prospective cohort study in the UK Biobank",
+          "journal": "Frontiers in Nutrition",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Reverse Kaplan-Meier（中位随访时间） (前提:随访时长报告)"
+        },
+        {
+          "doi": "10.3389/fsurg.2026.1922562",
+          "pmid": "42780903",
+          "pmcid": "PMC13597833",
+          "title": "Preoperative high-sensitivity C-reactive protein-to-albumin ratio predicts arteriovenous fistula failure in hemodialysis patients: a retrospective cohort study with landmark analysis",
+          "journal": "Frontiers in Surgery",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Reverse Kaplan-Meier（中位随访时间） (前提:随访时长报告)"
+        },
+        {
+          "doi": "10.3390/clinpract16090158",
+          "pmid": "42783081",
+          "pmcid": "PMC13605574",
+          "title": "Clinical Characteristics, Treatment Patterns, and Survival Outcomes of Right-Sided RAS/RAF Wild-Type Metastatic Colorectal Cancer: A Real-World Multicenter Cohort Study",
+          "journal": "Clinics and Practice",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Reverse Kaplan-Meier（中位随访时间） (前提:随访时长报告)"
+        },
+        {
+          "doi": "10.1016/j.eclinm.2026.104315",
+          "pmid": "43041843",
+          "pmcid": "PMC13771867",
+          "title": "National burden of lung cancer in Kazakhstan: a 10-year cohort study.",
+          "journal": "eClinicalMedicine",
+          "year": 2026,
+          "snippet": "he median follow-up time was 1930 days (reverse Kaplan-Meier method). The 1 month and 5-year survival rates were 83.79% and 20.20%, respecti"
+        }
+      ]
+    },
+    {
+      "method_term": "共同方法偏差（Harman 单因子／标记变量）",
+      "normalized_key": "共同方法偏差（harman 单因子／标记变量）",
+      "paper_count": 4,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3390/healthcare14152316",
+          "pmid": "42588284",
+          "pmcid": "PMC13465083",
+          "title": "Dynamics of Occupational Well-Being and Turnover Intention in Long-Term Care: A 12-Month Longitudinal Study of Nursing Assistants",
+          "journal": "Healthcare",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共同方法偏差（Harman 单因子／标记变量） (诊断:测量质量)"
+        },
+        {
+          "doi": "10.3389/fpubh.2026.1898663",
+          "pmid": "42798522",
+          "pmcid": "PMC13612362",
+          "title": "Longitudinal association between negative life events and depression among Chinese senior high school students: the mediating role of psychological inflexibility and the moderating role of meaning in life",
+          "journal": "Frontiers in Public Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共同方法偏差（Harman 单因子／标记变量） (诊断:测量质量)"
+        },
+        {
+          "doi": "10.3389/fpsyt.2026.1915264",
+          "pmid": "42798866",
+          "pmcid": "PMC13613051",
+          "title": "Longitudinal associations between relationship quality and prosocial behavior in Chinese adolescents: the mediating role of meaning in life",
+          "journal": "Frontiers in Psychiatry",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共同方法偏差（Harman 单因子／标记变量） (诊断:测量质量)"
+        },
+        {
+          "doi": "10.3389/fpsyg.2026.1920476",
+          "pmid": "42807490",
+          "pmcid": "PMC13617057",
+          "title": "Do positive childhood experiences reduce children’s deviant behavior in physical education learning?—A longitudinal validation based on a latent variable growth model",
+          "journal": "Frontiers in Psychology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 共同方法偏差（Harman 单因子／标记变量） (诊断:测量质量)"
+        }
+      ]
+    },
+    {
+      "method_term": "双重稳健估计（加权＋模型调整）",
+      "normalized_key": "双重稳健估计（加权＋模型调整）",
+      "paper_count": 4,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.2147/COPD.S614880",
+          "pmid": "42266893",
+          "pmcid": "PMC13245441",
+          "title": "Emphysema Phenotype and 1‑Year Readmission Risk After Acute Exacerbation of COPD: A Real-World Study Using Propensity Score-Based Methods",
+          "journal": "International Journal of Chronic Obstructive Pulmonary Disease",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 双重稳健估计（加权＋模型调整） (混杂控制:双重稳健)"
+        },
+        {
+          "doi": "10.1007/s00784-026-07092-3",
+          "pmid": "42616161",
+          "pmcid": "PMC13490201",
+          "title": "Perioperative loxoprofen sodium is associated with lower pain and anxiety levels in dental implant surgery: a cohort study in China",
+          "journal": "Clinical Oral Investigations",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 双重稳健估计（加权＋模型调整） (混杂控制:双重稳健)"
+        },
+        {
+          "doi": "10.3389/fneur.2026.1849021",
+          "pmid": "42755529",
+          "pmcid": "PMC13581532",
+          "title": "Early pharmacologic venous thromboembolism prophylaxis and in-hospital mortality in ICU patients with intracerebral hemorrhage: a landmark, propensity-weighted cohort study",
+          "journal": "Frontiers in Neurology",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 双重稳健估计（加权＋模型调整） (混杂控制:双重稳健)"
+        },
+        {
+          "doi": "10.1186/s12903-026-08999-9",
+          "pmid": "42365300",
+          "pmcid": "PMC13584477",
+          "title": "Early twice-daily toothbrushing and adolescent dental caries: a causal inference analysis using the Longitudinal Study of Australian Children",
+          "journal": "BMC Oral Health",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 双重稳健估计（加权＋模型调整） (混杂控制:双重稳健)"
+        }
+      ]
+    },
+    {
+      "method_term": "Score 检验",
+      "normalized_key": "score 检验",
+      "paper_count": 3,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.34172/aim.34367",
+          "pmid": "42604417",
+          "pmcid": "PMC13338494",
+          "title": "Assessement of Survival and its Affecting Factors in Adult Liver Transplant Patients: A Retrospective Cohort Study",
+          "journal": "Archives of Iranian Medicine",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Score 检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.3389/fped.2026.1770233",
+          "pmid": "42718755",
+          "pmcid": "PMC13553850",
+          "title": "Association between COVID-19 outbreak and preterm birth rates in a low-infection cohort from a tertiary Shanghai maternity center: a retrospective study",
+          "journal": "Frontiers in Pediatrics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Score 检验 (诊断:模型比较与拟合优度)"
+        },
+        {
+          "doi": "10.3389/fsurg.2026.1922562",
+          "pmid": "42780903",
+          "pmcid": "PMC13597833",
+          "title": "Preoperative high-sensitivity C-reactive protein-to-albumin ratio predicts arteriovenous fistula failure in hemodialysis patients: a retrospective cohort study with landmark analysis",
+          "journal": "Frontiers in Surgery",
+          "year": 2026,
+          "snippet": "Neutral pool node match: Score 检验 (诊断:模型比较与拟合优度)"
+        }
+      ]
+    },
+    {
+      "method_term": "类不平衡处理（SMOTE／过采样）",
+      "normalized_key": "类不平衡处理（smote／过采样）",
+      "paper_count": 3,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1136/bmjopen-2025-108273",
+          "pmid": "41932702",
+          "pmcid": "PMC13052753",
+          "title": "Synthetic data-augmented machine learning for 30-day readmission prediction in patients with chronic conditions: a retrospective real-world study",
+          "journal": "BMJ Open",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 类不平衡处理（SMOTE／过采样） (建模:机器学习)"
+        },
+        {
+          "doi": "10.2196/88732",
+          "pmid": "42735002",
+          "pmcid": "PMC13573726",
+          "title": "Machine Learning–Based Prediction of Culture-Confirmed Neonatal Sepsis in a Tertiary Neonatal Intensive Care Unit: Retrospective Cohort Study",
+          "journal": "JMIR Medical Informatics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 类不平衡处理（SMOTE／过采样） (建模:机器学习)"
+        },
+        {
+          "doi": "10.2196/90285",
+          "pmid": "42766803",
+          "pmcid": "PMC13592666",
+          "title": "Development and Validation of an Interpretable Machine Learning Model to Predict Mortality in Patients With Sepsis-Induced Coagulopathy: Multicenter Cohort Study",
+          "journal": "JMIR Medical Informatics",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 类不平衡处理（SMOTE／过采样） (建模:机器学习)"
+        }
+      ]
+    },
+    {
+      "method_term": "Restricted Mean Time Lost",
+      "normalized_key": "restricted mean time lost",
+      "paper_count": 2,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1038/s41591-026-04606-0",
+          "pmid": "42649256",
+          "pmcid": "PMC13668725",
+          "title": "Recombinant shingles vaccination and the risk of cardiovascular events.",
+          "journal": "Nature Medicine",
+          "year": 2026,
+          "snippet": "in cardiovascular burden over 7 years (restricted mean time lost (RMTL) ratio = 0.91, 95% confidence interval (CI): 0.88-0.95). The association"
+        },
+        {
+          "doi": "10.1016/j.eclinm.2026.104111",
+          "pmid": "42542620",
+          "pmcid": "PMC13427570",
+          "title": "Potential preventive role of low-dose methotrexate against incident recorded psychosis: a retrospective cohort study based on electronic health records.",
+          "journal": "eClinicalMedicine",
+          "year": 2026,
+          "snippet": "rs. Cumulative incidences and ratios of restricted mean time lost (rRMTL) are reported. Results were Bonferroni-corrected for multiple comparison"
+        }
+      ]
+    },
+    {
+      "method_term": "Interrupted Time Series",
+      "normalized_key": "interrupted time series",
+      "paper_count": 1,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.1161/circulationaha.126.079272",
+          "pmid": "42312381",
+          "pmcid": "PMC13286238",
+          "title": "Mechanical CPR Device Use and Cardiac Arrest Survival in EMS Agencies.",
+          "journal": "Circulation",
+          "year": 2026,
+          "snippet": "erarchical logistic regression. Then an interrupted time series analysis evaluated whether introduction of mechanical CPR devices at EMS agenci"
+        }
+      ]
+    },
+    {
+      "method_term": "球形检验／KMO（做因子分析的前提）",
+      "normalized_key": "球形检验／kmo（做因子分析的前提）",
+      "paper_count": 1,
+      "suggested_track": "main",
+      "status": "novel_candidate",
+      "sample_papers": [
+        {
+          "doi": "10.3390/healthcare14162563",
+          "pmid": "42651332",
+          "pmcid": "PMC13511762",
+          "title": "Procedural Optimization of Capsaicin 8% Patch Therapy Using Ultrasound-Guided Bilateral Ankle Nerve Block in Painful Diabetic Peripheral Neuropathy: A Retrospective Comparative Cohort Study",
+          "journal": "Healthcare",
+          "year": 2026,
+          "snippet": "Neutral pool node match: 球形检验／KMO（做因子分析的前提） (诊断:测量质量)"
+        }
+      ]
+    }
+  ]
+}

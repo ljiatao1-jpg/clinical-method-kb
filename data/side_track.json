@@ -1,0 +1,1990 @@
+{
+  "schema_version": "1.0.0",
+  "track": "side",
+  "categories": [
+    {
+      "id": "S1",
+      "slug": "phenotype_coding",
+      "name_zh": "表型定义与编码效度",
+      "name_en": "Phenotype Definition & Coding Validity",
+      "description": "规避单一诊断码误分、跨版本 ICD 映射断层、现患混入及潜伏期反向因果。"
+    },
+    {
+      "id": "S2",
+      "slug": "linkage_governance",
+      "name_zh": "多源链接与数据治理",
+      "name_en": "Multi-Source Linkage & Data Governance",
+      "description": "解决多库记录链接误差、跨国变量口径差异、波次对齐错位及信息性删失核查。"
+    },
+    {
+      "id": "S3",
+      "slug": "database_biases",
+      "name_zh": "数据库特有偏倚防护",
+      "name_en": "Database-Specific Bias Prevention",
+      "description": "防范永生时间、就医频率检出偏倚、UKB 健康志愿者选择偏倚及联邦分析平台限制。"
+    },
+    {
+      "id": "S4",
+      "slug": "special_design",
+      "name_zh": "特殊研究设计与结构选择",
+      "name_en": "Special Study Design & Structural Selection",
+      "description": "通过活性对照、病例交叉、配对 T0 继承与巢式病例对照从源头锁死系统偏倚。"
+    }
+  ],
+  "cards": [
+    {
+      "id": "S1-01",
+      "track": "side",
+      "category_id": "S1",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "表型与编码",
+      "problem": "仅凭单次门诊 ICD 诊断码定义复杂慢性病或急性事件，导致大量误诊或漏诊（低 PPV）。",
+      "solution": "联合住院主诊断 + ≥2 次间隔门诊诊断 + 专科用药/检查检验 + 死亡登记构建复合算法，并引用 PPV/敏感度验证文献。",
+      "tag_name": "多源表型算法",
+      "name_zh": "多源可计算表型算法验证",
+      "name_en": "Multi-Source Computable Phenotype Algorithms",
+      "aliases": [
+        "Computable phenotype",
+        "PPV/NPV coding validation",
+        "复合表型算法"
+      ],
+      "one_line_def": "单一 ICD 编码易致表型错分，须组合住院、门诊复核与处方检验构建高 PPV 算法。",
+      "mini_scenario": "【情景】你在医院 EHR 或医保库里找“新发脑卒中”患者，直接写了一句代码：只要病历里出现过 1 次卒中 ICD 码就算发病。【为啥踩坑】门诊医生开头部 CT 前经常随手挂一个“疑似脑卒中”诊断码，哪怕检查完排除了，这条码还留在库里，结果你圈出来的病例里有三四成其实是假阳性。【怎么破】改用“≥1 次住院主诊断，或 ≥2 次相隔 30 天以上门诊诊断，或诊断+溶栓/专科用药”的复合表型算法，并引用该库既往验证文献写出阳性预测值（PPV）。",
+      "when_to_use": [
+        "理赔/EHR 定义慢性病、心梗、卒中或痴呆事件",
+        "单次疑似编码远高于临床实际患病率时",
+        "需向审稿人证明结局定义的阳性预测值 (PPV)"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "单次任意诊断码",
+          "key_difference": "敏感度高但把“待排查”误纳为确诊；复合算法显著提升特异度与 PPV"
+        },
+        {
+          "similar_method": "纯自然语言文本 NLP",
+          "key_difference": "NLP 依赖非结构化病历且跨院难迁移；结构化复合规则透明可复现"
+        }
+      ],
+      "failure_red_lines": [
+        "把急诊“待排查/疑似”单次编码直接当作确诊结局",
+        "只用住院编码却漏掉大量仅在门诊管理的早期病例",
+        "未引用对应数据库(CPRD/UKB/Medicare)既有PPV验证文献"
+      ],
+      "innovative_combos": [
+        "复合表型算法 (住院+复诊+处方) + 病历盲审 PPV 抽检",
+        "宽松口径 vs 严格住院主诊断双口径敏感性互验"
+      ],
+      "facets": {
+        "outcome_type": [
+          "binary",
+          "time_to_event"
+        ],
+        "exposure_form": [
+          "binary_treatment"
+        ],
+        "pain_point": [
+          "coding_phenotype_bias"
+        ]
+      },
+      "database_tags": [
+        "UKB",
+        "CPRD",
+        "Medicare",
+        "Claims",
+        "EHR",
+        "TriNetX"
+      ],
+      "data_prerequisites": [
+        "区分门诊/急诊/住院诊断来源及主次诊断位次与开方日期",
+        "具备同类数据库的既有表型验证文献或可抽样复核的电子病历金标准"
+      ],
+      "packages": {
+        "r": [
+          "dplyr"
+        ],
+        "stata": [
+          "egen"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(dplyr)\nset.seed(1101)\nenc <- data.frame(id = rep(1:100, each = 3),\n                  setting = sample(c('inpatient', 'outpatient'), 300, TRUE, c(0.2, 0.8)),\n                  dx_stroke = rbinom(300, 1, 0.25), day = rep(c(1, 45, 90), 100))\npheno <- enc %>% group_by(id) %>% summarise(\n  inpat_hit = any(setting == 'inpatient' & dx_stroke == 1),\n  outpat_2x = sum(setting == 'outpatient' & dx_stroke == 1) >= 2,\n  case_composite = as.integer(inpat_hit | outpat_2x), .groups = 'drop')\ncat(sprintf('Composite phenotype cases=%d/%d\\n', sum(pheno$case_composite), nrow(pheno)))\n",
+        "stata": "bysort id: egen inpat_hit = max(setting == 1 & dx_stroke == 1)\nbysort id: egen outpat_n  = total(setting == 2 & dx_stroke == 1)\ngen case_composite = (inpat_hit == 1 | outpat_n >= 2)\n"
+      },
+      "reviewer_checklist": [
+        "完整附录列出全部 ICD/ATC/LOINC 编码清单与组合逻辑 (AND/OR 及间隔天数)",
+        "引用目标数据库既有验证文献报告 PPV、灵敏度与特异度，无文献时抽样复核",
+        "敏感性分析对比严格口径 (仅住院主诊断) 与主复合算法的效应量一致性"
+      ],
+      "exemplars": [
+        {
+          "title": "Biases in computable phenotypes for identifying patients with type 2 diabetes.",
+          "doi": "10.1186/s12874-026-02965-3",
+          "pmid": "43035657",
+          "pmcid": "PMC13772540",
+          "journal": "BMC medical research methodology",
+          "year": 2026,
+          "highlight": "OneFlorida+ EHR 评估 2 型糖尿病可计算表型算法的跨人群偏倚",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: BMC Med Res Methodol 2026 examined biases in computable phenotypes for T2D in OneFlorida+ EHR."
+        },
+        {
+          "title": "Sensitivity analysis to estimate bias-corrected validity measures in outcome validation studies under the \"all possible cases\" assumption in routinely collected health databases.",
+          "doi": "10.1093/ajeadv/uuag045",
+          "pmid": "43236104",
+          "pmcid": "PMC13896077",
+          "journal": "AJE advances : research in epidemiology",
+          "year": 2026,
+          "highlight": "AJE Advances 提出结局验证中校正 PPV/灵敏度/特异度偏倚的敏感性框架",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: AJE Advances 2026 derived bias-corrected PPV, sensitivity, and specificity checks in outcome validation."
+        },
+        {
+          "title": "Development and Evaluation of a Computable Phenotype for Normal Tension Glaucoma.",
+          "doi": "10.1016/j.xops.2025.100858",
+          "pmid": "40727323",
+          "pmcid": "PMC12301754",
+          "journal": "Ophthalmology science",
+          "year": 2025,
+          "highlight": "Ophthalmol Sci 开发并验证基于 EHR 的正常眼压性青光眼可计算表型算法",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Ophthalmology Science 2025 developed and evaluated an EHR computable phenotype for normal tension glaucoma."
+        }
+      ]
+    },
+    {
+      "id": "S1-02",
+      "track": "side",
+      "category_id": "S1",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "表型与编码",
+      "problem": "跨年代队列(如 2015 年 ICD-9 切换 ICD-10)直接拼合代码导致发病率断崖跳变。",
+      "solution": "采用官方 GEMs 双向映射交叉校验，按切点前后分别检查事件率连续性，必要时纳入年份交互检验。",
+      "tag_name": "跨版编码映射",
+      "name_zh": "跨版本编码映射 (ICD-9/10 & 药物词典)",
+      "name_en": "Cross-Version Coding Mapping (ICD-9/10, ATC/RxNorm)",
+      "aliases": [
+        "ICD-9 to ICD-10 crosswalk",
+        "ATC/RxNorm mapping",
+        "跨版编码断层"
+      ],
+      "one_line_def": "核查跨年代 ICD-9/10 与药品编码版本切换断层，防止统计假性趋势跳跃。",
+      "mini_scenario": "【情景】你分析 2012–2018 年美国医保队列的慢性肾病发病率，画完年度折线图惊呆了：2015 年 10 月之后发病率突然暴涨一倍。【为啥踩坑】这根本不是肾病突然大爆发，而是美国 2015 年 10 月全行业从 ICD-9 切换到 ICD-10，编码颗粒度和对应关系变了，直接把两套代码硬拼就出现了断崖跳变。【怎么破】使用官方验证的 GEMs 双向映射表统一新旧代码，按年份画月度发病率检查切点前后是否平滑连续，必要时在模型里按日历年分层或做切点前后敏感性分析。",
+      "when_to_use": [
+        "跨越多十年的 Medicare、SEER、TriNetX 或 UKB 住院记录",
+        "发现在编码切换年份前后结局事件率骤升或骤降",
+        "跨库统一暴露药物 (RxNorm/ATC/BNF) 口径"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "直接粗暴截断年份",
+          "key_difference": "舍弃切换前数据损失样本；规范交叉映射保留长期随访人时"
+        },
+        {
+          "similar_method": "单纯按文字关键词检索",
+          "key_difference": "不同编码体系病种颗粒度不同，关键词漏查同义临床编码"
+        }
+      ],
+      "failure_red_lines": [
+        "2015年10月美国ICD-10切换前后发病率突跳却直接跑趋势分析",
+        "跨国库(CPRD Read/SNOMED vs ICD-10)漏掉局部特异代码",
+        "药品换算漏掉复方制剂有效成分导致暴露漏计"
+      ],
+      "innovative_combos": [
+        "官方 GEMs 双向映射表 + 跨切点月度发病率连续性核查图",
+        "日历年切点前后分层回归验证编码换代未扭曲效应量"
+      ],
+      "facets": {
+        "outcome_type": [
+          "binary",
+          "time_to_event",
+          "count_rate"
+        ],
+        "exposure_form": [
+          "binary_treatment",
+          "categorical_ordinal"
+        ],
+        "pain_point": [
+          "coding_phenotype_bias",
+          "cross_cohort_pooling"
+        ]
+      },
+      "database_tags": [
+        "Medicare",
+        "Claims",
+        "EHR",
+        "SEER",
+        "Registry"
+      ],
+      "data_prerequisites": [
+        "完整记录每条就诊记录的编码版本 (ICD-9-CM vs ICD-10-CM) 与日历年月",
+        "准备官方或经验证的双向映射表 (GEMs / ClinDx / OMOP 概念映射)"
+      ],
+      "packages": {
+        "r": [
+          "dplyr"
+        ],
+        "stata": [
+          "tabulate"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(dplyr)\nset.seed(1102)\ndf <- data.frame(year = rep(2013:2018, each = 100),\n                 era = rep(c(rep('ICD9', 3), rep('ICD10', 3)), each = 100))\ndf$ev <- rbinom(nrow(df), 1, ifelse(df$era == 'ICD9', 0.08, 0.09))\nchk <- df %>% group_by(year, era) %>% summarise(rate = mean(ev), .groups = 'drop')\nprint(chk)\n",
+        "stata": "gen icd10_era = (year >= 2016)\nbysort year: egen ann_rate = mean(ev)\nlogit ev i.trt##i.icd10_era age, or\n"
+      },
+      "reviewer_checklist": [
+        "给出跨越 ICD-9/10 切换节点 (如 2015Q4) 前后的月度/季度事件率趋势图核查断层",
+        "说明多对一/一对多映射冲突时的临床裁决原则并附完整新旧对照编码表",
+        "敏感性分析按 ICD-9 与 ICD-10 时期分层重跑，检验暴露-结局关联无时代跳变"
+      ],
+      "exemplars": [
+        {
+          "title": "A new tool for pregnancy research: a unified definition for major congenital malformation across ICD eras.",
+          "doi": "10.1093/aje/kwag060",
+          "pmid": "41848193",
+          "pmcid": "PMC13419262",
+          "journal": "American journal of epidemiology",
+          "year": 2026,
+          "highlight": "AJE 开发横跨 ICD-9-CM 与 ICD-10-CM 时代的统一先天畸形层级编码树",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Am J Epidemiol 2026 developed a unified hierarchical outcomes tree spanning ICD-9-CM and ICD-10-CM eras."
+        },
+        {
+          "title": "Evaluation of an Automated Software Method Versus a Delphi Process to Translate Emergency General Surgery ICD Diagnosis Codes: Lost in Translation.",
+          "doi": "10.1097/as9.0000000000000606",
+          "pmid": "41451181",
+          "pmcid": "PMC12727385",
+          "journal": "Annals of surgery open : perspectives of surgical history, education, and clinical approaches",
+          "year": 2025,
+          "highlight": "Ann Surg Open 对比自动映射软件与德尔菲专家法完成 ICD-9 向 ICD-10 转换",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Ann Surg Open 2025 evaluated automated crosswalk software versus Delphi process for ICD-10 translation."
+        },
+        {
+          "title": "Clinical diagnosis groups developed to bridge the ICD-9-CM to ICD-10-CM coding transition and monitor trends in workers' compensation claims - Ohio, 2011-2018.",
+          "doi": "10.1016/j.jsr.2024.12.007",
+          "pmid": "39986860",
+          "pmcid": "PMC12036673",
+          "journal": "Journal of safety research",
+          "year": 2025,
+          "highlight": "开发 ClinDx 临床诊断分组桥接长期纵贯库中 ICD-9-CM 与 ICD-10-CM 断层",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: J Safety Res 2025 developed ClinDx clinical diagnosis groups to bridge ICD-9-CM to ICD-10-CM transition."
+        }
+      ]
+    },
+    {
+      "id": "S1-03",
+      "track": "side",
+      "category_id": "S1",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "表型与编码",
+      "problem": "基线未设足够长既往观察窗，把早已患病或长期服药者误当成新发病例/新用药者。",
+      "solution": "在 T0 前强制要求固定观察清洗期（如 6–12 个月无目标结局与目标药物处方），联合自报病史、用药史与住院记录三重剔除。",
+      "tag_name": "清洗期去现患",
+      "name_zh": "清洗期 (Washout) 与现患病例剔除",
+      "name_en": "Washout Window & Prevalent Case Exclusion",
+      "aliases": [
+        "Washout period",
+        "Incident user design",
+        "Prevalent user bias",
+        "清洗期去现患"
+      ],
+      "one_line_def": "在 T0 前设置足量清洗期剔除既患与现患用药者，防止倒果为因与存活者偏倚。",
+      "mini_scenario": "【情景】你在某三甲医院 EHR 里把“2020 年首次出现糖尿病诊断码”的患者当成新发糖尿病病例，追踪他们后续吃药与并发症的关系。【为啥踩坑】很多人其实十年前就在外院确诊糖尿病了，只是 2020 年头一次来这家医院看病建档；不加过滤就把大量病程十年的老病人（现患）混进了新发队列，严重扭曲基线风险。【怎么破】强制规定一段入组前连续在保/在册的清洗期（Washout，慢病通常 1–2 年），确认期间无任何该病诊断和用药记录才算真新发，且暴露组与对照组清洗期必须等长。",
+      "when_to_use": [
+        "所有新发疾病队列研究或新用药者 (new-user) 设计",
+        "EHR/理赔数据开库初期容易混入既往未录入病史的现患者",
+        "需平衡清洗期长度与可用样本保留率"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "仅凭基线一次自报问卷排除",
+          "key_difference": "联合电子病历与既往处方能堵住自报漏填的隐性现患病例"
+        },
+        {
+          "similar_method": "固定日历日全员统一起点",
+          "key_difference": "需保证每人 T0 前均有至少 W 天可观测记录（非入库首日即起点）"
+        }
+      ],
+      "failure_red_lines": [
+        "未确认T0前有充足连续参保/注册观测窗口就默认“既往无病”",
+        "纳入已耐受长期服药者(prevalent users)掩盖早期不良反应",
+        "清洗期选得过长导致仅剩极少年轻/特殊健康样本"
+      ],
+      "innovative_combos": [
+        "等长固定回溯清洗窗 (1-2 年) + 拉长清洗窗敏感性验证新发纯度",
+        "全历史回溯 vs 固定窗口双口径对比防范不对称漏判"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event",
+          "binary"
+        ],
+        "exposure_form": [
+          "binary_treatment",
+          "continuous_nonlinear"
+        ],
+        "pain_point": [
+          "time_zero_immortal",
+          "coding_phenotype_bias"
+        ]
+      },
+      "database_tags": [
+        "Claims",
+        "Medicare",
+        "CPRD",
+        "EHR",
+        "TriNetX",
+        "Registry"
+      ],
+      "data_prerequisites": [
+        "受试者入组前连续在保/在册记录起止日期与既往诊断/处方明细",
+        "暴露组与对照组必须采用完全相同长度的基线清洗观察窗"
+      ],
+      "packages": {
+        "r": [
+          "dplyr"
+        ],
+        "stata": [
+          "keep"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(dplyr)\nset.seed(1103); n <- 300\ndf <- data.frame(id = 1:n, pre_enroll_days = sample(180:900, n, TRUE),\n                 prior_dx = rbinom(n, 1, 0.12), prior_rx = rbinom(n, 1, 0.15))\nclean <- df %>% filter(pre_enroll_days >= 365, prior_dx == 0, prior_rx == 0)\ncat(sprintf('Incident cohort after 365d washout: %d/%d\\n', nrow(clean), n))\n",
+        "stata": "keep if pre_enroll_days >= 365\nkeep if prior_dx == 0 & prior_rx == 0\n"
+      },
+      "reviewer_checklist": [
+        "报告入组前连续在册/参保清洗期长度 (如 365 天) 及因现患/既往用药被剔除的人数",
+        "确认暴露组与对照组清洗窗等长，防止因可用历史长度不同造成不对称错分",
+        "在敏感性分析中延长清洗窗 (如 1 年→2 年或全历史) 检验发病率与效应量稳定性"
+      ],
+      "exemplars": [
+        {
+          "title": "Developing a novel algorithm to identify incident and prevalent dementia in Medicare claims-the ARIC Study.",
+          "doi": "10.1093/aje/kwaf166",
+          "pmid": "40754790",
+          "pmcid": "PMC12459984",
+          "journal": "American journal of epidemiology",
+          "year": 2025,
+          "highlight": "AJE 在 Medicare 库开发并验证精准区分新发与现患痴呆的回溯算法",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Am J Epidemiol 2025 developed a novel algorithm distinguishing incident vs prevalent dementia in Medicare."
+        },
+        {
+          "title": "The optimal lookback period for estimating incidence and temporal trends in atrial fibrillation.",
+          "doi": "10.1016/j.hrthm.2025.07.053",
+          "pmid": "40886748",
+          "pmcid": "",
+          "journal": "Heart rhythm",
+          "year": 2025,
+          "highlight": "Heart Rhythm 系统测算理赔库估计房颤真实新发率的最优回溯清洗窗长度",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Heart Rhythm 2025 determined the optimal lookback period for estimating incident atrial fibrillation."
+        },
+        {
+          "title": "Effect of lookback period length on disease incidence estimates in claims databases.",
+          "doi": "10.1016/j.jeph.2025.203144",
+          "pmid": "41192093",
+          "pmcid": "",
+          "journal": "Journal of epidemiology and population health",
+          "year": 2025,
+          "highlight": "理赔库实证评估不同回溯清洗期长度对心衰、肝病与 HIV 发病率估计的偏倚",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: J Epidemiol Popul Health 2025 quantified the effect of lookback period length on claims incidence estimates."
+        }
+      ]
+    },
+    {
+      "id": "S1-04",
+      "track": "side",
+      "category_id": "S1",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "表型与编码",
+      "problem": "痴呆、肿瘤或心衰患者在临床确诊前数年的前驱症状已导致体重下降、睡眠改变或停用他汀，引发假性保护或致病关联。",
+      "solution": "主分析或核心敏感性分析中强制设置暴露后滞后剔除窗（如剔除 T0 后前 1/2/5 年内发生的结局或设延迟起点）。",
+      "tag_name": "反向因果延迟",
+      "name_zh": "临床前期延迟期 (Lag-Time) 防反向因果",
+      "name_en": "Lag-Time Window Against Reverse Causation",
+      "aliases": [
+        "Reverse causation lag",
+        "Protopathic bias",
+        "前驱症状反向因果"
+      ],
+      "one_line_def": "剔除暴露后初期确诊病例以隔离慢性病亚临床前驱期导致的反向因果混淆。",
+      "mini_scenario": "【情景】你在老龄队列里追踪 5 年发现“体重下降快、平时少动的人更容易得痴呆”，于是准备下结论说“减重和久坐诱发痴呆”。【为啥踩坑】痴呆在正式确诊前的 3–5 年里，大脑早已进入前驱退变期，正是潜伏期的痴呆本身让老人嗅觉减退不想吃饭、懒得动弹——你把“果”当成了“因”（反向因果）。【怎么破】主分析或关键敏感性分析中设置延迟期（Lag-time），剔除随访前 1–3 年内就确诊的病例，如果剔除后关联消失，就能及时识破反向因果假象、避免发错结论。",
+      "when_to_use": [
+        "潜伏期长伴临床前生理改变结局(痴呆/肿瘤/全因死亡)",
+        "怀疑“低BMI/低胆固醇/戒酒导致高死亡”实为已病虚弱所致",
+        "药物启停直接受早期未确诊症状驱动（前驱偏倚）"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "基线仅排除已确诊病例",
+          "key_difference": "慢性病确诊前 2-5 年即有亚临床代谢衰退，单纯基线排除无法防反向因果"
+        },
+        {
+          "similar_method": "孟德尔随机化 MR",
+          "key_difference": "Lag-time 是队列内部验证工具，MR 从遗传层根本消除反向因果"
+        }
+      ],
+      "failure_red_lines": [
+        "发现低胆固醇或戒酒者死亡率陡升却不做2-5年Lag分析",
+        "直接将早期前驱症状诱发的止痛/抑酸药当成致癌元凶",
+        "剔除前2年病例时未同步将所有未事件者的随访起点后移2年"
+      ],
+      "innovative_combos": [
+        "阶梯延迟期剔除 (Lag 1/2/3/5 年) + 轨迹回溯检查前驱症状期",
+        "延迟期剔除结合孟德尔随机化双重排除反向因果"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event",
+          "binary"
+        ],
+        "exposure_form": [
+          "continuous_nonlinear",
+          "binary_treatment"
+        ],
+        "pain_point": [
+          "coding_phenotype_bias",
+          "time_zero_immortal"
+        ]
+      },
+      "database_tags": [
+        "UKB",
+        "HRS",
+        "CHARLS",
+        "SHARE",
+        "CPRD",
+        "Registry"
+      ],
+      "data_prerequisites": [
+        "足够长的随访年限 (慢病/痴呆/肿瘤通常需 ≥5-10 年) 以支撑剔除早期事件",
+        "记录随访期精确发病时间以实施 1 年、2 年或 5 年延迟截断"
+      ],
+      "packages": {
+        "r": [
+          "survival",
+          "dplyr"
+        ],
+        "stata": [
+          "stcox"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survival); library(dplyr)\nset.seed(1104); n <- 400\ndat <- data.frame(fu_yr = rexp(n, 0.12), ev = rbinom(n, 1, 0.4),\n                  x = rnorm(n), age = rnorm(n, 64, 7))\nfor (lag in c(0, 1, 2)) {\n  sub <- filter(dat, fu_yr > lag)\n  fit <- coxph(Surv(fu_yr - lag, ev) ~ x + age, data = sub)\n  cat(sprintf('Lag=%dy: n=%d, ev=%d, HR=%.2f\\n', lag, nrow(sub), sum(sub$ev), exp(coef(fit)['x'])))\n}\n",
+        "stata": "foreach lag in 0 1 2 {\n  stset fu_yr, failure(ev==1)\n  stcox x age if fu_yr > `lag'\n}\n"
+      },
+      "reviewer_checklist": [
+        "根据目标疾病临床前驱期长度合理设定延迟窗 (急性病数周、肿瘤 1-2 年、痴呆 2-5 年)",
+        "明确写出剔除早期病例后剩余的样本数与事件数，检验是否因效能下降导致宽区间",
+        "比较 0 年、1 年、2 年及更长延迟期 HR 变化趋势，识别关联是否随延迟拉长迅速衰减"
+      ],
+      "exemplars": [
+        {
+          "title": "Physical activity and all-cause and cause-specific mortality: assessing the impact of reverse causation and measurement error in two large prospective cohorts.",
+          "doi": "10.1007/s10654-020-00707-3",
+          "pmid": "33428024",
+          "pmcid": "PMC8035269",
+          "journal": "European journal of epidemiology",
+          "year": 2021,
+          "highlight": "Eur J Epidemiol 评估体力活动与死亡研究中反向因果及测量误差的偏倚幅度",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Eur J Epidemiol 2021 assessed the impact of reverse causation and measurement error in physical activity cohorts."
+        },
+        {
+          "title": "Association of Physical Activity and Parkinson Disease in Women: Long-term Follow-up of the E3N Cohort Study.",
+          "doi": "10.1212/wnl.0000000000207424",
+          "pmid": "37197993",
+          "pmcid": "PMC10435054",
+          "journal": "Neurology",
+          "year": 2023,
+          "highlight": "Neurology 女性长随访队列用延迟期剖析体力活动与帕金森前驱期反向因果",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Neurology 2023 addressed reverse causation during the long prodromal phase of Parkinson disease."
+        },
+        {
+          "title": "The Mortality Risk of Proton Pump Inhibitors in 1.9 Million US Seniors: An Extended Cox Survival Analysis.",
+          "doi": "10.1016/j.cgh.2021.01.014",
+          "pmid": "33453399",
+          "pmcid": "PMC12381940",
+          "journal": "Clinical gastroenterology and hepatology : the official clinical practice journal of the American Gastroenterological Association",
+          "year": 2022,
+          "highlight": "190 万老龄队列用延迟期扩展 Cox 排查 PPI 与死亡关联中的前驱症状偏倚",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Clin Gastroenterol Hepatol 2022 evaluated protopathic bias and reverse causality for PPIs in 1.9M seniors."
+        }
+      ]
+    },
+    {
+      "id": "S2-01",
+      "track": "side",
+      "category_id": "S2",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "多源链接治理",
+      "problem": "将调查队列、医院住院登记、癌症登记与国家死因库拼接时出现匹配失败、重名错配或仅部分人群同意链接。",
+      "solution": "明确汇报确定性/概率性链接键、匹配覆盖率、未成功链接人群的特征差异及对应的逆概率加权或局限讨论。",
+      "tag_name": "多库记录链接",
+      "name_zh": "多源记录链接与关联覆盖率治理",
+      "name_en": "Multi-Database Record Linkage Governance",
+      "aliases": [
+        "Record linkage",
+        "Probabilistic linkage",
+        "Linkage consent bias",
+        "多库链接治理"
+      ],
+      "one_line_def": "规范队列与住院/死因登记库链接覆盖率审计，避免未链接者沉默错当未发病。",
+      "mini_scenario": "【情景】你把社区基线调查队列和医院住院登记、国家死因登记拼到一起追踪结局，但因为缺唯一身份证号，只能靠姓名、生日和邮编模糊链接，且有 15% 的人未签链接同意书。【为啥踩坑】漏匹配会让真实死掉的人在库里一直显示“存活”，重名错配会把别人的死亡挂错头；未同意链接人群往往健康状况更差，直接忽略会带来隐蔽选择偏倚。【怎么破】透明报告链接匹配率与未链接原因，把“链接成功 vs 失败人群”基线列张对比表，优先用高置信确定性规则并仅在完整链接子群中做敏感性复核。",
+      "when_to_use": [
+        "UKB/HRS/CHARLS 链接外部医保理赔、肿瘤或死因登记",
+        "部分地区或部分入组年份尚未完成数据回传链接",
+        "需区分“真未发生事件”与“未纳入链接范围失访”"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "单靠自报问卷随访",
+          "key_difference": "链接客观医疗登记避免回忆偏倚与死亡失访遗漏，但须严防区域覆盖缺口"
+        },
+        {
+          "similar_method": "直接把未匹配记录设为无事件",
+          "key_difference": "若整省/整年未接入外部库，设为0事件会系统低估真实发病率"
+        }
+      ],
+      "failure_red_lines": [
+        "将尚未完成医院记录链接的地区/年份直接当作零发病",
+        "未披露因未签链接同意书导致的样本选择偏倚",
+        "按不同链接数据源截止日期未分别设定行政删失上限"
+      ],
+      "innovative_combos": [
+        "确定性优先 + Jaro-Winkler 概率兜底混合链接 + 未匹配人群基线核查",
+        "高置信匹配阈值敏感性分析检验链接误差稳健性"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event",
+          "binary"
+        ],
+        "exposure_form": [
+          "binary_treatment",
+          "continuous_nonlinear"
+        ],
+        "pain_point": [
+          "database_sampling_bias",
+          "coding_phenotype_bias"
+        ]
+      },
+      "database_tags": [
+        "Registry",
+        "EHR",
+        "Claims",
+        "UKB",
+        "HRS",
+        "Multi-Cohort"
+      ],
+      "data_prerequisites": [
+        "规范化清洗链接键 (去空格、统一拼写、生日格式与行政区划码)",
+        "保留未匹配及未同意链接人群的基线特征以量化链接选择偏倚"
+      ],
+      "packages": {
+        "r": [
+          "dplyr"
+        ],
+        "stata": [
+          "merge"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(dplyr)\nset.seed(1201)\nbase <- data.frame(id = 1:100, age = rnorm(100, 62, 8), linked = rbinom(100, 1, 0.85))\naudit <- base %>% group_by(linked) %>% summarise(n = n(), mean_age = mean(age), .groups = 'drop')\ncat(sprintf('Linkage rate=%.1f%%\\n', 100 * mean(base$linked)))\nprint(audit)\n",
+        "stata": "merge 1:1 pid using death_registry.dta\ngen linked = (_merge == 3)\ntab linked\nttest age, by(linked)\n"
+      },
+      "reviewer_checklist": [
+        "明确披露链接方式 (确定性/概率性/混合)、链接键字段、匹配阈值及整体链接成功率",
+        "在补充表展示“链接成功 vs 链接失败/未同意”人群基线对比以排查选择偏倚",
+        "在概率链接研究中评估不同置信阈值下主效应量变化，防范假匹配稀释效应"
+      ],
+      "exemplars": [
+        {
+          "title": "Tele-Electrocardiography and Mortality: Clinical Outcomes in Digital Electrocardiography Cohort-Data from Belo Horizonte, Brazil (CODE-BH).",
+          "doi": "10.5334/gh.1554",
+          "pmid": "42180796",
+          "pmcid": "PMC13196674",
+          "journal": "Global heart",
+          "year": 2026,
+          "highlight": "Global Heart 数字心电队列用概率记录链接拼接住院与死亡信息系统",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Global Heart 2026 linked ECG exams, hospitalizations, and mortality data via probabilistic linkage."
+        },
+        {
+          "title": "Gestational Weight Gain and Mortality Among Children in Brazil.",
+          "doi": "10.1001/jamanetworkopen.2026.45176",
+          "pmid": "43062829",
+          "pmcid": "PMC13788490",
+          "journal": "JAMA network open",
+          "year": 2026,
+          "highlight": "JAMA Netw Open 巴西亿人队列采用跨行政库大规模记录链接追踪儿童死亡",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: JAMA Network Open 2026 used the 100 Million Brazilians Cohort built via administrative record linkage."
+        },
+        {
+          "title": "Record linkage in public health datasets: a practical experience in a fast in-process analytical database.",
+          "doi": "10.1590/1980-549720250053",
+          "pmid": "41337538",
+          "pmcid": "PMC12667511",
+          "journal": "Revista brasileira de epidemiologia = Brazilian journal of epidemiology",
+          "year": 2025,
+          "highlight": "公共卫生数据集实证展示确定性与 Jaro-Winkler 概率混合记录链接流程",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Rev Bras Epidemiol 2025 applied a hybrid deterministic-probabilistic linkage using Jaro-Winkler metrics."
+        }
+      ]
+    },
+    {
+      "id": "S2-02",
+      "track": "side",
+      "category_id": "S2",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "多源链接治理",
+      "problem": "CHARLS、HRS、ELSA 与 SHARE 在教育分级、家庭收入、抑郁量表 (CES-D 8 vs 10 vs EURO-D) 上题项与截断值不同，直接合并生硬报错。",
+      "solution": "采用国际老龄研究协调标准（如 Gateway to Global Aging 规则），按队列内分位数或经验证跨量表切点映射后再进入分析。",
+      "tag_name": "跨队列变量对齐",
+      "name_zh": "跨队列变量语义协调与量纲对齐",
+      "name_en": "Cross-Cohort Variable Harmonization",
+      "aliases": [
+        "Variable harmonization",
+        "Cross-cohort semantic alignment",
+        "跨队列量纲对齐"
+      ],
+      "one_line_def": "协调跨国队列教育、经济与量表题项差异，严防测量口径不一制造假性跨国异质性。",
+      "mini_scenario": "【情景】你想联合美国 HRS、中国 CHARLS、欧洲 SHARE 三国老龄库做抑郁与卒中研究，打开变量表傻眼了：HRS 用 8 题 CES-D、CHARLS 用 10 题 CES-D、SHARE 用 12 题 EURO-D。【为啥踩坑】三个量表满分、题项和计分规则完全不同，如果直接拿原始总分拼在一起或乱套同一个截断值，跨国差异里一大半其实是“尺子刻度不一样”造的假象。【怎么破】优先使用 Gateway to Global Aging 官方协调版数据，按各量表各自经验证的临床切点统一定义二分类抑郁或库内标准化为 Z 分，并采用两阶段 Meta 合并。",
+      "when_to_use": [
+        "同时分析 CHARLS、HRS、ELSA、SHARE 或多中心院内数据",
+        "不同队列采用的抑郁/认知/躯体功能量表条目数不一致",
+        "货币收入/教育年限受国情发展水平差异极强"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "强行取表面相同文字合并",
+          "key_difference": "表面文字一致但量表总分与切点完全不同，直接合并导致系统偏倚"
+        },
+        {
+          "similar_method": "队列各自独立发表不合并",
+          "key_difference": "通过规范化协调可做两阶段 IPD Meta 提升统计效能并检验普适性"
+        }
+      ],
+      "failure_red_lines": [
+        "把CES-D-8、CES-D-10和EURO-D直接当连续原分混池回归",
+        "用绝对美元/人民币收入未做购买力与队列内三分位标准化",
+        "忘记不同队列体检/空腹采血标准差异导致生化指标偏倚"
+      ],
+      "innovative_combos": [
+        "Gateway to Global Aging 官方协调变量 + 跨队列两阶段 IPD Meta",
+        "各队列独立 Z 标准化/验证切点对齐 + 留一队列敏感性分析"
+      ],
+      "facets": {
+        "outcome_type": [
+          "binary",
+          "continuous",
+          "time_to_event"
+        ],
+        "exposure_form": [
+          "categorical_ordinal",
+          "continuous_nonlinear"
+        ],
+        "pain_point": [
+          "cross_cohort_pooling",
+          "coding_phenotype_bias"
+        ]
+      },
+      "database_tags": [
+        "HRS",
+        "CHARLS",
+        "SHARE",
+        "ELSA",
+        "Multi-Cohort",
+        "UKB"
+      ],
+      "data_prerequisites": [
+        "逐项核对各队列量表题项数、记分方向、测量单位与参考周期差异",
+        "建立公开可追溯的跨队列变量映射对照表 (Crosswalk Table)"
+      ],
+      "packages": {
+        "r": [
+          "dplyr"
+        ],
+        "stata": [
+          "egen"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(dplyr)\nset.seed(1202)\ndf <- data.frame(cohort = rep(c('HRS_8', 'CHARLS_10', 'SHARE_12'), each = 100),\n                 raw_score = c(rpois(100, 2.2), rpois(100, 8.5), rpois(100, 3.1)))\nharm <- df %>% group_by(cohort) %>% mutate(\n  z_dep = as.numeric(scale(raw_score)),\n  high_dep = case_when(cohort == 'HRS_8' ~ raw_score >= 3,\n                       cohort == 'CHARLS_10' ~ raw_score >= 10, TRUE ~ raw_score >= 4))\nprint(harm %>% summarise(prev = mean(high_dep), z_mean = round(mean(z_dep), 3)))\n",
+        "stata": "bysort cohort: egen z_dep = std(raw_score)\ngen high_dep = (cohort==1 & raw_score>=3) | (cohort==2 & raw_score>=10) | (cohort==3 & raw_score>=4)\n"
+      },
+      "reviewer_checklist": [
+        "在补充表逐列列出各队列原始变量名、量表版本、切点依据与协调转换规则",
+        "严禁将不同题项数或不同量表 (如 CES-D 8/10 与 EURO-D 12) 的原始总分直接合并",
+        "优先采用各库内部分析后两阶段合并，并用留一队列法检验异质性是否由单一库口径引起"
+      ],
+      "exemplars": [
+        {
+          "title": "Association Between Depressive Symptoms and Incident Cardiovascular Diseases.",
+          "doi": "10.1001/jama.2020.23068",
+          "pmid": "33320224",
+          "pmcid": "PMC7739139",
+          "journal": "JAMA",
+          "year": 2020,
+          "highlight": "JAMA 跨队列研究将不同抑郁量表统一协调至 CES-D 标尺评估心血管风险",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: JAMA 2020 harmonized depression scores across cohorts onto a common CES-D scale for incident CVD."
+        },
+        {
+          "title": "The Health and Retirement Study Harmonized Cognitive Assessment Protocol Project: Study Design and Methods.",
+          "doi": "10.1159/000503004",
+          "pmid": "31563909",
+          "pmcid": "PMC6949364",
+          "journal": "Neuroepidemiology",
+          "year": 2020,
+          "highlight": "HRS-HCAP 专题阐释跨国老龄队列认知评估方案的标准化协调框架",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Neuroepidemiology 2020 described the HRS Harmonized Cognitive Assessment Protocol (HCAP) framework."
+        },
+        {
+          "title": "Socioeconomic inequalities in cancer mortality between and within countries in Europe: a population-based study.",
+          "doi": "10.1016/j.lanepe.2022.100551",
+          "pmid": "36818237",
+          "pmcid": "PMC9929598",
+          "journal": "The Lancet regional health. Europe",
+          "year": 2023,
+          "highlight": "Lancet Reg Health Eur 协调欧洲多国人口普查教育分级分析癌症死亡不平等",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Lancet Reg Health Eur 2023 collected and harmonized European census-linked education and cancer mortality data."
+        }
+      ]
+    },
+    {
+      "id": "S2-03",
+      "track": "side",
+      "category_id": "S2",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "多源链接治理",
+      "problem": "CHARLS/HRS 每 2 年随访一次只能确定“某疾病发生在两次访视之间”，粗暴把访视日当发病日会导致人时和风险歪曲。",
+      "solution": "记录末次无病波次与首次确诊波次区间，采用区间删失生存模型或中点时间插补，并在敏感性分析验证边界。",
+      "tag_name": "波次区间对齐",
+      "name_zh": "面板波次与区间删失时间对齐",
+      "name_en": "Panel Wave Alignment & Interval Censoring",
+      "aliases": [
+        "Interval censoring",
+        "Panel wave midpoint",
+        "面板波次事件时间定位"
+      ],
+      "one_line_def": "应对双年面板随访中的区间删失事件，规范发病时间定位与敏感性边界。",
+      "mini_scenario": "【情景】你在 CHARLS 或 HRS 里研究握力与新发中风，问卷每 2 年访谈一次：某老人 2015 年访谈说没中风，2018 年访谈说“这两年得过中风”，但记不清具体哪个月。【为啥踩坑】真实发病落在这 2–3 年的区间里（区间删失），如果新手直接拿 2018 年访谈日期当发病日，会把所有病例的无病生存时间系统性拉长，低估发病率。【怎么破】有精确诊断年月就优先取事件日；仅知波次区间时，主分析常用区间中点或离散时间生存模型（互补双对数 cloglog），并做区间删失专门模型作敏感性验证。",
+      "when_to_use": [
+        "靠间隔2-3年随访问卷才发现新发慢病(高血压/认知)",
+        "精确发病日期未知而死亡日期已知的混合数据",
+        "需要统一多队列波次跨度差异"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "直接取首次报告访视日期",
+          "key_difference": "人为向右推迟发病时间；区间删失或中点法更逼近真实分布"
+        },
+        {
+          "similar_method": "完全改为固定波次二分类结局",
+          "key_difference": "当各受访者实际间隔月数差异大或中途死亡频发时二分类会丢弃时间信息"
+        }
+      ],
+      "failure_red_lines": [
+        "将2018年访视才报患病的病例精确按访视当天算时间却混合死因精确日",
+        "跨波次失访跳过一轮后再出现时直接把事件归入最后波次",
+        "忽略在两波之间死亡者可能已发生非致命事件(死亡前信息缺失)"
+      ],
+      "innovative_combos": [
+        "离散时间互补双对数模型 (cloglog) 对照区间中点 Cox 敏感性",
+        "区间删失参数/半参数生存模型验证波次间隔对 HR 的影响"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event",
+          "competing_risk"
+        ],
+        "exposure_form": [
+          "binary_treatment",
+          "time_varying"
+        ],
+        "pain_point": [
+          "time_zero_immortal",
+          "cross_cohort_pooling"
+        ]
+      },
+      "database_tags": [
+        "HRS",
+        "CHARLS",
+        "SHARE",
+        "ELSA",
+        "Registry"
+      ],
+      "data_prerequisites": [
+        "记录每个体“末次确认无病波次日 (L)”与“首次报告患病波次日 (R)”",
+        "核查是否另含自报确诊年月或外部死因/住院精确事件日期"
+      ],
+      "packages": {
+        "r": [
+          "survival",
+          "dplyr"
+        ],
+        "stata": [
+          "stintreg",
+          "cloglog"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survival); library(dplyr)\nset.seed(1203); n <- 250\ndat <- data.frame(x = rbinom(n, 1, 0.5), L = sample(c(0, 2, 4), n, TRUE))\nev <- rbinom(n, 1, plogis(-1.0 + 0.5 * dat$x))\ndat$R <- ifelse(ev == 1, dat$L + 2, Inf)\nfit_ic <- survreg(Surv(L + 0.01, R, type = 'interval2') ~ x, dist = 'weibull', data = dat)\ndat$t_mid <- ifelse(ev == 1, dat$L + 1, dat$L + 2)\nfit_mid <- coxph(Surv(t_mid, ev) ~ x, data = dat)\ncat(sprintf('Interval Weibull beta=%.2f | Midpoint Cox HR=%.2f\\n', coef(fit_ic)['x'], exp(coef(fit_mid)['x'])))\n",
+        "stata": "stintreg i.x age, interval(t_left t_right) distribution(weibull)\n* 离散波次面板也可用: cloglog ev i.x age i.wave, eform\n"
+      },
+      "reviewer_checklist": [
+        "明确说明波次访视间隔 (如每 2 年) 及区间内事件时间的定位规则 (中点/离散波次/区间删失)",
+        "不把“末次访视日”直接当作真实发病日以免系统拉长无病生存人时",
+        "用区间删失专门模型或离散时间 cloglog 与中点 Cox 做敏感性交叉验证"
+      ],
+      "exemplars": [
+        {
+          "title": "Joint Analysis for Multivariate Longitudinal and Event Time Data With a Change Point Anchored at Interval-Censored Event Time.",
+          "doi": "10.1002/sim.70765",
+          "pmid": "42855169",
+          "pmcid": "PMC13652669",
+          "journal": "Statistics in medicine",
+          "year": 2026,
+          "highlight": "Stat Med 指出离散随访时点必然引入区间删失并提出联合区间删失模型",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Statistics in Medicine 2026 addressed interval censoring arising from discrete clinical visit schedules."
+        },
+        {
+          "title": "Two-sample survival probability curves: a graphical method for survival data beyond right censoring.",
+          "doi": "10.1186/s12874-026-02986-y",
+          "pmid": "43073665",
+          "pmcid": "PMC13791528",
+          "journal": "BMC medical research methodology",
+          "year": 2026,
+          "highlight": "BMC Med Res Methodol 提出面向区间删失与双删失数据的两样本生存曲线法",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: BMC Med Res Methodol 2026 proposed graphical survival methods for interval-censored and doubly censored data."
+        },
+        {
+          "title": "Factors associated with the occurrence, resolution, and recurrence of tender psoriatic dactylitis: Results from a longitudinal cohort study.",
+          "doi": "10.1177/1759720x261506733",
+          "pmid": "43129246",
+          "pmcid": "",
+          "journal": "Therapeutic advances in musculoskeletal disease",
+          "year": 2026,
+          "highlight": "关节炎纵向队列采用显式校正区间删失的参数生存模型评估病情转归",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Ther Adv Musculoskelet Dis 2026 used parametric survival models accounting for interval-censored follow-up."
+        }
+      ]
+    },
+    {
+      "id": "S2-04",
+      "track": "side",
+      "category_id": "S2",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "多源链接治理",
+      "problem": "两组患者失访率严重不对称（如重症组频繁退组或转院失联），或直接将失访与死亡合并编码为模糊删失。",
+      "solution": "明确列出删失四要素（研究结束、末次有效就诊、转保、死亡），比较两组失访率与失访者特征，必要时采用 IPCW 校正。",
+      "tag_name": "删失失访核查",
+      "name_zh": "删失规则透明化与失访机制核查",
+      "name_en": "Censoring Rules & Loss-to-Follow-up Audit",
+      "aliases": [
+        "Informative censoring",
+        "Differential follow-up",
+        "IPCW censoring audit",
+        "删失失访审计"
+      ],
+      "one_line_def": "分列删失原因并核查暴露组与对照组是否发生差异性失访导致的信息性删失偏倚。",
+      "mini_scenario": "【情景】你比较两种晚期肿瘤方案的 3 年生存，随访中 A 组有 35% 的病人失联退组，而 B 组只有 5% 失联，你按惯例把所有失联者全标成普通右删失就跑了 Cox。【为啥踩坑】重病人往往是因为病情恶化回家姑息或转院才失联（信息性删失），不是随机消失；把他们当健康失访处理，会让 A 组看起来死得很少，结论完全翻车。【怎么破】先列失访原因表并对比两组失访率与失访者基线特征；尽量链接国家死因库找回院外死亡，无法找回时用逆概率删失加权（IPCW）或最坏情形敏感性分析检验稳健度。",
+      "when_to_use": [
+        "长期观察性 EHR/队列中随访长达数年且存在高退组率",
+        "对照组仅在偶发就诊时才有记录，导致末次接触显著早于实际",
+        "需要排查“病情恶化后退出随访”带来的幸存者假象"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "仅报总体删失率",
+          "key_difference": "总体删失率掩盖两组失访原因与时间分布的不对称性"
+        },
+        {
+          "similar_method": "完全case剔除失访者",
+          "key_difference": "直接删掉失访者完全扭曲风险集并丢失大量有效人时"
+        }
+      ],
+      "failure_red_lines": [
+        "把全因死亡和失访一并记作“status=0 删失”而未分开计数",
+        "两组失访比例相差超一倍仍假设满足独立无信息删失",
+        "EHR研究把未再就诊患者一路假定存活到全库行政截止日"
+      ],
+      "innovative_combos": [
+        "失访机制基线对比表 + 稳定化逆概率删失加权 (IPCW)",
+        "外部死因链接补全硬终点 + 最坏/最佳情景边界敏感性"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event",
+          "competing_risk"
+        ],
+        "exposure_form": [
+          "binary_treatment",
+          "time_varying"
+        ],
+        "pain_point": [
+          "competing_events",
+          "database_sampling_bias"
+        ]
+      },
+      "database_tags": [
+        "HRS",
+        "CHARLS",
+        "SHARE",
+        "EHR",
+        "Claims",
+        "Registry"
+      ],
+      "data_prerequisites": [
+        "明确区分行政截止删失、竞争死亡与中途失联退组三类随访终止原因",
+        "记录随访期基线及动态协变量以构建每个时间点的留存概率模型"
+      ],
+      "packages": {
+        "r": [
+          "survival",
+          "dplyr"
+        ],
+        "stata": [
+          "stcox",
+          "logit"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survival); library(dplyr)\nset.seed(1204); n <- 300\ndat <- data.frame(id = 1:n, trt = rbinom(n, 1, 0.5), sev = rnorm(n),\n                  fu = rexp(n, 0.15), ev = rbinom(n, 1, 0.45))\ndat$ltfu <- as.integer(dat$ev == 0 & rbinom(n, 1, plogis(-1.2 + 0.8 * dat$sev + 0.5 * dat$trt)) == 1)\np_stay <- 1 - pmin(pmax(fitted(glm(ltfu ~ trt + sev, family = binomial(), data = dat)), 0.05), 0.95)\ndat$ipcw <- ifelse(dat$ltfu == 0, mean(dat$ltfu == 0) / p_stay, 0)\nfit <- coxph(Surv(fu, ev) ~ trt + sev, weights = ipcw, data = filter(dat, ipcw > 0))\ncat(sprintf('LTFU=%.1f%%, IPCW HR=%.2f\\n', 100 * mean(dat$ltfu), exp(coef(fit)['trt'])))\n",
+        "stata": "logit ltfu i.trt sev age\npredict p_ltfu, pr\ngen ipcw = 1 / (1 - p_ltfu) if ltfu == 0\nstset fu, failure(ev==1)\nstcox i.trt sev [pw=ipcw] if ltfu == 0, vce(robust)\n"
+      },
+      "reviewer_checklist": [
+        "分别报告各暴露组失访率、中位随访时间 (Reverse KM) 及失访者与留存者基线对比",
+        "禁止将“失联”与“死亡”混写为同一个模糊删失编码，死亡应按竞争事件或主终点单列",
+        "存在差异性失访时必须补做 IPCW 逆概率删失加权或极端边界敏感性分析"
+      ],
+      "exemplars": [
+        {
+          "title": "Poor air quality and risk of systemic lupus erythematosus: A nationwide case-cohort study using the air quality index.",
+          "doi": "10.1002/acr.80224",
+          "pmid": "43170562",
+          "pmcid": "",
+          "journal": "Arthritis care & research",
+          "year": 2026,
+          "highlight": "Arthritis Care Res 全国队列用 IPCW 校正因退保导致的信息性失访偏倚",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Arthritis Care & Research 2026 applied inverse probability of censoring weighting for insurance disenrollment."
+        },
+        {
+          "title": "A 6-8-Hour Nighttime Sleep Strategy and Subsequent Cognitive Performance: A Target Trial Emulation Study.",
+          "doi": "10.2147/nss.s633219",
+          "pmid": "42904162",
+          "pmcid": "PMC13682316",
+          "journal": "Nature and science of sleep",
+          "year": 2026,
+          "highlight": "睡眠目标试验队列并行对比 ITT、PP 与 IPCW 校正后的认知结局估计",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Nat Sci Sleep 2026 compared ITT, PP, and IPCW-adjusted analyses for nighttime sleep strategy."
+        },
+        {
+          "title": "Multicenter External Validation of Normal Tissue Complication Probability Models for Radiation-Induced Primary Hypothyroidism in Head and Neck Cancer Survivors With Long-Term Endocrine Outcomes.",
+          "doi": "10.1016/j.ijrobp.2026.06.3077",
+          "pmid": "42409271",
+          "pmcid": "",
+          "journal": "International journal of radiation oncology, biology, physics",
+          "year": 2026,
+          "highlight": "多中心放疗队列在竞争风险框架下联用 IPCW 处理删失验证并发症预测",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Int J Radiat Oncol Biol Phys 2026 applied IPCW with competing risks for multicenter external validation."
+        }
+      ]
+    },
+    {
+      "id": "S3-01",
+      "track": "side",
+      "category_id": "S3",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "数据库偏倚",
+      "problem": "在治疗暴露由T0之后才满足的条件决定时，将满足前的“必活等待期”错误划归暴露组人时，制造虚假的惊人保护效应。",
+      "solution": "严格执行资格判定、治疗分配与随访起点 T0 三点同日对齐；若暴露发生在未来窗口则采用时依暴露、Landmark 或 CCW。",
+      "tag_name": "永生时间防护",
+      "name_zh": "永生时间偏倚防护 (Immortal Time Bias)",
+      "name_en": "Immortal Time Bias Prevention",
+      "aliases": [
+        "Immortal time bias",
+        "Time-zero misalignment",
+        "永生时间偏倚"
+      ],
+      "one_line_def": "在设计层面锁死三时点同日对齐，彻底封堵把“治疗前等待存活期”划归用药组的偏倚。",
+      "mini_scenario": "【情景】你用医院病历看“出院后坚持吃他汀满 1 年”能不能降低心梗后死亡率，于是把所有出院病人按“有没有吃满 1 年”分两组，从出院当天开始画生存曲线。【为啥踩坑】要被划进“吃满 1 年组”，病人必须先奇迹般地活着撑过第 1 年——这 1 年里他们死亡率被人为锁死为 0（永生时间），就算吃的是淀粉片也能算出 HR=0.4 的神效。【怎么破】严守“不用未来信息给过去分组”铁律：用时依暴露拆段、Landmark 地标日重起步、或目标试验模拟加克隆-删失-加权（CCW），把每一天人时归到真实暴露状态。",
+      "when_to_use": [
+        "研究住院后择期启动药物、移植或手术对长期生存的影响",
+        "依据随访期间累计剂量/疗程天数反推基线分组",
+        "观察到临床上违背常理的极强保护性 HR (<0.50)"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "事后在讨论段口头承认局限",
+          "key_difference": "永生时间属于根本性设计方向错误，无法靠多变量调整或讨论段补救"
+        },
+        {
+          "similar_method": "简单排除延迟启药者",
+          "key_difference": "直接剔除延迟者破坏队列代表性，规范做法是时依模型或 CCW"
+        }
+      ],
+      "failure_red_lines": [
+        "用“整个随访期内是否曾用药”作基线二分类暴露变量",
+        "要求暴露组必须存活至第2次取药才入组，对照组却从第1次入组起算",
+        "把多天住院后才出院带药的患者从入院第1天算作用药组"
+      ],
+      "innovative_combos": [
+        "人时精确归属自查 + 时依 Cox / Landmark / CCW 三法交叉核验",
+        "反面演示“误划永生时间”与“正确对齐 T0”效应量对比"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event"
+        ],
+        "exposure_form": [
+          "binary_treatment",
+          "time_varying"
+        ],
+        "pain_point": [
+          "time_zero_immortal"
+        ]
+      },
+      "database_tags": [
+        "EHR",
+        "Claims",
+        "Medicare",
+        "CPRD",
+        "TriNetX",
+        "Registry"
+      ],
+      "data_prerequisites": [
+        "严格核对入组日 (T0)、暴露确认日、随访起算日与结局日的时间先后顺序",
+        "绝不允许用 T0 之后才发生的处方、复查或生存时长来反向定义基线分组"
+      ],
+      "packages": {
+        "r": [
+          "survival"
+        ],
+        "stata": [
+          "stsplit",
+          "stcox"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survival)\nset.seed(1301); n <- 300\nbase <- data.frame(id = 1:n, fu = pmax(0.5, rexp(n, 0.15)), ev = rbinom(n, 1, 0.6))\nrx_t <- ifelse(runif(n) < 0.5, runif(n, 0.2, 6), NA)\nnaive_exp <- as.integer(!is.na(rx_t) & rx_t < base$fu)\nhr_naive <- exp(coef(coxph(Surv(fu, ev) ~ naive_exp, data = base)))\ntv <- tmerge(base, base, id = id, death = event(fu, ev))\ntv <- tmerge(tv, data.frame(id = 1:n, rx_t = rx_t), id = id, exp_tv = tdc(rx_t))\nhr_tv <- exp(coef(coxph(Surv(tstart, tstop, death) ~ exp_tv, data = tv)))\ncat(sprintf('Naive biased HR=%.2f vs Time-dependent HR=%.2f\\n', hr_naive, hr_tv))\n",
+        "stata": "stset fu, id(id) failure(ev==1)\nstsplit post_rx, after(time=rx_t) at(0)\ngen exp_tv = (post_rx == 0 & !missing(rx_t))\nstcox i.exp_tv\n"
+      },
+      "reviewer_checklist": [
+        "逐一核查研究设计图：入组资格、暴露分配与随访零点是否在同一天对齐",
+        "凡涉及“服药满 N 个月/达到某累积剂量/治疗有应答”分组，必须改时依模型、Landmark 或 CCW",
+        "如发现常规模型算出异常惊人的保护效应 (如 HR < 0.5)，首要排查是否漏入永生人时"
+      ],
+      "exemplars": [
+        {
+          "title": "Methodological Challenges of Emulating a Target Trial to Assess Effectiveness of Timing of PCSK9 Inhibitor Treatment Initiation Post Myocardial Infarction.",
+          "doi": "10.1002/pds.70354",
+          "pmid": "41902372",
+          "pmcid": "PMC13031884",
+          "journal": "Pharmacoepidemiology and drug safety",
+          "year": 2026,
+          "highlight": "PDS 剖析心梗后早晚启药目标试验模拟中消除永生时间偏倚的关键方法",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Pharmacoepidemiol Drug Saf 2026 analyzed methodological challenges of timing strategies and immortal time bias."
+        },
+        {
+          "title": "Metformin to treat breast cancer: an application of the prevalent new-user design for observational studies with no active comparator.",
+          "doi": "10.1016/j.jclinepi.2025.111880",
+          "pmid": "40578405",
+          "pmcid": "",
+          "journal": "Journal of clinical epidemiology",
+          "year": 2025,
+          "highlight": "J Clin Epidemiol 用现患新用者设计纠偏乳腺癌二甲双胍队列的永生时间偏倚",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: J Clin Epidemiol 2025 applied prevalent new-user design to correct immortal time bias in metformin cohorts."
+        },
+        {
+          "title": "Simultaneously Dealing With Immortal Time Bias and Residual Confounding: A Case Study of a High-Dimensional Propensity Score Approach With a Nested Case-Control Framework in Multiple Sclerosis Research.",
+          "doi": "10.1002/pds.70174",
+          "pmid": "40552744",
+          "pmcid": "PMC12186589",
+          "journal": "Pharmacoepidemiology and drug safety",
+          "year": 2025,
+          "highlight": "PDS 案例研究展示时依暴露队列同步控制永生时间偏倚与残留混杂的实操",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Pharmacoepidemiol Drug Saf 2025 addressed immortal time bias and residual confounding simultaneously."
+        }
+      ]
+    },
+    {
+      "id": "S3-02",
+      "track": "side",
+      "category_id": "S3",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "数据库偏倚",
+      "problem": "服药组或重病患者因频繁复诊与化验，其隐匿性并发症（如早癌、轻度肾损、结节）被检出的概率远高于普通对照组。",
+      "solution": "基线纳入既往一年门诊/住院次数作为代理混杂平衡，要求各组享有相似的常规筛查可及性或以阴性对照结局探测检出差。",
+      "tag_name": "就医频率偏倚",
+      "name_zh": "就医频率与检测检出偏倚 (Informed Presence)",
+      "name_en": "Healthcare Utilization & Informed Presence Bias",
+      "aliases": [
+        "Detection bias",
+        "Surveillance bias",
+        "Informed presence bias",
+        "就医检出偏倚"
+      ],
+      "one_line_def": "平衡基线就医频次并设置常规筛查替代指标，防“查得多所以诊断得多”假关联。",
+      "mini_scenario": "【情景】你在 EHR 里比较糖尿病患者与普通人的早期慢性肾病或甲状腺结节检出率，结果发现糖尿病患者查出结节的概率比常人高出好几倍。【为啥踩坑】糖尿病患者因为定期复诊、频繁抽血做超声，体内本来无症状的隐匿病变被顺手查出来的机会远高于三年不去一次医院的对照组（就医频率/检出偏倚）。【怎么破】把入组前 1 年门诊次数、住院次数和检验频次纳入混杂校正，或者挑选同样需要定期复诊的活性对照组，必要时用客观硬终点（如终末期肾病/住院死亡）验证。",
+      "when_to_use": [
+        "EHR 与理赔库中比较主动用药者与未用药者的慢病新发率",
+        "常规需要积极超声、CT、内镜或常规化验才发现的结局",
+        "发现用药后极早期(如前3个月)诊断数异常激增"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "仅调整基线年龄与慢性病史",
+          "key_difference": "同患慢病者就医积极度差异极大，必须显式加入既往就诊与检查频次"
+        },
+        {
+          "similar_method": "仅限急诊/住院显性事件",
+          "key_difference": "以严重急诊/急性发作作敏感性终点可剥离门诊筛查带来的检出差异"
+        }
+      ],
+      "failure_red_lines": [
+        "对照组连一次常规体检或门诊记录都没有却假定其未患早期肿瘤/高血脂",
+        "在主动开启某治疗后首月猛增大量偶发诊断却不剔除检测窗",
+        "漏调基线医疗利用度导致“高就医组处处风险高”"
+      ],
+      "innovative_combos": [
+        "基线医疗利用度 (门诊/住院/检验频次) 纳入 PSM/IPTW 混杂集",
+        "活性对照 + 硬终点 (住院死亡) 双重核查检出/监测偏倚"
+      ],
+      "facets": {
+        "outcome_type": [
+          "binary",
+          "time_to_event"
+        ],
+        "exposure_form": [
+          "binary_treatment"
+        ],
+        "pain_point": [
+          "database_sampling_bias",
+          "coding_phenotype_bias"
+        ]
+      },
+      "database_tags": [
+        "EHR",
+        "Claims",
+        "TriNetX",
+        "CPRD",
+        "Medicare"
+      ],
+      "data_prerequisites": [
+        "提取入组前 1 年门诊次数、住院天数、急诊次数与关键检验频次作利用度指标",
+        "核查暴露组与对照组在随访期内的检查/筛查频率是否存在系统性差异"
+      ],
+      "packages": {
+        "r": [
+          "survival",
+          "dplyr"
+        ],
+        "stata": [
+          "stcox"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survival); library(dplyr)\nset.seed(1302); n <- 400\nvisits <- rpois(n, 4); trt <- rbinom(n, 1, plogis(-1 + 0.35 * visits))\nfu <- rexp(n, 0.1 * exp(0.25 * visits))\ndat <- data.frame(fu = fu, ev = rbinom(n, 1, 0.4), trt = trt, visits = visits)\nhr_crude <- exp(coef(coxph(Surv(fu, ev) ~ trt, data = dat))['trt'])\nhr_adj <- exp(coef(coxph(Surv(fu, ev) ~ trt + visits, data = dat))['trt'])\ncat(sprintf('Crude HR=%.2f vs Visit-adjusted HR=%.2f\\n', hr_crude, hr_adj))\n",
+        "stata": "stset fu, failure(ev==1)\nstcox i.trt prior_outpat_visits prior_lab_cnt age\n"
+      },
+      "reviewer_checklist": [
+        "在基线 Table 1 报告两组既往门诊、住院及化验频次，并将其纳入混杂控制变量集",
+        "避免把随访期内的就诊频次当作普通基线协变量调整 (防中介/对撞偏倚)",
+        "对筛查敏感的无症状结局 (如结节/早癌/轻度肾损) 补充客观硬终点或阴性对照验证"
+      ],
+      "exemplars": [
+        {
+          "title": "Informed Presence in Electronic Health Record Data: Illustrating Bias and Bias Reduction Approaches in Longitudinal Analyses.",
+          "doi": "10.1097/ede.0000000000001974",
+          "pmid": "41849238",
+          "pmcid": "",
+          "journal": "Epidemiology (Cambridge, Mass.)",
+          "year": 2026,
+          "highlight": "Epidemiology 系统演示 EHR 信息性就诊偏倚产生机制与主流降偏方法",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Epidemiology 2026 illustrated informed presence bias in EHR data and evaluated bias reduction approaches."
+        },
+        {
+          "title": "Analysis of Survival Among Adults With Early-Onset Colorectal Cancer in the National Cancer Database.",
+          "doi": "10.1001/jamanetworkopen.2021.12539",
+          "pmid": "34132794",
+          "pmcid": "PMC8209612",
+          "journal": "JAMA network open",
+          "year": 2021,
+          "highlight": "JAMA Netw Open 早发结直肠癌生存分析剔除 50 岁筛查切点控制检出偏倚",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: JAMA Network Open 2021 excluded age-50 diagnoses to minimize screening detection bias."
+        },
+        {
+          "title": "Inverse association between dementia and cancer: results of a population-based cohort study.",
+          "doi": "10.1136/jnnp-2026-338865",
+          "pmid": "43098721",
+          "pmcid": "",
+          "journal": "Journal of neurology, neurosurgery, and psychiatry",
+          "year": 2026,
+          "highlight": "JNNP 人群队列系统评估监测偏倚如何制造痴呆与癌症间的假性负相关",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: JNNP 2026 investigated surveillance bias as an explanation for the inverse dementia-cancer association."
+        }
+      ]
+    },
+    {
+      "id": "S3-03",
+      "track": "side",
+      "category_id": "S3",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "数据库偏倚",
+      "problem": "如 UK Biobank 应答率仅约 5.5%，受试者整体更健康、高学历且低吸烟率，直接做患病率外推或对撞子采样易致方向扭曲。",
+      "solution": "禁止直接用自愿样本估计人群患病率；探索因果暴露关联时使用逆概率参与加权 (IPPW) 或跨全人口登记库 (如 HSE) 校准验证。",
+      "tag_name": "健康志愿者偏倚",
+      "name_zh": "健康志愿者选择偏倚 (UKB/自愿队列)",
+      "name_en": "Healthy Volunteer Selection Bias",
+      "aliases": [
+        "Healthy volunteer bias",
+        "UK Biobank selection bias",
+        "Collider bias",
+        "健康志愿者偏倚"
+      ],
+      "one_line_def": "识别并校正 UKB 等自愿招募队列的参与选择偏倚及可产生的对撞偏倚。",
+      "mini_scenario": "【情景】你在 UK Biobank 50 万人里算完某病患病率，准备写成“英国中老年人该病流行率为 X%”，或者只在“因病住院的 UKB 子集”里分析基因与预后。【为啥踩坑】UKB 应答率只有约 5.5%，愿意参加的人整体学历更高、更少抽烟、更健康（健康志愿者偏倚）；既不能直接外推全国患病率，按住院状态筛选还容易撞上对撞偏倚。【怎么破】避免拿自愿者队列直接报人群绝对患病率；必要时用人口普查权重（IPSW）重加权校正代表性，并在讨论段主动区分“绝对发病率外推受限”与“相对风险关联较稳健”。",
+      "when_to_use": [
+        "使用UK Biobank及可选二次子集(脑MRI/加速度计)",
+        "发现已知危险因素(如饮酒/肥胖)出现违背常识的反转",
+        "需将风险模型从高社会经济志愿者迁移至常规临床人群"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "无校正直接当作全英国代表样本",
+          "key_difference": "UKB 患病率显著低于一般人群，绝不可直接用于估计全国疾病负担"
+        },
+        {
+          "similar_method": "IPPW 逆概率参与加权",
+          "key_difference": "借助英国全国健康调查(HSE)外推权重校正参与率差异恢复人群代表性"
+        }
+      ],
+      "failure_red_lines": [
+        "用UKB基线疾病占比直接宣称“英国成年人患病率为X%”",
+        "仅在参与可选心理问卷或MRI子集的人群跑MR而不校正参与对撞偏倚",
+        "预测模型未经校准斜率调整直接下沉至高危基层医院"
+      ],
+      "innovative_combos": [
+        "逆概率选择加权 (IPSW，对标人口普查) 校正 UKB 健康志愿者代表性",
+        "外部人群代表性队列 (如 NHANES/全国登记) 双库互验外推稳健性"
+      ],
+      "facets": {
+        "outcome_type": [
+          "binary",
+          "time_to_event",
+          "diagnostic_prediction"
+        ],
+        "exposure_form": [
+          "binary_treatment",
+          "continuous_nonlinear",
+          "genetic_instrument"
+        ],
+        "pain_point": [
+          "database_sampling_bias",
+          "prediction_validation"
+        ]
+      },
+      "database_tags": [
+        "UKB",
+        "Multi-Cohort",
+        "NHANES"
+      ],
+      "data_prerequisites": [
+        "获取目标总体人口普查边际分布 (年龄、性别、学历、吸烟、地区剥夺指数)",
+        "识别是否存在二次子集抽样 (如 UKB 可选心理问卷 MHQ 或住院子群) 引发对撞偏倚"
+      ],
+      "packages": {
+        "r": [
+          "survey",
+          "dplyr"
+        ],
+        "stata": [
+          "logit",
+          "svy"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survey); library(dplyr)\nset.seed(1303); n <- 400\ndat <- data.frame(edu_high = rbinom(n, 1, 0.65), x = rbinom(n, 1, 0.4),\n                  y = rbinom(n, 1, 0.2))\n# 假设目标普查人群高学历占比 0.35，按分层事后加权校正选择代表性\ndat$ipsw <- ifelse(dat$edu_high == 1, 0.35 / mean(dat$edu_high == 1),\n                   0.65 / mean(dat$edu_high == 0))\ndes <- svydesign(ids = ~1, weights = ~ipsw, data = dat)\nfit <- svyglm(y ~ x + edu_high, design = des, family = quasibinomial())\ncat(sprintf('IPSW-weighted OR=%.2f\\n', exp(coef(fit)['x'])))\n",
+        "stata": "* 基于目标总体普查分布估计参与概率 p_sel 后赋 IPSW 权重\ngen ipsw = 1 / p_sel\nsvyset _n [pweight=ipsw]\nsvy: logit y i.x edu_high, or\n"
+      },
+      "reviewer_checklist": [
+        "严禁直接拿 UK Biobank 等低应答自愿者队列汇报“全国人群患病率/发病率”",
+        "分析可选子模块 (如 MHQ、影像、加速度计) 时核查参与选择偏倚并尝试 IPSW 加权",
+        "警惕按住院状态、确诊病例或二次问卷参与条件分层引发的对撞偏倚 (Collider Bias)"
+      ],
+      "exemplars": [
+        {
+          "title": "Factors associated with sharing e-mail information and mental health survey participation in large population cohorts.",
+          "doi": "10.1093/ije/dyz134",
+          "pmid": "31263887",
+          "pmcid": "PMC7266553",
+          "journal": "International journal of epidemiology",
+          "year": 2020,
+          "highlight": "IJE 量化 UK Biobank 心理健康问卷参与率差异引入的选择偏倚特征",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Int J Epidemiol 2020 evaluated factors linked to UK Biobank MHQ participation and selection bias."
+        },
+        {
+          "title": "Selection Bias When Estimating Average Treatment Effects Using One-sample Instrumental Variable Analysis.",
+          "doi": "10.1097/ede.0000000000000972",
+          "pmid": "30896457",
+          "pmcid": "PMC6525095",
+          "journal": "Epidemiology (Cambridge, Mass.)",
+          "year": 2019,
+          "highlight": "Epidemiology 以 UK Biobank 为例剖析高度选择样本对因果平均效应的扭曲",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Epidemiology 2019 demonstrated selection bias in UK Biobank when estimating average treatment effects."
+        },
+        {
+          "title": "Assessing and adjusting for selection bias in Mendelian randomization: the effects of body mass index, education, and C-reactive protein on depression in UK Biobank.",
+          "doi": "10.1093/aje/kwag211",
+          "pmid": "42670184",
+          "pmcid": "PMC13827152",
+          "journal": "American journal of epidemiology",
+          "year": 2026,
+          "highlight": "AJE 评估并校正 UK Biobank 心理问卷不完整参与导致的抑郁选择偏倚",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Am J Epidemiol 2026 assessed and adjusted for selection bias in UK Biobank Mental Health Questionnaire analyses."
+        }
+      ]
+    },
+    {
+      "id": "S3-04",
+      "track": "side",
+      "category_id": "S3",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "数据库偏倚",
+      "problem": "联邦聚合平台仅支持内置的 1:1 PSM 与常规 Cox/KM，缺乏 Fine-Gray 竞争风险、RCS 样条与完整原始患者权重输出。",
+      "solution": "事前核查平台统计边界：高竞争死亡时改报复合终点或分时段 KM，明确披露无法行曲线非参数检验及多中心聚集性调整等局限。",
+      "tag_name": "联邦库分析限制",
+      "name_zh": "联邦数据平台统计方法局限 (TriNetX等)",
+      "name_en": "Federated Database Platform Limitations",
+      "aliases": [
+        "Federated EHR constraints",
+        "TriNetX platform bias",
+        "联邦平台统计局限"
+      ],
+      "one_line_def": "事前评估 TriNetX 等联邦平台统计约束，防止遗漏竞争风险、非线性与时间对齐。",
+      "mini_scenario": "【情景】你在 TriNetX 这类联邦聚合平台上直接点鼠标做完 1:1 PSM 和 Cox 回归，想顺手补一个 Fine-Gray 竞争风险或限制性立方样条，发现平台压根没提供这些功能。【为啥踩坑】联邦平台为了保护隐私不让你导出个体行数据，只开放内置的基础算法，没法检比例风险假设、做连续非线性样条或自定义时变权重，硬凑容易留下审稿硬伤。【怎么破】在设计阶段就先核对平台能力边界：选适合平台内置算法的清晰二分类对比问题，若需高阶生存/非线性模型须申请脱敏个体级数据或找独立外部队列补做验证并在局限段坦诚说明。",
+      "when_to_use": [
+        "使用 TriNetX、OHDSI 联邦网络或本地受限图形界面统计平台",
+        "平台不支持 Fine-Gray 模型或仅允许有限协变量 1:1 PSM",
+        "需要与独立可下载个体级数据(IPD)研究区分报告口径"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "单院原始个体级 EHR 分析",
+          "key_difference": "个体级数据可自由运行 TMLE、RCS、Fine-Gray 与自定义 Bootstrap"
+        },
+        {
+          "similar_method": "强行忽略平台不支持的偏倚",
+          "key_difference": "当平台缺失竞争风险模块时应增设“终点+全因死亡”复合结局对照"
+        }
+      ],
+      "failure_red_lines": [
+        "在TriNetX等无竞争风险模块的平台把高死亡疾病单跑KM不设复合终点",
+        "在多医院联邦汇总中默认全部医院Coding同质而不报告异质性",
+        "平台PSM超额协变量截断或卡钳不可控时未如实报告SMD"
+      ],
+      "innovative_combos": [
+        "联邦平台 (TriNetX) 初探大样本 + 独立个体级队列补做 Fine-Gray/RCS 复核",
+        "联邦平台内置 1:1 PSM + 阴性对照结局 + E-value 补强稳健性"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event",
+          "binary"
+        ],
+        "exposure_form": [
+          "binary_treatment"
+        ],
+        "pain_point": [
+          "database_sampling_bias",
+          "competing_events"
+        ]
+      },
+      "database_tags": [
+        "TriNetX",
+        "EHR",
+        "Multi-Cohort"
+      ],
+      "data_prerequisites": [
+        "开题前核对联邦平台内置统计模块清单 (是否支持竞争风险、非线性或时变权重)",
+        "记录平台小单元格隐私掩码规则 (如 n<10 向上取整为 10) 与跨机构编码异质性"
+      ],
+      "packages": {
+        "r": [
+          "dplyr"
+        ],
+        "stata": [
+          "display"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(dplyr)\n# 联邦聚合平台 (如 TriNetX) 输出的汇总 HR 与 CI 进行 E-value 离线敏感性复核\nhr <- 0.78; ci_upper <- 0.89\ne_val <- function(r) { rr <- ifelse(r < 1, 1 / r, r); rr + sqrt(rr * (rr - 1)) }\ncat(sprintf('Federated HR=%.2f (upper=%.2f) -> E-value=%.2f (CI bound=%.2f)\\n',\n            hr, ci_upper, e_val(hr), e_val(ci_upper)))\n",
+        "stata": "* 联邦平台导出汇总效应量后，离线核验 E-value 与局限清单\ndisplay \"Check platform constraints: 1:1 PSM only, no Fine-Gray/RCS, cell masking <=10\"\n"
+      },
+      "reviewer_checklist": [
+        "在方法与局限段明确披露联邦平台无法获取个体行数据及不支持竞争风险/PH 检验等限制",
+        "警惕平台对 <10 例小单元格的匿名掩码规则，罕见结局或细分亚组切勿直接拿掩码数算比值",
+        "尽量利用平台内置能力补做阴性对照结局与活性对照，关键结论用个体级库外部复现"
+      ],
+      "exemplars": [
+        {
+          "title": "6-month neurological and psychiatric outcomes in 236 379 survivors of COVID-19: a retrospective cohort study using electronic health records.",
+          "doi": "10.1016/s2215-0366(21)00084-5",
+          "pmid": "33836148",
+          "pmcid": "PMC8023694",
+          "journal": "The lancet. Psychiatry",
+          "year": 2021,
+          "highlight": "Lancet Psychiatry 基于联邦 EHR 网络 TriNetX 评估 23.6 万例新冠神经精神结局",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Lancet Psychiatry 2021 used the TriNetX federated EHR network for 6-month outcomes in 236,379 COVID-19 survivors."
+        },
+        {
+          "title": "Bidirectional associations between COVID-19 and psychiatric disorder: retrospective cohort studies of 62 354 COVID-19 cases in the USA.",
+          "doi": "10.1016/s2215-0366(20)30462-4",
+          "pmid": "33181098",
+          "pmcid": "PMC7820108",
+          "journal": "The lancet. Psychiatry",
+          "year": 2021,
+          "highlight": "Lancet Psychiatry 用 54 家机构联邦网络 TriNetX 分析新冠与精神障碍双向关联",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Lancet Psychiatry 2021 analyzed de-identified federated EHRs across 54 HCOs in TriNetX Analytics Network."
+        },
+        {
+          "title": "Neurological and psychiatric risk trajectories after SARS-CoV-2 infection: an analysis of 2-year retrospective cohort studies including 1 284 437 patients.",
+          "doi": "10.1016/s2215-0366(22)00260-7",
+          "pmid": "35987197",
+          "pmcid": "PMC9385200",
+          "journal": "The lancet. Psychiatry",
+          "year": 2022,
+          "highlight": "Lancet Psychiatry 2 年随访展示 TriNetX 联邦匹配队列在多机构时间轨迹中的应用",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Lancet Psychiatry 2022 conducted 2-year retrospective matched cohort analyses on TriNetX federated EHRs."
+        }
+      ]
+    },
+    {
+      "id": "S4-01",
+      "track": "side",
+      "category_id": "S4",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "特殊设计选择",
+      "problem": "直接拿新药使用者与“未用药者”比较，存在巨大适应证严重度差异与健康使用者偏倚。",
+      "solution": "将未用药对照替换为具有相同一线临床适应证、在同一治疗阶梯启动的另一常见标准药物新用药者 (ACNU)。",
+      "tag_name": "活性对照设计",
+      "name_zh": "新用药者活性对照设计 (Active Comparator)",
+      "name_en": "Active Comparator New-User Design",
+      "aliases": [
+        "Active comparator new-user",
+        "ACNU design",
+        "活性对照防适应证混杂"
+      ],
+      "one_line_def": "用相同适应证的新用药替代药作活性对照，大幅消解适应证与健康使用者混杂。",
+      "mini_scenario": "【情景】你想用医保库评估新降糖药 SGLT2i 能不能防心衰，最省事的做法是拿“吃 SGLT2i 的人”跟“不吃这款药的糖尿病患者”对比。【为啥踩坑】吃药的人往往血糖控制差、病程长或合并症重，而不吃药的可能刚轻度确诊靠饮食控制；两组病情天差地别，且“不吃药者”连起始时间零点都定不准。【怎么破】改用“新用药者 + 活性对照设计（ACNU）”：只纳入首次启药者，拿新开 SGLT2i 对比同阶段、同适应证的新开 DPP-4i，开方当天天然对齐时间零点，适应证混杂瞬间砍掉大半。",
+      "when_to_use": [
+        "评估降糖药、降压药或抗凝药的比较疗效与安全性",
+        "“未用药”者往往处于不同疾病分期或无治疗指征",
+        "需同时配合 T0 新启用与清洗期对齐"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "与未用药非使用者对比",
+          "key_difference": "非使用者缺乏明确药物启动时点 T0，适应证混杂与健康偏倚极强"
+        },
+        {
+          "similar_method": "多中心随机对照试验",
+          "key_difference": "ACNU 是观察性药物流行病学逼近头对头 RCT 的核心结构设计"
+        }
+      ],
+      "failure_red_lines": [
+        "研究他汀或二甲双胍“用 vs 不用”却发现对各种看似无关死因均呈神效",
+        "选用的活性对照药实为二线挽救药物与一线研究药病情层级不同",
+        "未剔除研究药与对照药基线期已有交叉联用者"
+      ],
+      "innovative_combos": [
+        "新用药者活性对照 (ACNU) + 清洗期去现患 + 倾向评分匹配/重叠加权",
+        "ACNU 设计 + 阴性对照结局检验适应证混杂控制效果"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event",
+          "binary"
+        ],
+        "exposure_form": [
+          "binary_treatment"
+        ],
+        "pain_point": [
+          "confounding_selection",
+          "time_zero_immortal"
+        ]
+      },
+      "database_tags": [
+        "Claims",
+        "Medicare",
+        "CPRD",
+        "EHR",
+        "TriNetX"
+      ],
+      "data_prerequisites": [
+        "挑选与目标新药适应证相同、指南推荐线数相近且处于同期的活性对照药物",
+        "两组均须满足相同长度的既往无两药处方清洗期 (常见 6-12 个月)"
+      ],
+      "packages": {
+        "r": [
+          "MatchIt",
+          "cobalt",
+          "dplyr"
+        ],
+        "stata": [
+          "psmatch2"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(MatchIt); library(cobalt); library(dplyr)\nset.seed(1401); n <- 400\nrx <- data.frame(id = 1:n, washout_ok = rbinom(n, 1, 0.85),\n                 drug = sample(c('SGLT2i', 'DPP4i'), n, TRUE),\n                 hba1c = rnorm(n, 8.0, 1.1), age = rnorm(n, 63, 9))\nacnu <- rx %>% filter(washout_ok == 1) %>% mutate(trt = as.integer(drug == 'SGLT2i'))\nm <- matchit(trt ~ hba1c + age, data = acnu, method = 'nearest', caliper = 0.2)\ncat(sprintf('ACNU matched pairs=%d, max |SMD|=%.3f\\n', nrow(match.data(m))/2, max(abs(bal.tab(m)$Balance$Diff.Adj))))\n",
+        "stata": "keep if washout_ok == 1 & inlist(drug, 1, 2)\ngen trt = (drug == 1)\nlogit trt hba1c age\npredict ps, pr\npsmatch2 trt, pscore(ps) neighbor(1) caliper(0.05) noreplacement\n"
+      },
+      "reviewer_checklist": [
+        "临床论证所选活性对照药与研究药在适应证、病情分期及指南定位上的可比性",
+        "排除两药同时启用的交叉处方者及清洗期内既往用过任一药物的现患使用者",
+        "展示匹配/加权前后的基线 SMD 对比，确认 ACNU 已将适应证差异压至极低"
+      ],
+      "exemplars": [
+        {
+          "title": "Core Concepts in Pharmacoepidemiology: New-User Designs.",
+          "doi": "10.1002/pds.70048",
+          "pmid": "39586646",
+          "pmcid": "PMC11588434",
+          "journal": "Pharmacoepidemiology and drug safety",
+          "year": 2024,
+          "highlight": "PDS 药物流行病学核心教程系统阐释新用药者活性对照与 TTE 统一框架",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Pharmacoepidemiol Drug Saf 2024 reviewed new-user active-comparator designs unified with target trial framework."
+        },
+        {
+          "title": "Cerebrovascular risk with calcitonin gene-related peptide monoclonal antibodies versus onabotulinumtoxinA in patients with migraine: A real-world pharmacoepidemiologic study in the National Institutes of Health All of Us Research Program.",
+          "doi": "10.1177/03331024261464438",
+          "pmid": "42390441",
+          "pmcid": "",
+          "journal": "Cephalalgia : an international journal of headache",
+          "year": 2026,
+          "highlight": "All of Us 队列采用新用药者活性对照设计评估偏头痛单抗脑血管安全性",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Cephalalgia 2026 conducted an active-comparator new-user pharmacoepidemiology study in All of Us."
+        },
+        {
+          "title": "Comparative Effectiveness of Individual Angiotensin Receptor Blockers on Osteoporosis and Osteoporotic Fracture Risk: A Nationwide Active-Comparator New-User Cohort Study.",
+          "doi": "10.1007/s00223-026-01630-7",
+          "pmid": "42944858",
+          "pmcid": "",
+          "journal": "Calcified tissue international",
+          "year": 2026,
+          "highlight": "Calcif Tissue Int 采用 ACNU 设计对比替米沙坦与其他 ARB 类药物骨质疏松风险",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Calcified Tissue International 2026 used an active-comparator new-user design comparing ARBs."
+        }
+      ]
+    },
+    {
+      "id": "S4-02",
+      "track": "side",
+      "category_id": "S4",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "特殊设计选择",
+      "problem": "用单向历史窗对比分析空气污染或极端天气的急性健康触发效应，会受长期季节与周期单调趋势污染。",
+      "solution": "在病例事件发生所属的同一年、月、星期几（如本月其余所有周三）双向匹配对照日，用条件 Logistic 拟合。",
+      "tag_name": "时间分层病例交叉",
+      "name_zh": "时间分层病例交叉设计 (Time-Stratified Case-Crossover)",
+      "name_en": "Time-Stratified Case-Crossover Design",
+      "aliases": [
+        "Time-stratified case-crossover",
+        "自身时间对照",
+        "急性环境触发事件"
+      ],
+      "one_line_def": "采用同月同星期几双向时间分层对照，完美剥离季节周期、星期效应与个体固定混杂。",
+      "mini_scenario": "【情景】你想研究 PM2.5 爆表当天会不会立刻触发急性心梗急诊，于是把每个心梗患者发病当天污染值跟“发病前 7 天”做配对比较。【为啥踩坑】空气污染和心梗都随季节大幅波动，如果只往过去取单向历史对照窗，冬天一路降温升污染的单调时间趋势会混进结果里，让你算偏触发效应。【怎么破】改用时间分层病例交叉设计：把每例患者发病的“同一年、同一个月、同一个星期几”的所有其他日期作为双向对照（既含之前也含之后），自动消除季节、星期效应和长期趋势。",
+      "when_to_use": [
+        "评估PM2.5、气温或寒潮对当日急诊/死亡的急性触发",
+        "仅收集到发病或死亡病例登记库而无健康人群基线队列",
+        "防止双向季节趋势引起的偏倚"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "单向历史对照病例交叉",
+          "key_difference": "只往过去选对照在气温上升或下降季节必然引入系统性季节趋势偏倚"
+        },
+        {
+          "similar_method": "时间序列 Poisson GAM",
+          "key_difference": "时间序列需汇总全人口每日计数并靠样条去季节，时间分层设计直接通过配对去趋势"
+        }
+      ],
+      "failure_red_lines": [
+        "在季节上升期仅选发生日前7天作对照导致虚假正向或负向偏倚",
+        "将需要数年潜伏期的慢性积累暴露硬套病例交叉设计",
+        "病例本身导致后续暴露完全不可能发生却仍使用事后未来对照窗"
+      ],
+      "innovative_combos": [
+        "时间分层双向病例交叉 (同年月同星期) + 条件 Logistic 回归",
+        "病例交叉 + DLNM 交叉基估个体级急性环境暴露滞后效应"
+      ],
+      "facets": {
+        "outcome_type": [
+          "binary",
+          "count_rate"
+        ],
+        "exposure_form": [
+          "time_varying",
+          "continuous_nonlinear"
+        ],
+        "pain_point": [
+          "unmeasured_confounding",
+          "non_linearity_threshold"
+        ]
+      },
+      "database_tags": [
+        "Claims",
+        "EHR",
+        "Registry",
+        "Medicare"
+      ],
+      "data_prerequisites": [
+        "精准到日的急性临床事件发病日期 (如心梗/卒中/主动脉夹层急诊日)",
+        "匹配患者住址或医院所在区域的逐日暴露时间序列 (空气污染/温度)"
+      ],
+      "packages": {
+        "r": [
+          "survival",
+          "dplyr"
+        ],
+        "stata": [
+          "clogit"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survival); library(dplyr)\nset.seed(1402); n_case <- 150\n# 每例构建同月同星期的 1 个病例日 + 3 个双向对照日\nrows <- lapply(1:n_case, function(i) {\n  pm_base <- rnorm(1, 35, 10)\n  pm <- pmax(5, pm_base + c(6, 0, 0, 0) + rnorm(4, 0, 5))\n  data.frame(stratum = i, case = c(1, 0, 0, 0), pm10 = pm / 10, temp = rnorm(4, 20, 4))\n})\ncc <- bind_rows(rows)\nfit <- clogit(case ~ pm10 + temp + strata(stratum), data = cc)\ncat(sprintf('Case-crossover OR per 10ug/m3=%.2f\\n', exp(coef(fit)['pm10'])))\n",
+        "stata": "clogit case pm10 temp, group(stratum) or\n"
+      },
+      "reviewer_checklist": [
+        "必须采用“同一年、同一月、同一星期几”的时间分层双向对照，禁用单向历史对照",
+        "明确暴露滞后日定义 (lag0、lag1 或多日滑动平均 lag0-2) 并校正气象混杂 (温度/湿度)",
+        "仅适用于瞬时/短期波动暴露触发的急性发病事件，不适用于慢性渐进起病结局"
+      ],
+      "exemplars": [
+        {
+          "title": "Air pollution before and during the COVID-19 pandemic: changes in risk of acute myocardial infarction.",
+          "doi": "10.1093/eurheartj/ehag102",
+          "pmid": "41684267",
+          "pmcid": "PMC13690819",
+          "journal": "European heart journal",
+          "year": 2026,
+          "highlight": "EHJ 用时间分层病例交叉 + 条件 Logistic 估 PM2.5 每增 10 单位心梗风险",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Eur Heart J 2026 applied time-stratified case-crossover with conditional logistic regression for PM2.5 and AMI."
+        },
+        {
+          "title": "Upward Air Temperature Shifts and Acute Cardiovascular Events in Individuals with Atherosclerotic Cardiovascular Disease: A Time-Stratified Case-Crossover Study.",
+          "doi": "10.1016/j.lanepe.2026.101730",
+          "pmid": "42294354",
+          "pmcid": "PMC13262291",
+          "journal": "The Lancet regional health. Europe",
+          "year": 2026,
+          "highlight": "Lancet Reg Health Eur 131 万德国医保队列用时间分层病例交叉看升温触发心血管病",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Lancet Reg Health Eur 2026 studied 1,315,553 ASCVD patients via time-stratified case-crossover."
+        },
+        {
+          "title": "Association of short-term ambient environmental exposures with suicide and drug overdose deaths among U.S. Veterans.",
+          "doi": "10.1093/aje/kwag099",
+          "pmid": "42118586",
+          "pmcid": "PMC13405249",
+          "journal": "American journal of epidemiology",
+          "year": 2026,
+          "highlight": "AJE 全国双向时间分层病例交叉设计评估短期环境暴露与急性精神危机风险",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Am J Epidemiol 2026 applied a national bi-directional time-stratified case-crossover design."
+        }
+      ]
+    },
+    {
+      "id": "S4-03",
+      "track": "side",
+      "category_id": "S4",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "特殊设计选择",
+      "problem": "比较发病/启药组与普通未暴露人群时，后者没有自然启动时刻，直接设入库首日作起点会带来巨大永生时间与年代偏倚。",
+      "solution": "按日历日期、年龄或疾病病程将暴露者的启动日 (Index Date) 1:k 风险集抽样继承给当时仍存活且无病的未暴露对照。",
+      "tag_name": "配对队列T0继承",
+      "name_zh": "非暴露配对队列的基准时间继承 (Index Date Assignment)",
+      "name_en": "Index Date Assignment for Unexposed Controls",
+      "aliases": [
+        "Prescription-time distribution matching",
+        "Index date matching",
+        "未暴露者T0匹配继承"
+      ],
+      "one_line_def": "通过风险集抽样或分布匹配为未暴露对照赋值等价 T0，消除起点时间错位。",
+      "mini_scenario": "【情景】你比较新确诊癌症患者与无癌普通人的后续卒中风险，癌患从“确诊那天”开始随访，但无癌对照组压根没得癌，你随手让他们全从“2010 年入库首日”起算。【为啥踩坑】癌症患者可能在 2018 年才确诊，而对照组从 2010 年算起，两组所处的医疗年代、年龄结构和随访前存活条件全错位，立刻引爆永生时间和年代偏倚。【怎么破】按年龄、性别、入库年份给每例癌患匹配 1:5 或 1:10 当时仍存活且无癌的对照，让对照直接继承所配对病例的“确诊日”作为自己的时间零点 T0，再同步起跑随访。",
+      "when_to_use": [
+        "研究新发诊断(房颤/妊娠病)或手术后远期临床结局",
+        "无法找到天然活性对照药物，只能对比普通未暴露群体",
+        "防止对照组全从健康建档起算导致随访年代完全脱节"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "全员固定设入库首日作起点",
+          "key_difference": "入库首日起算会使暴露组在确诊/启动前多出一段“必活期”(永生时间)"
+        },
+        {
+          "similar_method": "随机分配任意日历日期",
+          "key_difference": "如未限制在“当时仍存活、未发病且符合条件”，随机日期仍可能失效"
+        }
+      ],
+      "failure_red_lines": [
+        "直接将病例确诊时间点之前的状态当作基线并从建档第一天起算随访",
+        "为对照继承T0时未核查其在该假定T0时刻是否早已死亡或已有结局",
+        "未按日历年份匹配导致疫情/新指南前后诊疗水平差异混杂"
+      ],
+      "innovative_combos": [
+        "风险集内按年龄/性别/年份匹配未暴露对照并继承病例 T0 日期",
+        "处方时间分布匹配 (PTDM) 消除无自然起点的未用药组永生偏倚"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event"
+        ],
+        "exposure_form": [
+          "binary_treatment"
+        ],
+        "pain_point": [
+          "time_zero_immortal",
+          "confounding_selection"
+        ]
+      },
+      "database_tags": [
+        "Registry",
+        "Claims",
+        "EHR",
+        "UKB",
+        "CPRD",
+        "Medicare"
+      ],
+      "data_prerequisites": [
+        "完整记录暴露/确诊者的精确事件日以及全体候选未暴露者的在册存活区间",
+        "确保被抽中对照在继承的 T0 当天处于存活、在册且未发生主结局/暴露状态"
+      ],
+      "packages": {
+        "r": [
+          "survival",
+          "dplyr"
+        ],
+        "stata": [
+          "sttocc",
+          "stcox"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survival); library(dplyr)\nset.seed(1403)\ncases <- data.frame(id = 1:50, t0 = runif(50, 1, 5), fu_end = runif(50, 5.5, 10), ev = rbinom(50, 1, 0.4), exp = 1)\npool <- data.frame(id = 51:350, fu_end = runif(300, 1, 10), ev = rbinom(300, 1, 0.25), exp = 0)\nmatched <- lapply(seq_len(nrow(cases)), function(i) {\n  t0_i <- cases$t0[i]\n  elig <- filter(pool, fu_end > t0_i)\n  ctrl <- elig[sample(nrow(elig), min(3, nrow(elig))), ]\n  ctrl$t0 <- t0_i; bind_rows(cases[i, ], ctrl) %>% mutate(pair_id = i, fu_post = fu_end - t0)\n}) %>% bind_rows()\nfit <- coxph(Surv(fu_post, ev) ~ exp + strata(pair_id), data = matched)\ncat(sprintf('Index-date matched n=%d, HR=%.2f\\n', nrow(matched), exp(coef(fit)['exp'])))\n",
+        "stata": "* 为每例病例在当时仍存活在册的未暴露池中按风险集匹配对照并赋 T0 = case_t0\ngen fu_post = fu_end - assigned_t0\nstset fu_post, failure(ev==1)\nstcox i.exp, strata(pair_id)\n"
+      },
+      "reviewer_checklist": [
+        "明确对照在继承 T0 当天必须满足“仍存活、未发病、未暴露”的严苛风险集条件",
+        "允许今日被抽为未暴露对照者在日后发生暴露时按规则删失或进入暴露臂 (防未来信息偷窥)",
+        "按配对集分层或用聚类稳健方差估计匹配队列 Cox 模型置信区间"
+      ],
+      "exemplars": [
+        {
+          "title": "COVID-19 mRNA Vaccination and 4-Year All-Cause Mortality Among Adults Aged 18 to 59 Years in France.",
+          "doi": "10.1001/jamanetworkopen.2025.46822",
+          "pmid": "41343214",
+          "pmcid": "PMC12679329",
+          "journal": "JAMA network open",
+          "year": 2025,
+          "highlight": "JAMA Netw Open 为未接种人群按接种者日期分布随机指派基准时间 T0",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: JAMA Network Open 2025 assigned random index dates to unvaccinated adults matching vaccinated dates."
+        },
+        {
+          "title": "Comparison of Statistical Approaches for Dealing With Immortal Time Bias in Drug Effectiveness Studies.",
+          "doi": "10.1093/aje/kwv445",
+          "pmid": "27455963",
+          "pmcid": "PMC4983651",
+          "journal": "American journal of epidemiology",
+          "year": 2016,
+          "highlight": "AJE 系统比较 PTDM 处方时间分布匹配与时依模型在消除永生偏倚中的表现",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Am J Epidemiol 2016 compared statistical approaches including index-date matching for immortal time bias."
+        },
+        {
+          "title": "Immortal time bias for life-long conditions in retrospective observational studies using electronic health records.",
+          "doi": "10.1186/s12874-022-01581-1",
+          "pmid": "35350993",
+          "pmcid": "PMC8962148",
+          "journal": "BMC medical research methodology",
+          "year": 2022,
+          "highlight": "BMC Med Res Methodol 剖析终身慢病回顾性队列中未暴露者 T0 指派的永生陷阱",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: BMC Med Res Methodol 2022 examined immortal time bias and index date assignment for life-long conditions."
+        }
+      ]
+    },
+    {
+      "id": "S4-04",
+      "track": "side",
+      "category_id": "S4",
+      "status": "populated",
+      "priority": "standard",
+      "pitfall_stage": "特殊设计选择",
+      "problem": "全队列上万人保存血清或影像，逐例检测蛋白组/代谢组经费不可行，但粗暴事后挑健康对照极易引发时间偏倚。",
+      "solution": "在母队列内采用风险集密度抽样 (NCC) 或预设随机亚队列 (Case-Cohort)，并用匹配条件 Logistic 或 Prentice 加权 Cox 拟合。",
+      "tag_name": "巢式病例对照/队列",
+      "name_zh": "巢式病例对照与病例队列设计",
+      "name_en": "Nested Case-Control & Case-Cohort Designs",
+      "aliases": [
+        "Nested case-control",
+        "Case-cohort design",
+        "生物样本降本设计"
+      ],
+      "one_line_def": "用风险集抽样或随机亚队列开展生物样本降本检测，获得无偏的风险比或危险比。",
+      "mini_scenario": "【情景】你的 50 万人大队列在基线冻存了血样，你想测昂贵的蛋白组或 CHIP 基因测序来预测新发心梗，但全库 50 万人全测要花几千万，经费根本扛不住。【为啥踩坑】如果为了省钱，事后随便挑 1,000 个发病者和 2,000 个“随访结束时一直健康的人”去测血，会破坏时间风险集结构，无法无偏还原队列的风险比 HR。【怎么破】改用巢式病例对照（发病时刻从当时仍在风险集的人群里抽对照，用条件 Logistic 估 HR）或病例-队列设计（随机抽小比例子队列加全部病例，用加权 Cox，且一套血样可复用多种结局）。",
+      "when_to_use": [
+        "UKB等大队列需对昂贵组学/质谱/读片做回顾性降本检测",
+        "结局相对罕见，全队列实测样本量远超预算限制",
+        "需要保证抽样结果能无偏近似全队列 Cox HR"
+      ],
+      "comparison_table": [
+        {
+          "similar_method": "普通医院便利病例对照",
+          "key_difference": "普通病例对照脱离母队列、时序混杂极强；NCC 与 Case-Cohort 保留母队列时间锚点"
+        },
+        {
+          "similar_method": "NCC vs Case-Cohort",
+          "key_difference": "NCC 对每个单一结局重抽对照；Case-Cohort 同一随机亚队列可复用至多个不同结局"
+        }
+      ],
+      "failure_red_lines": [
+        "抽取对照组时错误要求“全随访结束仍健康存活”破坏风险集无偏性",
+        "跑Case-Cohort却漏用Prentice/Barlow加权直接套用普通Cox",
+        "样本冻存时间差异与检测批次效应未纳入匹配或校正"
+      ],
+      "innovative_combos": [
+        "风险集抽样巢式病例对照 + 条件 Logistic 无偏还原队列 HR",
+        "病例-队列设计 (随机子队列 + 全部病例) + Barlow/Prentice 加权 Cox 复用多结局"
+      ],
+      "facets": {
+        "outcome_type": [
+          "time_to_event",
+          "binary"
+        ],
+        "exposure_form": [
+          "continuous_nonlinear",
+          "mixture_compositional"
+        ],
+        "pain_point": [
+          "database_sampling_bias",
+          "time_zero_immortal"
+        ]
+      },
+      "database_tags": [
+        "UKB",
+        "Registry",
+        "Multi-Cohort",
+        "EHR"
+      ],
+      "data_prerequisites": [
+        "明确母队列全部成员的入组时间、事件/删失时间与生物样本可得性",
+        "巢式病例对照须在每例发病时刻从风险集抽对照；病例-队列须从基线随机抽子队列"
+      ],
+      "packages": {
+        "r": [
+          "survival",
+          "dplyr"
+        ],
+        "stata": [
+          "sttocc",
+          "clogit"
+        ]
+      },
+      "code_skeleton": {
+        "r": "library(survival); library(dplyr)\nset.seed(1404); N <- 500\ncoh <- data.frame(id = 1:N, x = rnorm(N), time = rexp(N, 0.1), ev = rbinom(N, 1, 0.12))\n# 病例-队列 (Case-Cohort): 随机抽取 20% 子队列 + 全部发病病例，Prentice/Barlow 加权 Cox\np_sub <- 0.2; coh$sub <- rbinom(N, 1, p_sub)\ncc_dat <- coh %>% filter(sub == 1 | ev == 1) %>%\n  mutate(tstart = ifelse(ev == 1 & sub == 0, pmax(0, time - 1e-4), 0),\n         wt = ifelse(ev == 1 & sub == 0, 1, 1 / p_sub))\nfit <- coxph(Surv(tstart, time, ev) ~ x, weights = wt, cluster = id, data = cc_dat)\ncat(sprintf('Case-cohort n=%d/%d, HR=%.2f\\n', nrow(cc_dat), N, exp(coef(fit)['x'])))\n",
+        "stata": "* 巢式病例对照风险集抽样 (1:4 匹配) 后条件 Logistic 估 HR\nstset time, id(id) failure(ev==1)\nsttocc, match(age_grp sex) n(4)\nclogit _case biomarker c1, group(_set) or\n"
+      },
+      "reviewer_checklist": [
+        "巢式病例对照必须按发病时刻从当时风险集抽样 (允许未来发病者充当早期对照)，严禁只从终末健康者抽",
+        "病例-队列必须报告子队列抽样比例及加权方式 (Prentice / Self-Prentice / Barlow) 与稳健方差",
+        "明确比较两设计取舍：研究单一结局选巢式病例对照，一套冻存血看多种结局选病例-队列"
+      ],
+      "exemplars": [
+        {
+          "title": "EPIC4ND-European Prospective Investigation into Cancer and Nutrition follow-up for neurodegenerative diseases.",
+          "doi": "10.1007/s10654-026-01430-1",
+          "pmid": "42484778",
+          "pmcid": "PMC13809295",
+          "journal": "European journal of epidemiology",
+          "year": 2026,
+          "highlight": "Eur J Epidemiol EPIC4ND 介绍面向痴呆与帕金森生物标志物的病例-队列设计",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Eur J Epidemiol 2026 introduced EPIC4ND, a case-cohort study within EPIC for neurodegenerative biomarkers."
+        },
+        {
+          "title": "Urinary proteomic scores as non-invasive markers of diabetic complications and predictors of all-cause mortality in prediabetes and type 2 diabetes: a nested case-control study.",
+          "doi": "10.1186/s12916-026-05476-6",
+          "pmid": "43167729",
+          "pmcid": "PMC13853852",
+          "journal": "BMC medicine",
+          "year": 2026,
+          "highlight": "BMC Med 建 1:1 匹配巢式病例对照评估尿蛋白组评分对高血糖死亡的预测价值",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: BMC Medicine 2026 established a 1:1 matched nested case-control study for urinary proteomic scores."
+        },
+        {
+          "title": "Case-cohort designs to improve efficiency for detecting effect modification.",
+          "doi": "10.1007/s12561-026-09537-5",
+          "pmid": "43048665",
+          "pmcid": "PMC13776587",
+          "journal": "Statistics in biosciences",
+          "year": 2026,
+          "highlight": "Stat Biosci 方法学研究阐明病例-队列设计在检测效应修饰中的抽样效率优势",
+          "verified_via": "europepmc",
+          "verification_note": "Verified via EuropePMC abstract: Statistics in Biosciences 2026 evaluated case-cohort design efficiency for detecting effect modification."
+        }
+      ]
+    }
+  ]
+}

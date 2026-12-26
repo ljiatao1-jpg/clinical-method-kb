@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Method KB · 临床研究统计方法决策知识库</title>
+  <style>
+    :root {
+      --bg-page: #f4f7f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-med: #cbd5e1;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --verified-fg: #065f46;
+      --verified-bg: #ecfdf5;
+      --verified-border: #a7f3d0;
+      --pending-fg: #92400e;
+      --pending-bg: #fffbeb;
+      --pending-border: #fde68a;
+      --danger-fg: #991b1b;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --problem-fg: #9a3412;
+      --problem-bg: #fff7ed;
+      --problem-border: #fed7aa;
+      --blue-fg: #1e40af;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px 20px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-pill.stat-verified {
+      color: var(--verified-fg);
+      background: var(--verified-bg);
+      border-color: var(--verified-border);
+    }
+
+    .stat-pill.stat-verified strong {
+      color: var(--verified-fg);
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+    }
+
+    /* Fallback / No-Data Banner */
+    .notice-banner {
+      background: var(--pending-bg);
+      border: 1px solid var(--pending-border);
+      color: var(--pending-fg);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .notice-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .notice-banner code {
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    /* Track Tabs */
+    .track-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .track-tabs {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .track-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .track-tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .track-tab-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .track-tab-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-tab-btn.is-active .track-tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .status-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-pill-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .status-pill-btn:hover {
+      border-color: var(--border-med);
+      color: var(--text-primary);
+    }
+
+    .status-pill-btn.is-active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    /* Filter Wizard & Search Panel */
+    .control-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 7px;
+      font-size: 1rem;
+      line-height: 1;
+      border-radius: 4px;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-med);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--text-muted);
+    }
+
+    .wizard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .wizard-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .wizard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .facet-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .facet-label {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .facet-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .facet-select:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    /* Category Filter Pills */
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .cat-pill.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .cat-pill-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      opacity: 0.85;
+    }
+
+    .cat-pill-count {
+      font-size: 0.74rem;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-pill.is-active .cat-pill-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .category-desc-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #134e4a;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+
+    /* Results Toolbar */
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .results-count strong {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--border-med);
+      color: var(--text-primary);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .kb-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .kb-card:hover {
+      border-color: var(--border-med);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kb-card.is-side-card {
+      border-left: 4px solid #d97706;
+    }
+
+    /* Card Header */
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-id-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-id-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .card-tag-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-priority-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-border);
+    }
+
+    .card-status-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-status-badge.is-verified {
+      color: var(--verified-fg);
+      background: var(--verified-bg);
+      border: 1px solid var(--verified-border);
+    }
+
+    .card-status-badge.is-pending {
+      color: var(--pending-fg);
+      background: var(--pending-bg);
+      border: 1px solid var(--pending-border);
+    }
+
+    .card-title-en {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .card-title-zh-sub {
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .db-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .db-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    /* Side Track Pitfall Callout */
+    .side-pitfall-box {
+      border: 1px solid var(--problem-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .side-stage-header {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-bottom: 1px solid var(--problem-border);
+    }
+
+    .side-ps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .side-problem {
+      padding: 9px 11px;
+      background: var(--problem-bg);
+      border-right: 1px solid var(--problem-border);
+      font-size: 0.84rem;
+    }
+
+    .side-solution {
+      padding: 9px 11px;
+      background: var(--verified-bg);
+      font-size: 0.84rem;
+    }
+
+    .ps-label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .side-problem .ps-label {
+      color: var(--problem-fg);
+    }
+
+    .side-solution .ps-label {
+      color: var(--verified-fg);
+    }
+
+    /* One-line definition */
+    .one-line-def {
+      margin: 0;
+      padding: 9px 12px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.91rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Mini Scenario Callout */
+    .mini-scenario-box {
+      margin: 0;
+      padding: 10px 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 3px solid #d97706;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.84rem;
+      line-height: 1.62;
+      color: #78350f;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mini-scenario-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #b45309;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-scenario-row {
+      margin: 0;
+    }
+
+    .mini-scenario-tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 4px;
+      padding: 0 5px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    /* Card Section Headings */
+    .card-section {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .compact-list li {
+      margin-bottom: 3px;
+    }
+
+    .compact-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Comparison Table */
+    .cmp-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .cmp-table th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      text-align: left;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cmp-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .cmp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cmp-method-col {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      width: 34%;
+    }
+
+    /* Failure Red Lines */
+    .red-lines-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .red-lines-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--danger-fg);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .red-lines-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: #7f1d1d;
+    }
+
+    .red-lines-list li {
+      margin-bottom: 2px;
+    }
+
+    /* Innovative Combos */
+    .combos-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .combo-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Exemplars Front */
+    .exemplar-front-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exemplar-front-item {
+      padding: 7px 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .exemplar-cite-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .exemplar-journal {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .exemplar-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+    }
+
+    .ext-link-pill {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-med);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .ext-link-pill:hover {
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .exemplar-highlight {
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .exemplar-placeholder {
+      padding: 8px 11px;
+      border: 1px dashed var(--pending-border);
+      background: var(--pending-bg);
+      color: var(--pending-fg);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+
+    /* Drawer Toggle & Body */
+    .drawer-footer {
+      border-top: 1px solid var(--border-light);
+      padding-top: 10px;
+      margin-top: 2px;
+    }
+
+    .drawer-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .drawer-toggle:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .drawer-toggle[aria-expanded="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .drawer-chevron {
+      font-size: 0.78rem;
+      transition: transform 0.15s ease;
+    }
+
+    .drawer-toggle[aria-expanded="true"] .drawer-chevron {
+      transform: rotate(180deg);
+    }
+
+    .drawer-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-med);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-body[hidden] {
+      display: none;
+    }
+
+    .pkg-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pkg-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pkg-lang-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .pkg-pill {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-border);
+    }
+
+    .pkg-pill.is-stata {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border-color: #d8b4fe;
+    }
+
+    /* Code Skeleton Box */
+    .code-box {
+      border: 1px solid #1e293b;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-code);
+    }
+
+    .code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      gap: 8px;
+    }
+
+    .code-lang-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .code-lang-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94a3b8;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .code-lang-btn:hover {
+      color: #f8fafc;
+    }
+
+    .code-lang-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .copy-code-btn {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-code-btn:hover {
+      border-color: #94a3b8;
+      color: #ffffff;
+    }
+
+    .copy-code-btn.is-copied {
+      background: #065f46;
+      border-color: #10b981;
+      color: #ecfdf5;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      max-height: 360px;
+      tab-size: 2;
+    }
+
+    .code-empty-note {
+      padding: 12px 14px;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+
+    .drawer-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .checklist-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .checklist-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .exemplar-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exemplar-detail-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.81rem;
+    }
+
+    .exemplar-detail-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .exemplar-detail-meta {
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      margin-bottom: 4px;
+    }
+
+    .exemplar-verif-note {
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      background: var(--bg-surface);
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+    }
+
+    .aliases-footer {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-med);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--text-primary);
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+    }
+
+    .site-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .wizard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .drawer-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 12px 14px;
+      }
+      .main-container {
+        padding: 14px 12px 36px;
+      }
+      .wizard-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-ps-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-problem {
+        border-right: none;
+        border-bottom: 1px solid var(--problem-border);
+      }
+      .kb-card {
+        padding: 14px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-badge">v1.0 OFFLINE KB</span>
+          <h1 class="brand-title">Clinical Method KB · 临床研究统计方法决策知识库</h1>
+        </div>
+        <p class="brand-subtitle">30 秒方法选型与顶刊防坑指南 · 纯静态零后端架构（支持 file:// 与 GitHub Pages）</p>
+      </div>
+      <div class="stats-bar" id="kb-stats" aria-live="polite">
+        <span class="stat-pill">主线方法 <strong id="stat-main-count">0</strong></span>
+        <span class="stat-pill">支线防坑 <strong id="stat-side-count">0</strong></span>
+        <span class="stat-pill stat-verified">核心已验证 <strong id="stat-populated-count">0</strong></span>
+        <span class="stat-pill">待补范例 <strong id="stat-pending-count">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="no-data-banner" class="notice-banner" hidden>
+      <h2>当前为模板预览状态（尚未注入知识库 JSON 数据）</h2>
+      <p>
+        请先在项目根目录运行 <code>python scripts/build.py</code>，将 <code>data/main_track.json</code> 与
+        <code>data/side_track.json</code> 编译注入到输出文件 <code>index.html</code> 后再在浏览器中打开。
+      </p>
+    </div>
+
+    <div class="track-tabs-bar">
+      <div class="track-tabs" role="tablist" aria-label="知识库模块切换">
+        <button type="button" class="track-tab-btn is-active" role="tab" aria-selected="true" data-track-tab="main" id="tab-main">
+          主线方法库 <span class="track-tab-count" id="tab-count-main">0</span>
+        </button>
+        <button type="button" class="track-tab-btn" role="tab" aria-selected="false" data-track-tab="side" id="tab-side">
+          支线防坑指南 <span class="track-tab-count" id="tab-count-side">0</span>
+        </button>
+      </div>
+
+      <div class="status-filter-group" role="group" aria-label="卡片验证状态筛选">
+        <button type="button" class="status-pill-btn is-active" data-status-filter="all">全部状态</button>
+        <button type="button" class="status-pill-btn" data-status-filter="populated">核心已验证</button>
+        <button type="button" class="status-pill-btn" data-status-filter="待补范例">待补范例</button>
+      </div>
+    </div>
+
+    <section class="control-panel" aria-label="检索与反向选型向导">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="即时搜索：方法编号 (M2-02)、中英文名称、别名、R/Stata 包、数据库 (UKB/NHANES) 或问题关键词..."
+            autocomplete="off"
+          >
+          <button type="button" id="search-clear" class="search-clear-btn" title="清空搜索" aria-label="清空搜索" hidden>&times;</button>
+        </div>
+        <button type="button" id="reset-filters" class="btn-secondary">重置筛选</button>
+      </div>
+
+      <div class="wizard-header">
+        <span class="wizard-title">30 秒反向选型向导 (Reverse-Filtering Wizard)</span>
+      </div>
+      <div class="wizard-grid">
+        <div class="facet-field">
+          <label class="facet-label" for="facet-outcome">1. 结局类型 (Outcome Type)</label>
+          <select id="facet-outcome" class="facet-select">
+            <option value="">全部结局类型</option>
+          </select>
+        </div>
+        <div class="facet-field">
+          <label class="facet-label" for="facet-exposure">2. 暴露形式 (Exposure Form)</label>
+          <select id="facet-exposure" class="facet-select">
+            <option value="">全部暴露形式</option>
+          </select>
+        </div>
+        <div class="facet-field">
+          <label class="facet-label" for="facet-pain">3. 核心痛点 (Core Pain Point)</label>
+          <select id="facet-pain" class="facet-select">
+            <option value="">全部核心痛点</option>
+          </select>
+        </div>
+        <div class="facet-field">
+          <label class="facet-label" for="filter-database">4. 兼容数据库 (Database)</label>
+          <select id="filter-database" class="facet-select">
+            <option value="">全部数据库</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="category-bar" class="category-bar" role="group" aria-label="分类筛选"></div>
+    <div id="category-desc-banner" class="category-desc-banner" hidden></div>
+
+    <div class="results-toolbar">
+      <div class="results-count" id="results-count">
+        当前显示 <strong id="visible-count">0</strong> / <strong id="track-total-count">0</strong> 张方法卡片
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn-mini" id="expand-all-btn">展开当前全部抽屉</button>
+        <button type="button" class="btn-mini" id="collapse-all-btn">收起当前全部抽屉</button>
+      </div>
+    </div>
+
+    <section id="kb-results" class="cards-grid" aria-live="polite"></section>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <h3>未找到匹配的方法卡片</h3>
+      <p>当前筛选条件过严或关键词无匹配项，建议放宽分面条件或重置筛选。</p>
+      <button type="button" class="btn-secondary" id="empty-reset-btn">重置全部筛选条件</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Clinical Method KB · JSON Single Source of Truth</span>
+    <span id="footer-generated-at"></span>
+  </footer>
+
+  <script>
+    window.__KB_DATA__ = [/* __KB_DATA_JSON__ */][0] || null;
+
+    (function () {
+      "use strict";
+
+      function asArray(val) {
+        return Array.isArray(val) ? val : [];
+      }
+
+      function asText(val, fallback) {
+        if (val === null || val === undefined) {
+          return fallback === undefined ? "" : String(fallback);
+        }
+        return String(val);
+      }
+
+      function escapeHtml(val) {
+        var str = asText(val, "");
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeInt(val, fallback) {
+        var n = Number(val);
+        if (Number.isFinite(n)) {
+          return Math.trunc(n);
+        }
+        return fallback === undefined ? 0 : fallback;
+      }
+
+      function buildDoiUrl(rawDoi) {
+        var doi = asText(rawDoi).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, "");
+        if (!/^10\.\d{4,9}\/\S+$/.test(doi)) {
+          return "";
+        }
+        var parts = doi.split("/").map(function (seg) {
+          return encodeURIComponent(seg);
+        });
+        return "https://doi.org/" + parts.join("/");
+      }
+
+      function buildPmidUrl(rawPmid) {
+        var pmid = asText(rawPmid).trim();
+        if (!/^\d+$/.test(pmid)) {
+          return "";
+        }
+        return "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/";
+      }
+
+      function buildPmcidUrl(rawPmcid) {
+        var pmcid = asText(rawPmcid).trim().toUpperCase();
+        if (!/^PMC\d+$/.test(pmcid)) {
+          return "";
+        }
+        return "https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/";
+      }
+
+      var rawData = window.__KB_DATA__;
+      var hasData = Boolean(
+        rawData &&
+        typeof rawData === "object" &&
+        rawData.main &&
+        rawData.side &&
+        Array.isArray(rawData.main.cards) &&
+        Array.isArray(rawData.side.cards)
+      );
+
+      var kb = hasData ? rawData : {
+        schema_version: "1.0.0",
+        generated_at: "",
+        main: { categories: [], cards: [] },
+        side: { categories: [], cards: [] },
+        facets: { outcome_type: [], exposure_form: [], pain_point: [] },
+        database_tags: []
+      };
+
+      var state = {
+        track: "main",
+        category: "all",
+        status: "all",
+        outcome: "",
+        exposure: "",
+        pain: "",
+        database: "",
+        search: "",
+        expandedCards: {},
+        codeLangByCard: {}
+      };
+
+      var dom = {
+        noDataBanner: document.getElementById("no-data-banner"),
+        statMain: document.getElementById("stat-main-count"),
+        statSide: document.getElementById("stat-side-count"),
+        statPopulated: document.getElementById("stat-populated-count"),
+        statPending: document.getElementById("stat-pending-count"),
+        tabMain: document.getElementById("tab-main"),
+        tabSide: document.getElementById("tab-side"),
+        tabCountMain: document.getElementById("tab-count-main"),
+        tabCountSide: document.getElementById("tab-count-side"),
+        statusButtons: document.querySelectorAll("[data-status-filter]"),
+        searchInput: document.getElementById("search-input"),
+        searchClear: document.getElementById("search-clear"),
+        resetBtn: document.getElementById("reset-filters"),
+        emptyResetBtn: document.getElementById("empty-reset-btn"),
+        facetOutcome: document.getElementById("facet-outcome"),
+        facetExposure: document.getElementById("facet-exposure"),
+        facetPain: document.getElementById("facet-pain"),
+        filterDatabase: document.getElementById("filter-database"),
+        categoryBar: document.getElementById("category-bar"),
+        categoryDescBanner: document.getElementById("category-desc-banner"),
+        visibleCount: document.getElementById("visible-count"),
+        trackTotalCount: document.getElementById("track-total-count"),
+        expandAllBtn: document.getElementById("expand-all-btn"),
+        collapseAllBtn: document.getElementById("collapse-all-btn"),
+        resultsGrid: document.getElementById("kb-results"),
+        emptyState: document.getElementById("empty-state"),
+        footerGeneratedAt: document.getElementById("footer-generated-at")
+      };
+
+      function getAllCards() {
+        return asArray(kb.main.cards).concat(asArray(kb.side.cards));
+      }
+
+      function getTrackBundle(trackKey) {
+        var bundle = trackKey === "side" ? kb.side : kb.main;
+        return {
+          categories: asArray(bundle && bundle.categories),
+          cards: asArray(bundle && bundle.cards)
+        };
+      }
+
+      function updateHeaderStats() {
+        var mainCards = asArray(kb.main.cards);
+        var sideCards = asArray(kb.side.cards);
+        var allCards = mainCards.concat(sideCards);
+        var populatedCount = 0;
+        var pendingCount = 0;
+
+        for (var i = 0; i < allCards.length; i++) {
+          if (allCards[i] && allCards[i].status === "populated") {
+            populatedCount += 1;
+          } else {
+            pendingCount += 1;
+          }
+        }
+
+        dom.statMain.textContent = String(mainCards.length);
+        dom.statSide.textContent = String(sideCards.length);
+        dom.statPopulated.textContent = String(populatedCount);
+        dom.statPending.textContent = String(pendingCount);
+        dom.tabCountMain.textContent = String(mainCards.length);
+        dom.tabCountSide.textContent = String(sideCards.length);
+
+        if (kb.generated_at) {
+          dom.footerGeneratedAt.textContent = "构建时间：" + asText(kb.generated_at) + " · Schema v" + asText(kb.schema_version, "1.0.0");
+        } else {
+          dom.footerGeneratedAt.textContent = "Schema v" + asText(kb.schema_version, "1.0.0");
+        }
+      }
+
+      function populateSelect(selectEl, items, defaultLabel) {
+        var html = '<option value="">' + escapeHtml(defaultLabel) + "</option>";
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          if (typeof item === "string") {
+            html += '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + "</option>";
+          } else if (item && item.id) {
+            var labelZh = asText(item.label_zh, item.id);
+            var labelEn = asText(item.label_en, "");
+            var label = labelEn ? labelZh + " (" + labelEn + ")" : labelZh;
+            html += '<option value="' + escapeHtml(item.id) + '">' + escapeHtml(label) + "</option>";
+          }
+        }
+        selectEl.innerHTML = html;
+      }
+
+      function initFilterOptions() {
+        var facets = kb.facets && typeof kb.facets === "object" ? kb.facets : {};
+        populateSelect(dom.facetOutcome, asArray(facets.outcome_type), "全部结局类型");
+        populateSelect(dom.facetExposure, asArray(facets.exposure_form), "全部暴露形式");
+        populateSelect(dom.facetPain, asArray(facets.pain_point), "全部核心痛点");
+
+        var dbTags = asArray(kb.database_tags);
+        if (dbTags.length === 0) {
+          var seenDb = {};
+          var allCards = getAllCards();
+          for (var i = 0; i < allCards.length; i++) {
+            var tags = asArray(allCards[i] && allCards[i].database_tags);
+            for (var j = 0; j < tags.length; j++) {
+              if (tags[j] && !seenDb[tags[j]]) {
+                seenDb[tags[j]] = true;
+                dbTags.push(tags[j]);
+              }
+            }
+          }
+        }
+        populateSelect(dom.filterDatabase, dbTags, "全部数据库");
+      }
+
+      function buildFacetLabelMap() {
+        var map = {};
+        var facets = kb.facets && typeof kb.facets === "object" ? kb.facets : {};
+        var groups = ["outcome_type", "exposure_form", "pain_point"];
+        for (var g = 0; g < groups.length; g++) {
+          var arr = asArray(facets[groups[g]]);
+          for (var i = 0; i < arr.length; i++) {
+            if (arr[i] && arr[i].id) {
+              map[arr[i].id] = asText(arr[i].label_zh, arr[i].id);
+            }
+          }
+        }
+        return map;
+      }
+
+      var facetLabelMap = buildFacetLabelMap();
+
+      function cardMatchesFilters(card) {
+        if (!card || typeof card !== "object") {
+          return false;
+        }
+        if (state.category !== "all" && card.category_id !== state.category) {
+          return false;
+        }
+        if (state.status !== "all" && card.status !== state.status) {
+          return false;
+        }
+
+        var cardFacets = card.facets && typeof card.facets === "object" ? card.facets : {};
+        if (state.outcome && asArray(cardFacets.outcome_type).indexOf(state.outcome) === -1) {
+          return false;
+        }
+        if (state.exposure && asArray(cardFacets.exposure_form).indexOf(state.exposure) === -1) {
+          return false;
+        }
+        if (state.pain && asArray(cardFacets.pain_point).indexOf(state.pain) === -1) {
+          return false;
+        }
+        if (state.database && asArray(card.database_tags).indexOf(state.database) === -1) {
+          return false;
+        }
+
+        var query = state.search.trim().toLowerCase();
+        if (query) {
+          var packages = card.packages && typeof card.packages === "object" ? card.packages : {};
+          var haystackParts = [
+            card.id,
+            card.tag_name,
+            card.name_zh,
+            card.name_en,
+            card.one_line_def,
+            card.mini_scenario,
+            card.problem,
+            card.solution,
+            card.pitfall_stage,
+            asArray(card.aliases).join(" "),
+            asArray(card.database_tags).join(" "),
+            asArray(card.innovative_combos).join(" "),
+            asArray(packages.r).join(" "),
+            asArray(packages.stata).join(" ")
+          ];
+          var haystack = haystackParts.join(" ").toLowerCase();
+          var tokens = query.split(/\s+/).filter(Boolean);
+          for (var t = 0; t < tokens.length; t++) {
+            if (haystack.indexOf(tokens[t]) === -1) {
+              return false;
+            }
+          }
+        }
+        return true;
+      }
+
+      function renderCategoryBar() {
+        var bundle = getTrackBundle(state.track);
+        var categories = bundle.categories;
+        var cards = bundle.cards;
+
+        var countsByCat = {};
+        for (var i = 0; i < cards.length; i++) {
+          var cid = cards[i] && cards[i].category_id;
+          if (cid) {
+            countsByCat[cid] = (countsByCat[cid] || 0) + 1;
+          }
+        }
+
+        var html = '<button type="button" class="cat-pill' + (state.category === "all" ? " is-active" : "") + '" data-category-filter="all">' +
+          '<span>全部分类</span><span class="cat-pill-count">' + cards.length + "</span></button>";
+
+        var activeDesc = "";
+        for (var c = 0; c < categories.length; c++) {
+          var cat = categories[c];
+          if (!cat || !cat.id) {
+            continue;
+          }
+          var isActive = state.category === cat.id;
+          if (isActive && cat.description) {
+            activeDesc = cat.name_zh + "：" + cat.description;
+          }
+          html += '<button type="button" class="cat-pill' + (isActive ? " is-active" : "") + '" data-category-filter="' + escapeHtml(cat.id) + '">' +
+            '<span class="cat-pill-code">' + escapeHtml(cat.id) + "</span>" +
+            "<span>" + escapeHtml(cat.name_zh) + "</span>" +
+            '<span class="cat-pill-count">' + (countsByCat[cat.id] || 0) + "</span>" +
+            "</button>";
+        }
+
+        dom.categoryBar.innerHTML = html;
+
+        if (activeDesc) {
+          dom.categoryDescBanner.textContent = activeDesc;
+          dom.categoryDescBanner.hidden = false;
+        } else {
+          dom.categoryDescBanner.hidden = true;
+          dom.categoryDescBanner.textContent = "";
+        }
+      }
+
+      function renderExemplarLinks(ex) {
+        var links = [];
+        var doiUrl = buildDoiUrl(ex.doi);
+        var pmidUrl = buildPmidUrl(ex.pmid);
+        var pmcidUrl = buildPmcidUrl(ex.pmcid);
+
+        if (doiUrl) {
+          links.push('<a class="ext-link-pill" href="' + escapeHtml(doiUrl) + '" target="_blank" rel="noopener noreferrer">DOI</a>');
+        }
+        if (pmidUrl) {
+          links.push('<a class="ext-link-pill" href="' + escapeHtml(pmidUrl) + '" target="_blank" rel="noopener noreferrer">PMID:' + escapeHtml(ex.pmid) + "</a>");
+        }
+        if (pmcidUrl) {
+          links.push('<a class="ext-link-pill" href="' + escapeHtml(pmcidUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(asText(ex.pmcid).toUpperCase()) + "</a>");
+        }
+        return links.join("");
+      }
+
+      function getDefaultCodeLang(card) {
+        var cardId = asText(card.id);
+        if (state.codeLangByCard[cardId]) {
+          return state.codeLangByCard[cardId];
+        }
+        var skel = card.code_skeleton && typeof card.code_skeleton === "object" ? card.code_skeleton : {};
+        if (asText(skel.r).trim()) {
+          return "r";
+        }
+        if (asText(skel.stata).trim()) {
+          return "stata";
+        }
+        return "r";
+      }
+
+      function renderMiniScenarioHtml(text) {
+        var raw = asText(text).trim();
+        if (!raw) {
+          return "";
+        }
+        var re = /【(情景|为什么用|有啥用|为啥踩坑|怎么破)】([^【]*)/g;
+        var rows = [];
+        var m;
+        while ((m = re.exec(raw)) !== null) {
+          var lbl = m[1];
+          var body = m[2].trim();
+          if (body) {
+            rows.push('<p class="mini-scenario-row"><span class="mini-scenario-tag">' + escapeHtml(lbl) + "</span>" + escapeHtml(body) + "</p>");
+          }
+        }
+        var inner = rows.length > 0 ? rows.join("") : '<p class="mini-scenario-row">' + escapeHtml(raw) + "</p>";
+        return '<div class="mini-scenario-box"><div class="mini-scenario-header">新手小情景 · 为什么用 &amp; 有啥用</div>' + inner + "</div>";
+      }
+
+      function renderCardHtml(card) {
+        var cardId = asText(card.id);
+        var isSide = card.track === "side" || Boolean(card.problem || card.solution);
+        var isPopulated = card.status === "populated";
+        var isExpanded = Boolean(state.expandedCards[cardId]);
+        var drawerId = "drawer-" + cardId.replace(/[^A-Za-z0-9_-]/g, "_");
+
+        var dbTags = asArray(card.database_tags);
+        var whenToUse = asArray(card.when_to_use);
+        var cmpRows = asArray(card.comparison_table);
+        var redLines = asArray(card.failure_red_lines);
+        var combos = asArray(card.innovative_combos);
+        var exemplars = asArray(card.exemplars);
+        var prereqs = asArray(card.data_prerequisites);
+        var checklist = asArray(card.reviewer_checklist);
+        var aliases = asArray(card.aliases);
+
+        var pkgs = card.packages && typeof card.packages === "object" ? card.packages : {};
+        var rPkgs = asArray(pkgs.r);
+        var stataPkgs = asArray(pkgs.stata);
+
+        var skel = card.code_skeleton && typeof card.code_skeleton === "object" ? card.code_skeleton : {};
+        var activeLang = getDefaultCodeLang(card);
+        var activeCode = activeLang === "stata" ? asText(skel.stata) : asText(skel.r);
+
+        var html = '<article class="kb-card' + (isSide ? " is-side-card" : "") + '" data-card-id="' + escapeHtml(cardId) + '" data-track="' + escapeHtml(asText(card.track)) + '" data-status="' + escapeHtml(asText(card.status)) + '">';
+
+        // Header
+        html += '<div class="card-header">';
+        html += '<div class="card-meta-top">';
+        html += '<div class="card-id-group">';
+        html += '<span class="card-id-badge">' + escapeHtml(cardId) + "</span>";
+        html += '<span class="card-tag-name">' + escapeHtml(card.tag_name) + "</span>";
+        if (card.priority === "core") {
+          html += '<span class="card-priority-badge">CORE</span>';
+        }
+        html += "</div>";
+        html += '<span class="card-status-badge ' + (isPopulated ? "is-verified" : "is-pending") + '">' +
+          (isPopulated ? "核心已验证" : "待补范例") + "</span>";
+        html += "</div>";
+
+        html += '<div class="card-title-en">';
+        if (card.name_zh) {
+          html += '<span class="card-title-zh-sub">' + escapeHtml(card.name_zh) + "</span>";
+        }
+        html += "<span>" + escapeHtml(card.name_en) + "</span>";
+        html += "</div>";
+
+        if (dbTags.length > 0) {
+          html += '<div class="db-chips">';
+          for (var d = 0; d < dbTags.length; d++) {
+            html += '<span class="db-chip">' + escapeHtml(dbTags[d]) + "</span>";
+          }
+          html += "</div>";
+        }
+        html += "</div>";
+
+        // Side track problem -> solution block
+        if (isSide) {
+          html += '<div class="side-pitfall-box">';
+          if (card.pitfall_stage) {
+            html += '<div class="side-stage-header">环节：' + escapeHtml(card.pitfall_stage) + "</div>";
+          }
+          html += '<div class="side-ps-grid">';
+          html += '<div class="side-problem"><span class="ps-label">问题 (Problem)</span>' + escapeHtml(card.problem) + "</div>";
+          html += '<div class="side-solution"><span class="ps-label">解法 (Solution)</span>' + escapeHtml(card.solution) + "</div>";
+          html += "</div>";
+          html += "</div>";
+        }
+
+        // One-line definition
+        html += '<p class="one-line-def">' + escapeHtml(card.one_line_def) + "</p>";
+
+        // Mini scenario
+        if (card.mini_scenario) {
+          html += renderMiniScenarioHtml(card.mini_scenario);
+        }
+
+        // When to use
+        if (whenToUse.length > 0) {
+          html += '<div class="card-section">';
+          html += '<div class="section-label">何时用 (When to Use)</div>';
+          html += '<ul class="compact-list">';
+          for (var w = 0; w < whenToUse.length; w++) {
+            html += "<li>" + escapeHtml(whenToUse[w]) + "</li>";
+          }
+          html += "</ul>";
+          html += "</div>";
+        }
+
+        // Comparison table
+        if (cmpRows.length > 0) {
+          html += '<div class="card-section">';
+          html += '<div class="section-label">同类方法对比 (Comparison)</div>';
+          html += '<div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th>对比方法</th><th>核心差异</th></tr></thead><tbody>';
+          for (var r = 0; r < cmpRows.length; r++) {
+            var row = cmpRows[r] || {};
+            html += '<tr><td class="cmp-method-col">' + escapeHtml(row.similar_method) + "</td><td>" + escapeHtml(row.key_difference) + "</td></tr>";
+          }
+          html += "</tbody></table></div>";
+          html += "</div>";
+        }
+
+        // Failure red lines
+        if (redLines.length > 0) {
+          html += '<div class="red-lines-box">';
+          html += '<div class="red-lines-title">&#9888; 失真红线 (Failure Red Lines)</div>';
+          html += '<ul class="red-lines-list">';
+          for (var f = 0; f < redLines.length; f++) {
+            html += "<li>" + escapeHtml(redLines[f]) + "</li>";
+          }
+          html += "</ul>";
+          html += "</div>";
+        }
+
+        // Innovative combos
+        if (combos.length > 0) {
+          html += '<div class="card-section">';
+          html += '<div class="section-label">顶刊创新组合 (Combos)</div>';
+          html += '<div class="combos-row">';
+          for (var cb = 0; cb < combos.length; cb++) {
+            html += '<span class="combo-chip">' + escapeHtml(combos[cb]) + "</span>";
+          }
+          html += "</div>";
+          html += "</div>";
+        }
+
+        // Exemplars front
+        html += '<div class="card-section">';
+        html += '<div class="section-label">顶刊范例 (Exemplars)</div>';
+        if (exemplars.length > 0) {
+          html += '<div class="exemplar-front-list">';
+          for (var e = 0; e < exemplars.length; e++) {
+            var ex = exemplars[e] || {};
+            var yearText = ex.year !== undefined && ex.year !== null && ex.year !== "" ? String(safeInt(ex.year, "")) : "";
+            html += '<div class="exemplar-front-item">';
+            html += '<div class="exemplar-cite-line">';
+            html += '<span class="exemplar-journal">' + escapeHtml(ex.journal) + (yearText ? " &middot; " + escapeHtml(yearText) : "") + "</span>";
+            html += '<span class="exemplar-links">' + renderExemplarLinks(ex) + "</span>";
+            html += "</div>";
+            html += '<div class="exemplar-highlight">' + escapeHtml(ex.highlight) + "</div>";
+            html += "</div>";
+          }
+          html += "</div>";
+        } else {
+          html += '<div class="exemplar-placeholder">待补范例：当前为结构化骨架卡，可通过 <code>ingest_paper.py</code> 补入经 PubMed/Crossref 核验的顶刊范例。</div>';
+        }
+        html += "</div>";
+
+        // Expandable Drawer
+        html += '<div class="drawer-footer">';
+        html += '<button type="button" class="drawer-toggle" data-drawer-toggle="' + escapeHtml(cardId) + '" aria-expanded="' + (isExpanded ? "true" : "false") + '" aria-controls="' + escapeHtml(drawerId) + '">';
+        html += '<span class="drawer-toggle-label">' + (isExpanded ? "收起代码与审稿清单" : "展开代码与审稿清单") + "</span>";
+        html += '<span class="drawer-chevron" aria-hidden="true">&#9660;</span>';
+        html += "</button>";
+
+        html += '<div class="drawer-body" id="' + escapeHtml(drawerId) + '"' + (isExpanded ? "" : " hidden") + ">";
+
+        // Packages
+        html += '<div class="card-section">';
+        html += '<div class="section-label">核心软件与程序包 (Packages)</div>';
+        if (rPkgs.length > 0 || stataPkgs.length > 0) {
+          html += '<div class="pkg-groups">';
+          if (rPkgs.length > 0) {
+            html += '<div class="pkg-group"><span class="pkg-lang-label">R:</span>';
+            for (var rp = 0; rp < rPkgs.length; rp++) {
+              html += '<span class="pkg-pill">' + escapeHtml(rPkgs[rp]) + "</span>";
+            }
+            html += "</div>";
+          }
+          if (stataPkgs.length > 0) {
+            html += '<div class="pkg-group"><span class="pkg-lang-label">Stata:</span>';
+            for (var sp = 0; sp < stataPkgs.length; sp++) {
+              html += '<span class="pkg-pill is-stata">' + escapeHtml(stataPkgs[sp]) + "</span>";
+            }
+            html += "</div>";
+          }
+          html += "</div>";
+        } else {
+          html += '<div class="aliases-footer">待补充 R / Stata 程序包清单。</div>';
+        }
+        html += "</div>";
+
+        // Code skeleton
+        html += '<div class="card-section">';
+        html += '<div class="section-label">最小可运行代码骨架 (Code Skeleton)</div>';
+        html += '<div class="code-box" data-code-box="' + escapeHtml(cardId) + '">';
+        html += '<div class="code-toolbar">';
+        html += '<div class="code-lang-tabs">';
+        html += '<button type="button" class="code-lang-btn' + (activeLang === "r" ? " is-active" : "") + '" data-code-lang="r" data-card-code="' + escapeHtml(cardId) + '">R</button>';
+        html += '<button type="button" class="code-lang-btn' + (activeLang === "stata" ? " is-active" : "") + '" data-code-lang="stata" data-card-code="' + escapeHtml(cardId) + '">Stata</button>';
+        html += "</div>";
+        html += '<button type="button" class="copy-code-btn" data-copy-code="' + escapeHtml(cardId) + '">复制代码</button>';
+        html += "</div>";
+        if (activeCode.trim()) {
+          html += '<pre class="code-pre"><code data-code-content="' + escapeHtml(cardId) + '">' + escapeHtml(activeCode) + "</code></pre>";
+        } else {
+          html += '<div class="code-empty-note" data-code-content="' + escapeHtml(cardId) + '">当前语言暂未提供代码骨架（待补范例卡片或仅提供另一语言示例）。</div>';
+        }
+        html += "</div>";
+        html += "</div>";
+
+        // Reviewer checklist & Data prerequisites
+        html += '<div class="drawer-two-col">';
+        html += '<div class="checklist-card"><h4>审稿人必查清单 (Reviewer Checklist)</h4>';
+        if (checklist.length > 0) {
+          html += '<ul class="compact-list">';
+          for (var cl = 0; cl < checklist.length; cl++) {
+            html += "<li>" + escapeHtml(checklist[cl]) + "</li>";
+          }
+          html += "</ul>";
+        } else {
+          html += '<div class="aliases-footer">待补充审稿人核查指标。</div>';
+        }
+        html += "</div>";
+
+        html += '<div class="checklist-card"><h4>数据前置条件 (Data Prerequisites)</h4>';
+        if (prereqs.length > 0) {
+          html += '<ul class="compact-list">';
+          for (var pq = 0; pq < prereqs.length; pq++) {
+            html += "<li>" + escapeHtml(prereqs[pq]) + "</li>";
+          }
+          html += "</ul>";
+        } else {
+          html += '<div class="aliases-footer">待补充队列与数据结构前置要求。</div>';
+        }
+        html += "</div>";
+        html += "</div>";
+
+        // Full Exemplar Metadata
+        if (exemplars.length > 0) {
+          html += '<div class="card-section">';
+          html += '<div class="section-label">完整范例溯源详情 (Provenance Details)</div>';
+          html += '<div class="exemplar-detail-list">';
+          for (var ed = 0; ed < exemplars.length; ed++) {
+            var exd = exemplars[ed] || {};
+            var edYear = exd.year !== undefined && exd.year !== null && exd.year !== "" ? String(safeInt(exd.year, "")) : "";
+            html += '<div class="exemplar-detail-item">';
+            html += '<div class="exemplar-detail-title">' + escapeHtml(exd.title) + "</div>";
+            html += '<div class="exemplar-detail-meta">' +
+              escapeHtml(exd.journal) + (edYear ? " (" + escapeHtml(edYear) + ")" : "") +
+              " &middot; 核验方式: " + escapeHtml(asText(exd.verified_via, "api")) +
+              " &middot; " + renderExemplarLinks(exd) +
+              "</div>";
+            if (exd.verification_note) {
+              html += '<div class="exemplar-verif-note">' + escapeHtml(exd.verification_note) + "</div>";
+            }
+            html += "</div>";
+          }
+          html += "</div>";
+          html += "</div>";
+        }
+
+        // Aliases & Facets metadata
+        var cardFacets = card.facets && typeof card.facets === "object" ? card.facets : {};
+        var facetIds = []
+          .concat(asArray(cardFacets.outcome_type))
+          .concat(asArray(cardFacets.exposure_form))
+          .concat(asArray(cardFacets.pain_point));
+        var facetNames = facetIds.map(function (fid) {
+          return facetLabelMap[fid] || fid;
+        });
+
+        html += '<div class="aliases-footer">';
+        if (aliases.length > 0) {
+          html += "<div><strong>检索别名：</strong>" + escapeHtml(aliases.join(" / ")) + "</div>";
+        }
+        if (facetNames.length > 0) {
+          html += "<div><strong>选型分面：</strong>" + escapeHtml(facetNames.join(" · ")) + "</div>";
+        }
+        html += "</div>";
+
+        html += "</div>"; // drawer-body
+        html += "</div>"; // drawer-footer
+        html += "</article>";
+        return html;
+      }
+
+      var cardIndexById = {};
+      function rebuildCardIndex() {
+        cardIndexById = {};
+        var all = getAllCards();
+        for (var i = 0; i < all.length; i++) {
+          if (all[i] && all[i].id) {
+            cardIndexById[all[i].id] = all[i];
+          }
+        }
+      }
+
+      function renderCards() {
+        var bundle = getTrackBundle(state.track);
+        var trackCards = bundle.cards;
+        var filtered = [];
+
+        for (var i = 0; i < trackCards.length; i++) {
+          if (cardMatchesFilters(trackCards[i])) {
+            filtered.push(trackCards[i]);
+          }
+        }
+
+        dom.visibleCount.textContent = String(filtered.length);
+        dom.trackTotalCount.textContent = String(trackCards.length);
+
+        if (filtered.length === 0) {
+          dom.resultsGrid.innerHTML = "";
+          dom.emptyState.hidden = false;
+          return;
+        }
+
+        dom.emptyState.hidden = true;
+        var chunks = [];
+        for (var j = 0; j < filtered.length; j++) {
+          chunks.push(renderCardHtml(filtered[j]));
+        }
+        dom.resultsGrid.innerHTML = chunks.join("");
+      }
+
+      function renderAll() {
+        renderCategoryBar();
+        renderCards();
+      }
+
+      function switchTrack(nextTrack) {
+        if (state.track === nextTrack) {
+          return;
+        }
+        state.track = nextTrack;
+        state.category = "all";
+
+        dom.tabMain.classList.toggle("is-active", nextTrack === "main");
+        dom.tabMain.setAttribute("aria-selected", nextTrack === "main" ? "true" : "false");
+        dom.tabSide.classList.toggle("is-active", nextTrack === "side");
+        dom.tabSide.setAttribute("aria-selected", nextTrack === "side" ? "true" : "false");
+
+        renderAll();
+      }
+
+      function resetAllFilters() {
+        state.category = "all";
+        state.status = "all";
+        state.outcome = "";
+        state.exposure = "";
+        state.pain = "";
+        state.database = "";
+        state.search = "";
+
+        dom.searchInput.value = "";
+        dom.searchClear.hidden = true;
+        dom.facetOutcome.value = "";
+        dom.facetExposure.value = "";
+        dom.facetPain.value = "";
+        dom.filterDatabase.value = "";
+
+        for (var i = 0; i < dom.statusButtons.length; i++) {
+          var btn = dom.statusButtons[i];
+          btn.classList.toggle("is-active", btn.getAttribute("data-status-filter") === "all");
+        }
+
+        renderAll();
+      }
+
+      function copyTextToClipboard(text, btnEl) {
+        function showCopied() {
+          var prev = btnEl.textContent;
+          btnEl.textContent = "已复制 ✓";
+          btnEl.classList.add("is-copied");
+          window.setTimeout(function () {
+            btnEl.textContent = prev;
+            btnEl.classList.remove("is-copied");
+          }, 1600);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(showCopied, function () {
+            fallbackCopy(text, showCopied);
+          });
+        } else {
+          fallbackCopy(text, showCopied);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (document.execCommand("copy")) {
+            onSuccess();
+          }
+        } catch (err) {
+          // ignore clipboard denial
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      function bindEvents() {
+        dom.tabMain.addEventListener("click", function () {
+          switchTrack("main");
+        });
+
+        dom.tabSide.addEventListener("click", function () {
+          switchTrack("side");
+        });
+
+        for (var i = 0; i < dom.statusButtons.length; i++) {
+          dom.statusButtons[i].addEventListener("click", function (ev) {
+            var nextStatus = ev.currentTarget.getAttribute("data-status-filter") || "all";
+            state.status = nextStatus;
+            for (var k = 0; k < dom.statusButtons.length; k++) {
+              var b = dom.statusButtons[k];
+              b.classList.toggle("is-active", b.getAttribute("data-status-filter") === nextStatus);
+            }
+            renderCards();
+          });
+        }
+
+        dom.searchInput.addEventListener("input", function () {
+          state.search = dom.searchInput.value;
+          dom.searchClear.hidden = !state.search;
+          renderCards();
+        });
+
+        dom.searchClear.addEventListener("click", function () {
+          state.search = "";
+          dom.searchInput.value = "";
+          dom.searchClear.hidden = true;
+          dom.searchInput.focus();
+          renderCards();
+        });
+
+        dom.facetOutcome.addEventListener("change", function () {
+          state.outcome = dom.facetOutcome.value;
+          renderCards();
+        });
+
+        dom.facetExposure.addEventListener("change", function () {
+          state.exposure = dom.facetExposure.value;
+          renderCards();
+        });
+
+        dom.facetPain.addEventListener("change", function () {
+          state.pain = dom.facetPain.value;
+          renderCards();
+        });
+
+        dom.filterDatabase.addEventListener("change", function () {
+          state.database = dom.filterDatabase.value;
+          renderCards();
+        });
+
+        dom.resetBtn.addEventListener("click", resetAllFilters);
+        dom.emptyResetBtn.addEventListener("click", resetAllFilters);
+
+        dom.categoryBar.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-category-filter]");
+          if (!btn) {
+            return;
+          }
+          state.category = btn.getAttribute("data-category-filter") || "all";
+          renderAll();
+        });
+
+        dom.expandAllBtn.addEventListener("click", function () {
+          var toggles = dom.resultsGrid.querySelectorAll("[data-drawer-toggle]");
+          for (var i = 0; i < toggles.length; i++) {
+            var btn = toggles[i];
+            var cid = btn.getAttribute("data-drawer-toggle");
+            var body = document.getElementById(btn.getAttribute("aria-controls"));
+            if (cid && body) {
+              state.expandedCards[cid] = true;
+              btn.setAttribute("aria-expanded", "true");
+              var lbl = btn.querySelector(".drawer-toggle-label");
+              if (lbl) {
+                lbl.textContent = "收起代码与审稿清单";
+              }
+              body.hidden = false;
+            }
+          }
+        });
+
+        dom.collapseAllBtn.addEventListener("click", function () {
+          var toggles = dom.resultsGrid.querySelectorAll("[data-drawer-toggle]");
+          for (var i = 0; i < toggles.length; i++) {
+            var btn = toggles[i];
+            var cid = btn.getAttribute("data-drawer-toggle");
+            var body = document.getElementById(btn.getAttribute("aria-controls"));
+            if (cid && body) {
+              delete state.expandedCards[cid];
+              btn.setAttribute("aria-expanded", "false");
+              var lbl = btn.querySelector(".drawer-toggle-label");
+              if (lbl) {
+                lbl.textContent = "展开代码与审稿清单";
+              }
+              body.hidden = true;
+            }
+          }
+        });
+
+        dom.resultsGrid.addEventListener("click", function (ev) {
+          var drawerBtn = ev.target.closest("[data-drawer-toggle]");
+          if (drawerBtn) {
+            var cardId = drawerBtn.getAttribute("data-drawer-toggle");
+            var drawerEl = document.getElementById(drawerBtn.getAttribute("aria-controls"));
+            if (!cardId || !drawerEl) {
+              return;
+            }
+            var willExpand = drawerBtn.getAttribute("aria-expanded") !== "true";
+            if (willExpand) {
+              state.expandedCards[cardId] = true;
+            } else {
+              delete state.expandedCards[cardId];
+            }
+            drawerBtn.setAttribute("aria-expanded", willExpand ? "true" : "false");
+            var labelEl = drawerBtn.querySelector(".drawer-toggle-label");
+            if (labelEl) {
+              labelEl.textContent = willExpand ? "收起代码与审稿清单" : "展开代码与审稿清单";
+            }
+            drawerEl.hidden = !willExpand;
+            return;
+          }
+
+          var langBtn = ev.target.closest("[data-code-lang]");
+          if (langBtn) {
+            var lang = langBtn.getAttribute("data-code-lang");
+            var cid = langBtn.getAttribute("data-card-code");
+            var card = cardIndexById[cid];
+            if (!card || !lang) {
+              return;
+            }
+            state.codeLangByCard[cid] = lang;
+            var box = langBtn.closest("[data-code-box]");
+            if (!box) {
+              return;
+            }
+            var langButtons = box.querySelectorAll("[data-code-lang]");
+            for (var lb = 0; lb < langButtons.length; lb++) {
+              langButtons[lb].classList.toggle("is-active", langButtons[lb].getAttribute("data-code-lang") === lang);
+            }
+            var skel = card.code_skeleton && typeof card.code_skeleton === "object" ? card.code_skeleton : {};
+            var codeText = lang === "stata" ? asText(skel.stata) : asText(skel.r);
+            var existingPre = box.querySelector(".code-pre");
+            var existingEmpty = box.querySelector(".code-empty-note");
+            if (codeText.trim()) {
+              if (existingEmpty) {
+                existingEmpty.remove();
+              }
+              if (existingPre) {
+                var codeNode = existingPre.querySelector("code");
+                if (codeNode) {
+                  codeNode.textContent = codeText;
+                }
+              } else {
+                var pre = document.createElement("pre");
+                pre.className = "code-pre";
+                var code = document.createElement("code");
+                code.setAttribute("data-code-content", cid);
+                code.textContent = codeText;
+                pre.appendChild(code);
+                box.appendChild(pre);
+              }
+            } else {
+              if (existingPre) {
+                existingPre.remove();
+              }
+              if (!existingEmpty) {
+                var note = document.createElement("div");
+                note.className = "code-empty-note";
+                note.setAttribute("data-code-content", cid);
+                note.textContent = "当前语言暂未提供代码骨架（待补范例卡片或仅提供另一语言示例）。";
+                box.appendChild(note);
+              }
+            }
+            return;
+          }
+
+          var copyBtn = ev.target.closest("[data-copy-code]");
+          if (copyBtn) {
+            var copyCardId = copyBtn.getAttribute("data-copy-code");
+            var copyCard = cardIndexById[copyCardId];
+            if (!copyCard) {
+              return;
+            }
+            var curLang = getDefaultCodeLang(copyCard);
+            var cSkel = copyCard.code_skeleton && typeof copyCard.code_skeleton === "object" ? copyCard.code_skeleton : {};
+            var textToCopy = curLang === "stata" ? asText(cSkel.stata) : asText(cSkel.r);
+            if (!textToCopy.trim()) {
+              return;
+            }
+            copyTextToClipboard(textToCopy, copyBtn);
+          }
+        });
+      }
+
+      if (!hasData) {
+        dom.noDataBanner.hidden = false;
+      }
+
+      rebuildCardIndex();
+      updateHeaderStats();
+      initFilterOptions();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

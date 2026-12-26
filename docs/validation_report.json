@@ -1,0 +1,96 @@
+{
+  "valid": true,
+  "error_count": 0,
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "main": {
+      "categories": 9,
+      "total_cards": 61,
+      "populated": 61,
+      "待补范例": 0,
+      "exemplars": 203,
+      "by_category": {
+        "M1": {
+          "total": 6,
+          "populated": 6,
+          "待补范例": 0
+        },
+        "M2": {
+          "total": 7,
+          "populated": 7,
+          "待补范例": 0
+        },
+        "M3": {
+          "total": 6,
+          "populated": 6,
+          "待补范例": 0
+        },
+        "M4": {
+          "total": 5,
+          "populated": 5,
+          "待补范例": 0
+        },
+        "M5": {
+          "total": 6,
+          "populated": 6,
+          "待补范例": 0
+        },
+        "M6": {
+          "total": 10,
+          "populated": 10,
+          "待补范例": 0
+        },
+        "M7": {
+          "total": 7,
+          "populated": 7,
+          "待补范例": 0
+        },
+        "M8": {
+          "total": 7,
+          "populated": 7,
+          "待补范例": 0
+        },
+        "M9": {
+          "total": 7,
+          "populated": 7,
+          "待补范例": 0
+        }
+      }
+    },
+    "side": {
+      "categories": 4,
+      "total_cards": 16,
+      "populated": 16,
+      "待补范例": 0,
+      "exemplars": 48,
+      "by_category": {
+        "S1": {
+          "total": 4,
+          "populated": 4,
+          "待补范例": 0
+        },
+        "S2": {
+          "total": 4,
+          "populated": 4,
+          "待补范例": 0
+        },
+        "S3": {
+          "total": 4,
+          "populated": 4,
+          "待补范例": 0
+        },
+        "S4": {
+          "total": 4,
+          "populated": 4,
+          "待补范例": 0
+        }
+      }
+    },
+    "total_cards": 77,
+    "total_populated": 77,
+    "total_skeletons": 0,
+    "total_exemplars": 251
+  },
+  "network_checks": []
+}
