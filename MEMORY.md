@@ -1,7 +1,7 @@
 # clinical_method_kb 记忆档案 (Project Memory)
 
 ## 一、项目定位与当前状态
-- **当前版本/阶段**：`v2.1.0`（盲区增量扩充完成：**77/77** 张卡 100% 满血含 **251** 篇实网/XML 核验顶刊范例、77 条三段式新手小情景、77 份 R+Stata 骨架、26/26 单测通过、51/77 本地 R 骨架端到端实跑通过）
+- **当前版本/阶段**：`v2.1.0`（**已上线 GitHub Pages**：`https://ljiatao1-jpg.github.io/clinical-method-kb/`，仓库 `https://github.com/ljiatao1-jpg/clinical-method-kb` `main` 分支根目录；**77/77** 张卡 100% 满血含 **251** 篇实网/XML 核验顶刊范例、77 条三段式新手小情景、77 份 R+Stata 骨架、26/26 单测通过、51/77 本地 R 骨架端到端实跑通过）
 - **核心目标**：构建人机协同的临床数据库研究方法决策知识库——支持人类学者在零后端静态网页中 30 秒完成统计方法选型，同时为 AI 代理提供结构化 JSON 与 Markdown 索引以撰写分析计划和可运行 R/Stata 代码。
 - **技术栈/关键依赖**：Python `3.11.4`（`requests`, `lxml`, `bs4`, `fitz`/`pypdf`, `unittest`）、纯原生 HTML/CSS/JS（无外链 CDN）、R `4.5.0`（`D:\Rstudio\R-4.5.0\bin\Rscript.exe`）、Node.js（`D:\Node\node.exe`）、Headless Chrome/Edge。
 
@@ -35,7 +35,8 @@
 - [x] `v1.0.1`：为全部 70 张卡（主线 54 + 副线 16）补齐临床小情景 `mini_scenario`（视觉宽 48.5–57.5 ≤ 65），接入 `schema.py` / `validate.py` 视觉宽度与禁用词强校验、前端卡片正面 `.mini-scenario-box` 展示、全局即时搜索与 `docs/` Markdown 输出，全量 `validate.py` 0 错误、`build.py` 重编完成且 `unittest` 26/26 全通过。
 - [x] `v1.0.2`：将全部 70 张卡的 `mini_scenario` 升级为面向新手的三段式详细说明（主线 54 卡「情景 / 为什么用 / 有啥用」，副线 16 卡「情景 / 为啥踩坑 / 怎么破」，视觉宽 177.5–237.5 ≤ 240），前端 `renderMiniScenarioHtml` 自动分行配标签渲染；`validate.py` 0 错误、`build.py` 重编与 `unittest` 26/26 全通过。
 - [x] `v2.0.0`（Step 2 全量补满 + 顶刊盲区反查）：补齐全部剩余 46 张卡片（主线 M1–M9 30 卡 + 副线 S1–S4 16 卡，共新增 138 篇真实抽象核验顶刊范例 + 46 份自包含 R/Stata 骨架 + 审稿清单 + 适配数据库标签），实现 **70/70 全库 100% 满血（0 `待补范例`）**；`validate.py --check-network` **230/230 范例全数核验通过**（200 篇 EuropePMC + 30 篇本地 XML，0 错误）；`build.py` 重编 `index.html`（455 KB）与全套 `docs/`；`unittest` **26/26 全部通过**（70/70 R 语法解析通过，45/70 本地已装包 R 骨架端到端执行通过，含全部 16/16 副线卡）；完成实网 5 年 12 本顶刊 + 899 篇中立池盲区扫描并存档至 `docs/candidate_methods_live.json`（47 条候选）。
-- [x] `v2.1.0`（盲区扩充 7 张高频统计方法卡）：从 `docs/candidate_methods_live.json` 精选补齐 7 张核心盲区卡——`M2-07`（限制性平均生存损失时间 RMTL）、`M6-09`（广义可加模型 GAM）、`M6-10`（降维与无监督表型分型 PCA/因子/LPA）、`M7-07`（诊断试验准确性与时依 ROC/DeLong/timeROC）、`M8-06`（中断时间序列 ITS）、`M8-07`（药物警戒不成比例分析 ROR/PRR/BCPNN）、`M9-07`（多重比较校正 BH-FDR/Bonferroni/Holm），新增 21 篇实查顶刊范例、7 条三段式新手小情景与 7 份 R+Stata 骨架，全库升级至 **77/77 全满血（61 主 + 16 副，251 篇范例）**；`validate.py --check-network` **251/251 范例全数核验通过**（221 篇 EuropePMC + 30 篇本地 XML，0 错误）；`build.py` 重编 `index.html`（494,987 bytes）与全套 `docs/`（`kb_bundle.json` 536,242 bytes）；`unittest` **26/26 全通过**（77/77 R 语法解析通过，51/77 本地已装包端到端运行通过，含 6/7 张新卡与全部 16/16 副线卡）；刷新离线盲区扫描 `docs/candidate_methods.json`（未覆盖候选收敛至 36 条）。
+- [x] `v2.1.0`（盲区扩充 7 张高频统计方法卡）：从 `docs/candidate_methods_live.json` 精选补齐 7 张核心盲区卡——`M2-07`（限制性平均生存损失时间 RMTL）、`M6-09`（广义可加模型 GAM）、`M6-10`（降维与无监督表型分型 PCA/因子/LPA）、`M7-07`（诊断试验准确性与时依 ROC/DeLong/timeROC）、`M8-06`（中断时间序列 ITS）、`M8-07`（药物警戒不成比例分析 ROR/PRR/BCPNN）、`M9-07`（多重比较校正 BH-FDR/Bonferroni/Holm），新增 21 篇实查顶刊范例、7 条三段式新手小情景与 7 份 R+Stata 骨架，全库升级至 **77/77 全满血（61 主 + 16 副，251 篇范例）**；`validate.py --check-network` **251/251 范例全数核验通过**（221 篇 EuropePMC + 30 篇本地 XML，0 错误）；`build.py` 重编 `index.html` 与全套 `docs/`（`kb_bundle.json` 536,242 bytes）；`unittest` **26/26 全通过**（77/77 R 语法解析通过，51/77 本地已装包端到端运行通过，含 6/7 张新卡与全部 16/16 副线卡）；刷新离线盲区扫描 `docs/candidate_methods.json`（未覆盖候选收敛至 36 条）。
+- [x] **上线 GitHub Pages（2026-12-26）**：在用户账号 `ljiatao1-jpg` 下创建公开仓库 `https://github.com/ljiatao1-jpg/clinical-method-kb`（配 `.gitignore` 与 `.nojekyll`），推送 `main` 分支并开启 GitHub Pages（`main / (root)` + HTTPS），线上实测 `https://ljiatao1-jpg.github.io/clinical-method-kb/` 返回 HTTP 200、0 JS 报错、61 主 + 16 副卡片与检索/抽屉交互正常，并顺手更新左上角版本角标为 `v2.1 · ZERO-BACKEND KB` 与内联 Base64 SVG favicon 消除 `/favicon.ico` 404。
 - [ ] 后续迭代（v2.2 前沿拓展）：按需从 `docs/candidate_methods_live.json` 择优纳新前沿方法（如 Win Ratio、Causal Forest 异质处理效应、Synthetic Control 合成控制、IPCW 删失逆概率加权等）。
 
 ## 五、踩坑记录与重要约束 (Gotchas)
@@ -44,3 +45,4 @@
 - **R `compositions::acomp` 运算符陷阱**：`acomp(raw) * 1440` 在 `compositions` 中执行的是单纯形幂变换（导致浮点下溢 `NaN`），闭合并定标至 1440 分钟必须使用 `acomp(raw, total = 1440)`。
 - **Stata ATO 语法陷阱**：Stata 官方 `teffects overlap` 仅为重叠诊断图，SSC `psweight` 亦无 `estimand(ato)` 参数；应使用 `logit` 估计倾向评分并构造 `ow = cond(trt==1, 1-ps, ps)` 后接 `stcox [pw=ow], vce(robust)`。
 - **Windows GBK 控制台兼容**：所有 Python 脚本输出尽量保持 UTF-8/ASCII 安全，测试与脚本在 PowerShell 下运行时注意环境编码。
+- **双 GitHub 账号注意**：本机 Windows Git Credential Manager 与线上 Pages 仓库（`shuatifuxi`、`clinical-method-kb`）均归属 `ljiatao1-jpg`；而 MCP `github` 服务绑定的是 `buchuozhen307-ux`，后续 `clinical_method_kb` 更新请直接通过本地 `git push origin main`（自动检测 Windows 系统代理 `127.0.0.1:7890`）推送即可触发 GitHub Pages 自动刷新。
